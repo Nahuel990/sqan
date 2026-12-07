@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="94 18 84 84" width="84" height="84" role="img" aria-label="sqan">
+  <style>
+    .q { stroke: #0F172A; }
+    @media (prefers-color-scheme: dark) { .q { stroke: #E2E8F0; } }
+  </style>
+  <g class="q" fill="none" stroke-linecap="butt">
+    <circle cx="127" cy="52" r="25" stroke-width="10" />
+    <line x1="145" y1="70" x2="151" y2="76" stroke-width="6" />
+    <line x1="151" y1="76" x2="168" y2="93" stroke-width="11" />
+  </g>
+</svg>
