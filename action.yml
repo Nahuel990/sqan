@@ -1,5 +1,8 @@
-name: sqan
+name: sqan post-quantum scan
 description: Post-quantum cryptographic discovery and assessment for code, configs, key files and infrastructure-as-code.
+branding:
+  icon: shield
+  color: purple
 inputs:
   path:
     description: Directory to scan

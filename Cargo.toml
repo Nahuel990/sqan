@@ -1,6 +1,6 @@
 [package]
 name = "sqan"
-version = "0.4.2"
+version = "0.4.3"
 edition = "2021"
 rust-version = "1.100"
 license-file = "LICENSE.md"
