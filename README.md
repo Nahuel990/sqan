@@ -151,9 +151,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: Nahuel990/sqan@v0.4.3
+      - uses: Nahuel990/sqan@v0.4.4
         with:
-          version: v0.4.3
+          version: v0.4.4
           mode: both          # code | iac | both
           fail: 'true'        # fail the job on findings not in the baseline
       - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
@@ -170,7 +170,7 @@ jobs:
 
 | Input | Default | Meaning |
 |---|---|---|
-| `version` | (required) | release tag to download, e.g. `v0.4.3` |
+| `version` | (required) | release tag to download, e.g. `v0.4.4` |
 | `path` | `.` | folder to scan |
 | `mode` | `both` | `code`, `iac` or `both` |
 | `fail` | `false` | `true` fails the job when there are findings not in the baseline |
@@ -188,8 +188,8 @@ sqan:
   image: debian:bookworm-slim
   script:
     - apt-get update -qq && apt-get install -y -qq curl ca-certificates
-    - curl -fsSLO https://github.com/Nahuel990/sqan/releases/download/v0.4.3/sqan_linux_amd64
-    - curl -fsSLO https://github.com/Nahuel990/sqan/releases/download/v0.4.3/SHA256SUMS
+    - curl -fsSLO https://github.com/Nahuel990/sqan/releases/download/v0.4.4/sqan_linux_amd64
+    - curl -fsSLO https://github.com/Nahuel990/sqan/releases/download/v0.4.4/SHA256SUMS
     - sha256sum -c SHA256SUMS --ignore-missing
     - chmod +x sqan_linux_amd64
     - ./sqan_linux_amd64 -fail .
