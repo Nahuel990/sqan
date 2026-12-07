@@ -1,0 +1,31 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Parameters": {
+    "LoadBalancerArn": { "Type": "String" },
+    "CertificateArn": { "Type": "String" },
+    "TargetGroupArn": { "Type": "String" }
+  },
+  "Resources": {
+    "HttpsListener": {
+      "Type": "AWS::ElasticLoadBalancingV2::Listener",
+      "Properties": {
+        "LoadBalancerArn": { "Ref": "LoadBalancerArn" },
+        "Port": 443,
+        "Protocol": "HTTPS",
+        "SslPolicy": "ELBSecurityPolicy-TLS13-1-2-Ext1-PQ-2025-09",
+        "Certificates": [ { "CertificateArn": { "Ref": "CertificateArn" } } ],
+        "DefaultActions": [ { "Type": "forward", "TargetGroupArn": { "Ref": "TargetGroupArn" } } ]
+      }
+    },
+    "PartnerListener": {
+      "Type": "AWS::ElasticLoadBalancingV2::Listener",
+      "Properties": {
+        "LoadBalancerArn": { "Ref": "LoadBalancerArn" },
+        "Port": 9443,
+        "Protocol": "HTTPS",
+        "Certificates": [ { "CertificateArn": { "Ref": "CertificateArn" } } ],
+        "DefaultActions": [ { "Type": "forward", "TargetGroupArn": { "Ref": "TargetGroupArn" } } ]
+      }
+    }
+  }
+}

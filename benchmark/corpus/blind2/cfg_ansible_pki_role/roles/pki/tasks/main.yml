@@ -1,0 +1,26 @@
+- name: Service private key
+  community.crypto.openssl_privatekey:
+    path: "{{ pki_dir }}/service.key"
+    type: "{{ pki_key_type }}"
+    curve: "{{ pki_curve }}"
+
+- name: Legacy LDAP key (vendor appliance only accepts RSA)
+  community.crypto.openssl_privatekey:
+    path: "{{ pki_dir }}/ldap.key"
+    type: RSA
+    size: 4096
+
+- name: DH parameters for the mail relay
+  community.crypto.openssl_dhparam:
+    path: "{{ pki_dir }}/dhparams.pem"
+    size: 2048
+
+- name: Host SSH key for the jump box
+  community.crypto.openssh_keypair:
+    path: /etc/ssh/jump_host_key
+    type: "{{ ssh_host_key_type }}"
+
+- name: Data-at-rest key for backups
+  ansible.builtin.command: openssl rand -out {{ pki_dir }}/backup.key 32
+  args:
+    creates: "{{ pki_dir }}/backup.key"

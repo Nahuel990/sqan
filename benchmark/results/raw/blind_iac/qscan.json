@@ -1,0 +1,745 @@
+{
+  "toolVersion": "0.12.0",
+  "root": "corpus/blind_iac",
+  "startedAt": "2026-12-06T18:16:06.418Z",
+  "finishedAt": "2026-12-06T18:16:06.445Z",
+  "filesScanned": 69,
+  "analyzedFiles": 4,
+  "diagnostics": {
+    "unreadable": 0,
+    "skippedMinified": 0
+  },
+  "inventory": {
+    "readinessScore": 20,
+    "hndlCount": 16,
+    "bySeverity": {
+      "critical": 0,
+      "high": 18,
+      "medium": 5,
+      "low": 4,
+      "info": 0
+    },
+    "byCategory": {
+      "kem": 9,
+      "key-exchange": 6,
+      "signature": 5,
+      "certificate": 7
+    },
+    "byAlgorithm": {
+      "RSA": 12,
+      "ECDH": 5,
+      "ECDSA": 5,
+      "EdDSA": 4,
+      "unknown": 1
+    },
+    "assets": [
+      {
+        "algorithm": "RSA",
+        "kind": "kem",
+        "posture": "quantum-vulnerable",
+        "count": 12,
+        "locations": [
+          {
+            "file": "01_tf_kms_signing/main.tf",
+            "line": 7,
+            "column": 3,
+            "snippet": "customer_master_key_spec = \"RSA_3072\""
+          },
+          {
+            "file": "05_tf_kms_signers/main.tf",
+            "line": 22,
+            "column": 3,
+            "snippet": "customer_master_key_spec = \"RSA_2048\""
+          },
+          {
+            "file": "06_tf_tls_private_keys/keys.tf",
+            "line": 2,
+            "column": 3,
+            "snippet": "algorithm = \"RSA\""
+          },
+          {
+            "file": "16_tf_ec2_key_pairs/keypairs.tf",
+            "line": 3,
+            "column": 17,
+            "snippet": "public_key = \"ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDEDGiQp6S0GidyLOJ60ipjreBpFsI9uoXD83hy9MOV9luP/C7hpuwER1n5gQkVGTZtP8JggYAvt1uvZUw0nBV+4D/BWmPoL/o5zdPo8i31wbXe5zaNNMkvNTGriwO3D+2lfitCcl9VL00jjGE..."
+          },
+          {
+            "file": "18_tf_azurerm_key_vault_keys/keys.tf",
+            "line": 4,
+            "column": 3,
+            "snippet": "key_type     = \"RSA-HSM\""
+          }
+        ]
+      },
+      {
+        "algorithm": "ECDH",
+        "kind": "key-agreement",
+        "posture": "quantum-vulnerable",
+        "count": 5,
+        "locations": [
+          {
+            "file": "05_tf_kms_signers/main.tf",
+            "line": 9,
+            "column": 3,
+            "snippet": "customer_master_key_spec = \"ECC_NIST_P384\""
+          },
+          {
+            "file": "05_tf_kms_signers/main.tf",
+            "line": 15,
+            "column": 3,
+            "snippet": "customer_master_key_spec = \"ECC_NIST_EDWARDS25519\""
+          },
+          {
+            "file": "18_tf_azurerm_key_vault_keys/keys.tf",
+            "line": 12,
+            "column": 3,
+            "snippet": "key_type     = \"EC\""
+          },
+          {
+            "file": "22_tf_gcp_kms_keys/kms.tf",
+            "line": 34,
+            "column": 18,
+            "snippet": "algorithm = \"EC_SIGN_P256_SHA256\""
+          },
+          {
+            "file": "35_bicep_key_vault_keys/keys.bicep",
+            "line": 25,
+            "column": 5,
+            "snippet": "kty: 'EC-HSM'"
+          }
+        ]
+      },
+      {
+        "algorithm": "ECDSA",
+        "kind": "signature",
+        "posture": "quantum-vulnerable",
+        "count": 5,
+        "locations": [
+          {
+            "file": "06_tf_tls_private_keys/keys.tf",
+            "line": 7,
+            "column": 3,
+            "snippet": "algorithm = \"ECDSA\""
+          },
+          {
+            "file": "22_tf_gcp_kms_keys/kms.tf",
+            "line": 34,
+            "column": 5,
+            "snippet": "algorithm = \"EC_SIGN_P256_SHA256\""
+          },
+          {
+            "file": "24_k8s_cert_manager/certificates.yaml",
+            "line": 14,
+            "column": 5,
+            "snippet": "algorithm: ECDSA"
+          },
+          {
+            "file": "31_cfn_acm_certs/certs.yaml",
+            "line": 16,
+            "column": 7,
+            "snippet": "KeyAlgorithm: EC_secp384r1"
+          },
+          {
+            "file": "40_pulumi_ts_aws/index.ts",
+            "line": 20,
+            "column": 5,
+            "snippet": "algorithm: \"ECDSA\","
+          }
+        ]
+      },
+      {
+        "algorithm": "EdDSA",
+        "kind": "signature",
+        "posture": "quantum-vulnerable",
+        "count": 4,
+        "locations": [
+          {
+            "file": "06_tf_tls_private_keys/keys.tf",
+            "line": 11,
+            "column": 3,
+            "snippet": "algorithm = \"ED25519\""
+          },
+          {
+            "file": "08_tf_module_key/main.tf",
+            "line": 4,
+            "column": 3,
+            "snippet": "algorithm = \"ED25519\""
+          },
+          {
+            "file": "16_tf_ec2_key_pairs/keypairs.tf",
+            "line": 8,
+            "column": 17,
+            "snippet": "public_key = \"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPfw04jRS1ScIDnEsIf/Ji/Jb5BPzR5JZ5mecwZJ1KQd ops@bastion\""
+          },
+          {
+            "file": "24_k8s_cert_manager/certificates.yaml",
+            "line": 30,
+            "column": 5,
+            "snippet": "algorithm: Ed25519"
+          }
+        ]
+      },
+      {
+        "algorithm": "ML-DSA",
+        "kind": "signature",
+        "posture": "quantum-safe",
+        "count": 2,
+        "locations": [
+          {
+            "file": "02_tf_kms_attestation/kms.tf",
+            "line": 3,
+            "snippet": "ML_DSA_65"
+          },
+          {
+            "file": "29_cfn_kms_yaml/template.yaml",
+            "line": 9,
+            "snippet": "ML_DSA_65"
+          }
+        ]
+      },
+      {
+        "algorithm": "X25519MLKEM768 (hybrid)",
+        "kind": "key-agreement",
+        "posture": "quantum-safe",
+        "count": 2,
+        "locations": [
+          {
+            "file": "36_bicep_frontdoor/frontdoor.bicep",
+            "line": 33,
+            "snippet": "X25519MLKEM768"
+          },
+          {
+            "file": "36_bicep_frontdoor/frontdoor.bicep",
+            "line": 34,
+            "snippet": "SecP256r1MLKEM768"
+          }
+        ]
+      },
+      {
+        "algorithm": "ML-KEM",
+        "kind": "kem",
+        "posture": "quantum-safe",
+        "count": 1,
+        "locations": [
+          {
+            "file": "29_cfn_kms_yaml/template.yaml",
+            "line": 26,
+            "snippet": "ML_KEM_768"
+          }
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "fingerprint": "80b421e43f0442482fe570d649410db7b48f2ae6cb71add37821097db2fe8c7a",
+      "ruleId": "tf-kms-rsa",
+      "title": "Terraform AWS KMS RSA CMK",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Terraform provisions a classical RSA KMS customer master key (harvest-now-decrypt-later exposed for encryption CMKs).",
+      "remediation": "Plan migration to PQC as cloud KMS adds ML-KEM / ML-DSA key specs.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "01_tf_kms_signing/main.tf",
+        "line": 7,
+        "column": 3,
+        "snippet": "customer_master_key_spec = \"RSA_3072\""
+      }
+    },
+    {
+      "fingerprint": "465cd3ce14022450a3b78206ce58794f7e017418282a4d0118deba68c3fb7c4e",
+      "ruleId": "tf-kms-ec",
+      "title": "Terraform AWS KMS EC CMK",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDH",
+      "hndl": true,
+      "message": "Terraform provisions a classical EC KMS customer master key; EC keys feed ECDSA signatures and ECDH key agreement (the ECDH path is harvest-now-decrypt-later exposed).",
+      "remediation": "For key agreement: hybrid X25519MLKEM768 (ML-KEM-768). For signatures: ML-DSA-65 (FIPS 204).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "05_tf_kms_signers/main.tf",
+        "line": 9,
+        "column": 3,
+        "snippet": "customer_master_key_spec = \"ECC_NIST_P384\""
+      }
+    },
+    {
+      "fingerprint": "b843d0c1cb0137a4918f87b84578a6acb26b759c9d388e068a26c103d00bcecd",
+      "ruleId": "tf-kms-ec",
+      "title": "Terraform AWS KMS EC CMK",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDH",
+      "hndl": true,
+      "message": "Terraform provisions a classical EC KMS customer master key; EC keys feed ECDSA signatures and ECDH key agreement (the ECDH path is harvest-now-decrypt-later exposed).",
+      "remediation": "For key agreement: hybrid X25519MLKEM768 (ML-KEM-768). For signatures: ML-DSA-65 (FIPS 204).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "05_tf_kms_signers/main.tf",
+        "line": 15,
+        "column": 3,
+        "snippet": "customer_master_key_spec = \"ECC_NIST_EDWARDS25519\""
+      }
+    },
+    {
+      "fingerprint": "fd742e5ea996ab4f2b48ea6c9b816b38052523e8dcbce5fe9e2b90e3bdbae492",
+      "ruleId": "tf-kms-rsa",
+      "title": "Terraform AWS KMS RSA CMK",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Terraform provisions a classical RSA KMS customer master key (harvest-now-decrypt-later exposed for encryption CMKs).",
+      "remediation": "Plan migration to PQC as cloud KMS adds ML-KEM / ML-DSA key specs.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "05_tf_kms_signers/main.tf",
+        "line": 22,
+        "column": 3,
+        "snippet": "customer_master_key_spec = \"RSA_2048\""
+      }
+    },
+    {
+      "fingerprint": "a09dea8abcf24b9158ebb9f7edd5f6eefa60587729fe6ce381e9d4ebfd829166",
+      "ruleId": "tf-rsa-key",
+      "title": "Terraform RSA key",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Terraform provisions a classical RSA key, which is not quantum-safe.",
+      "remediation": "Plan migration to PQC (ML-KEM-768 for encryption, ML-DSA-65 for signatures).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "06_tf_tls_private_keys/keys.tf",
+        "line": 2,
+        "column": 3,
+        "snippet": "algorithm = \"RSA\""
+      }
+    },
+    {
+      "fingerprint": "4ee07261eed19a002d368efb84426d031652074e22ccc918c333e68565484db8",
+      "ruleId": "tf-ecdsa-key",
+      "title": "Terraform ECDSA key",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDSA",
+      "hndl": false,
+      "message": "Terraform provisions a classical ECDSA key, forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "06_tf_tls_private_keys/keys.tf",
+        "line": 7,
+        "column": 3,
+        "snippet": "algorithm = \"ECDSA\""
+      }
+    },
+    {
+      "fingerprint": "bfa914c22e5681232d0cf298d33dc8ed99bfaad5562a4bf3e329ff293e641f53",
+      "ruleId": "tf-ed25519-key",
+      "title": "Terraform Ed25519 key",
+      "category": "signature",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "EdDSA",
+      "hndl": false,
+      "message": "Terraform provisions a classical Ed25519 key, forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "06_tf_tls_private_keys/keys.tf",
+        "line": 11,
+        "column": 3,
+        "snippet": "algorithm = \"ED25519\""
+      }
+    },
+    {
+      "fingerprint": "17f7923dfa7ea277403d92c245794ff67f6a09e54013bd5a5770d3ff4a4820f6",
+      "ruleId": "tf-ed25519-key",
+      "title": "Terraform Ed25519 key",
+      "category": "signature",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "EdDSA",
+      "hndl": false,
+      "message": "Terraform provisions a classical Ed25519 key, forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "08_tf_module_key/main.tf",
+        "line": 4,
+        "column": 3,
+        "snippet": "algorithm = \"ED25519\""
+      }
+    },
+    {
+      "fingerprint": "0aa4feb706f9373d74d4ff55cde2175690a09e58a76478dc37add4259f1ea296",
+      "ruleId": "ssh-public-key",
+      "title": "Classical SSH public key (ssh-rsa)",
+      "category": "certificate",
+      "severity": "low",
+      "confidence": "medium",
+      "algorithm": "RSA",
+      "hndl": false,
+      "message": "SSH public key type \"ssh-rsa\" is a classical key forgeable by a quantum attacker.",
+      "remediation": "Plan migration to PQC-capable SSH: prefer the mlkem768x25519-sha256 KEX (ML-KEM-768 hybrid, OpenSSH 10's default since Apr 2025); sntrup761x25519 is an acceptable interim. Rotate to PQC host keys as they land.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "16_tf_ec2_key_pairs/keypairs.tf",
+        "line": 3,
+        "column": 17
+      }
+    },
+    {
+      "fingerprint": "570b9de100a8a734136215d5d04b347710a85201ab16d8145ce927e64fb05592",
+      "ruleId": "ssh-public-key",
+      "title": "Classical SSH public key (ssh-ed25519)",
+      "category": "certificate",
+      "severity": "low",
+      "confidence": "medium",
+      "algorithm": "EdDSA",
+      "hndl": false,
+      "message": "SSH public key type \"ssh-ed25519\" is a classical key forgeable by a quantum attacker.",
+      "remediation": "Plan migration to PQC-capable SSH: prefer the mlkem768x25519-sha256 KEX (ML-KEM-768 hybrid, OpenSSH 10's default since Apr 2025); sntrup761x25519 is an acceptable interim. Rotate to PQC host keys as they land.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "16_tf_ec2_key_pairs/keypairs.tf",
+        "line": 8,
+        "column": 17
+      }
+    },
+    {
+      "fingerprint": "10d62007773725e03e90469ad97b016abfc249ad3bd9b8791081e4e839541357",
+      "ruleId": "tf-keyvault-rsa",
+      "title": "Terraform Azure Key Vault RSA key",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Terraform provisions a classical RSA Azure Key Vault key, which is not quantum-safe.",
+      "remediation": "Plan migration to PQC (ML-KEM-768 / ML-DSA-65).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "18_tf_azurerm_key_vault_keys/keys.tf",
+        "line": 4,
+        "column": 3,
+        "snippet": "key_type     = \"RSA-HSM\""
+      }
+    },
+    {
+      "fingerprint": "ba4a38cebb65555b48896a7daadbbb187491f5f004c1f49597a2ece39d9c691c",
+      "ruleId": "tf-keyvault-ec",
+      "title": "Terraform Azure Key Vault EC key",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDH",
+      "hndl": true,
+      "message": "Terraform provisions a classical EC Azure Key Vault key; EC keys feed ECDSA signatures and ECDH key agreement (the ECDH path is harvest-now-decrypt-later exposed).",
+      "remediation": "For key agreement: hybrid X25519MLKEM768 (ML-KEM-768). For signatures: ML-DSA-65 (FIPS 204).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "18_tf_azurerm_key_vault_keys/keys.tf",
+        "line": 12,
+        "column": 3,
+        "snippet": "key_type     = \"EC\""
+      }
+    },
+    {
+      "fingerprint": "a685bc5d7d8b6e73b1063e5836530e0689810ae3e2a1c5ca470feef6c0dc988d",
+      "ruleId": "proxy-nginx-tls",
+      "title": "Nginx classical TLS termination",
+      "category": "key-exchange",
+      "severity": "medium",
+      "confidence": "medium",
+      "algorithm": "unknown",
+      "hndl": true,
+      "message": "Nginx terminates TLS with a classical certificate + ECDHE key exchange; the recorded handshake is harvest-now-decrypt-later exposed — verify the cert key algorithm and plan a PQC-hybrid (X25519MLKEM768) TLS migration.",
+      "remediation": "Enable hybrid PQC key exchange (X25519MLKEM768) once the proxy/gRPC stack supports it; re-key certificates to PQC signatures (ML-DSA) when available.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "19_tf_azurerm_appgw_policy/appgw.tf",
+        "line": 51,
+        "column": 3,
+        "snippet": "ssl_certificate {"
+      }
+    },
+    {
+      "fingerprint": "2a46420da80a1c7d9dc228ed4cf477f5dbf2dbdf643b7c35a496f5803001fd8a",
+      "ruleId": "ssh-public-key",
+      "title": "Classical SSH public key (ssh-rsa)",
+      "category": "certificate",
+      "severity": "low",
+      "confidence": "medium",
+      "algorithm": "RSA",
+      "hndl": false,
+      "message": "SSH public key type \"ssh-rsa\" is a classical key forgeable by a quantum attacker.",
+      "remediation": "Plan migration to PQC-capable SSH: prefer the mlkem768x25519-sha256 KEX (ML-KEM-768 hybrid, OpenSSH 10's default since Apr 2025); sntrup761x25519 is an acceptable interim. Rotate to PQC host keys as they land.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "20_tf_azurerm_vm_ssh/variables.tf",
+        "line": 3,
+        "column": 14
+      }
+    },
+    {
+      "fingerprint": "b3b40e407c7a03374b8097bfb1e89c5aa87a932441bc933533d602ac192eff81",
+      "ruleId": "cloud-kms-rsa",
+      "title": "Cloud KMS RSA key",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Mints a classical RSA key via a cloud KMS SDK (AWS/GCP/Azure); harvest-now-decrypt-later exposed for encryption.",
+      "remediation": "Plan migration to PQC as cloud KMS adds ML-KEM / ML-DSA key specs.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "22_tf_gcp_kms_keys/kms.tf",
+        "line": 12,
+        "column": 18,
+        "snippet": "algorithm = \"RSA_SIGN_PKCS1_3072_SHA256\""
+      }
+    },
+    {
+      "fingerprint": "47bb6f4eb1389229e94807fba6ebe44c517d928b14fce7611e5b77422a255b0d",
+      "ruleId": "tf-rsa-key",
+      "title": "Terraform RSA key",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Terraform provisions a classical RSA key, which is not quantum-safe.",
+      "remediation": "Plan migration to PQC (ML-KEM-768 for encryption, ML-DSA-65 for signatures).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "22_tf_gcp_kms_keys/kms.tf",
+        "line": 12,
+        "column": 5,
+        "snippet": "algorithm = \"RSA_SIGN_PKCS1_3072_SHA256\""
+      }
+    },
+    {
+      "fingerprint": "5398b6d13cb4a19bd8eed2b31f9a3fd84a68953ae16cda1a39a3a5ee2779ce11",
+      "ruleId": "cloud-kms-ec",
+      "title": "Cloud KMS EC key",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDH",
+      "hndl": true,
+      "message": "Mints a classical EC key via a cloud KMS SDK (AWS/GCP/Azure); EC keys feed ECDSA signatures and ECDH key agreement (the ECDH path is harvest-now-decrypt-later exposed).",
+      "remediation": "For key agreement: hybrid X25519MLKEM768 (ML-KEM-768). For signatures: ML-DSA-65 (FIPS 204).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "22_tf_gcp_kms_keys/kms.tf",
+        "line": 34,
+        "column": 18,
+        "snippet": "algorithm = \"EC_SIGN_P256_SHA256\""
+      }
+    },
+    {
+      "fingerprint": "edd6a3d3c56757290d0a1523c29a3406cb0d94d8ee5add01966513d53156a6d3",
+      "ruleId": "tf-ecdsa-key",
+      "title": "Terraform ECDSA key",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDSA",
+      "hndl": false,
+      "message": "Terraform provisions a classical ECDSA key, forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "22_tf_gcp_kms_keys/kms.tf",
+        "line": 34,
+        "column": 5,
+        "snippet": "algorithm = \"EC_SIGN_P256_SHA256\""
+      }
+    },
+    {
+      "fingerprint": "61b68914915becef9796a0dc4e7d34e0d4b125dae959b00a4e10109928153229",
+      "ruleId": "cloud-kms-rsa",
+      "title": "Cloud KMS RSA key",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Mints a classical RSA key via a cloud KMS SDK (AWS/GCP/Azure); harvest-now-decrypt-later exposed for encryption.",
+      "remediation": "Plan migration to PQC as cloud KMS adds ML-KEM / ML-DSA key specs.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "23_tf_gcp_artifact_signer/terraform.tfvars",
+        "line": 2,
+        "column": 21,
+        "snippet": "signer_algorithm = \"RSA_SIGN_PKCS1_4096_SHA256\""
+      }
+    },
+    {
+      "fingerprint": "ebb1baad7ea36fa8fc31b5f87e87c6983dd8731274759abeb2e3321f4c9a2fc0",
+      "ruleId": "k8s-certmanager-ecdsa",
+      "title": "cert-manager ECDSA key",
+      "category": "certificate",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "ECDSA",
+      "hndl": false,
+      "message": "cert-manager mints certificates with a classical ECDSA key, forgeable by a quantum attacker.",
+      "remediation": "Plan migration to ML-DSA-65 (FIPS 204) certificate keys.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "24_k8s_cert_manager/certificates.yaml",
+        "line": 14,
+        "column": 5,
+        "snippet": "algorithm: ECDSA"
+      }
+    },
+    {
+      "fingerprint": "e533a52cd30dc9bd4c08fef53eb26c7b8fce76c25301792c96eb35c34566145a",
+      "ruleId": "k8s-certmanager-ed25519",
+      "title": "cert-manager Ed25519 key",
+      "category": "certificate",
+      "severity": "low",
+      "confidence": "high",
+      "algorithm": "EdDSA",
+      "hndl": false,
+      "message": "cert-manager mints certificates with a classical Ed25519 key, forgeable by a quantum attacker.",
+      "remediation": "Plan migration to ML-DSA-65 (FIPS 204) certificate keys.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "24_k8s_cert_manager/certificates.yaml",
+        "line": 30,
+        "column": 5,
+        "snippet": "algorithm: Ed25519"
+      }
+    },
+    {
+      "fingerprint": "d51532bf879b348d24600fd18d3a0e90c720a3db8c17aa1b7c21301e5bb4a81a",
+      "ruleId": "k8s-certmanager-rsa",
+      "title": "cert-manager RSA key",
+      "category": "certificate",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "cert-manager mints certificates with a classical RSA key, which is not quantum-safe.",
+      "remediation": "Plan migration to PQC certificate keys (ML-DSA-65) as the CA/issuer chain adds support.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "24_k8s_cert_manager/certificates.yaml",
+        "line": 45,
+        "column": 5,
+        "snippet": "algorithm: RSA"
+      }
+    },
+    {
+      "fingerprint": "67e2ff6f9d98207d9da4765aa336f762b56fd9b8e2d340490dfb121ec2c5bf78",
+      "ruleId": "cfn-acm-ec",
+      "title": "CloudFormation ACM EC certificate",
+      "category": "certificate",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDSA",
+      "hndl": false,
+      "message": "CloudFormation provisions an ACM certificate with a classical EC key, forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "31_cfn_acm_certs/certs.yaml",
+        "line": 16,
+        "column": 7,
+        "snippet": "KeyAlgorithm: EC_secp384r1"
+      }
+    },
+    {
+      "fingerprint": "ba2615420e360deb69c4bf119a92cc7a7f0a926dcec12f428393fbe4222f141a",
+      "ruleId": "bicep-keyvault-ec",
+      "title": "Bicep Azure Key Vault EC key",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDH",
+      "hndl": true,
+      "message": "Bicep provisions a classical EC Azure Key Vault key; EC keys feed ECDSA signatures and ECDH key agreement (the ECDH path is harvest-now-decrypt-later exposed).",
+      "remediation": "For key agreement: hybrid X25519MLKEM768 (ML-KEM-768). For signatures: ML-DSA-65 (FIPS 204).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "35_bicep_key_vault_keys/keys.bicep",
+        "line": 25,
+        "column": 5,
+        "snippet": "kty: 'EC-HSM'"
+      }
+    },
+    {
+      "fingerprint": "19a69faae7c94f2fdb415338eb169c8ce4745df6150bcdf5b35a303691434c5a",
+      "ruleId": "cloud-kms-rsa",
+      "title": "Cloud KMS RSA key",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Mints a classical RSA key via a cloud KMS SDK (AWS/GCP/Azure); harvest-now-decrypt-later exposed for encryption.",
+      "remediation": "Plan migration to PQC as cloud KMS adds ML-KEM / ML-DSA key specs.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "40_pulumi_ts_aws/index.ts",
+        "line": 6,
+        "column": 5,
+        "snippet": "customerMasterKeySpec: \"RSA_2048\","
+      }
+    },
+    {
+      "fingerprint": "cbe76a0ae3cb0cc946ed4ba34e570e82433ab50f90b879a4c291350122ae3e7c",
+      "ruleId": "pulumi-tls-ecdsa",
+      "title": "Pulumi tls.PrivateKey ECDSA key",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDSA",
+      "hndl": false,
+      "message": "Pulumi provisions a classical ECDSA key (tls.PrivateKey), forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "40_pulumi_ts_aws/index.ts",
+        "line": 20,
+        "column": 5,
+        "snippet": "algorithm: \"ECDSA\","
+      }
+    },
+    {
+      "fingerprint": "bd7db92c4e2726feac53a2fc17111cb5d9f72909f42898aea7f5eec0215e7871",
+      "ruleId": "tf-rsa-key",
+      "title": "Terraform RSA key",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Terraform provisions a classical RSA key, which is not quantum-safe.",
+      "remediation": "Plan migration to PQC (ML-KEM-768 for encryption, ML-DSA-65 for signatures).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "44_tf_test_ca/main.tf",
+        "line": 8,
+        "column": 3,
+        "snippet": "algorithm = \"RSA\""
+      }
+    }
+  ]
+}

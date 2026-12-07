@@ -1,0 +1,83 @@
+{
+  "toolVersion": "qprobe 0.12.0",
+  "root": "127.0.0.1:8450",
+  "startedAt": "2026-12-06T13:49:07.724Z",
+  "finishedAt": "2026-12-06T13:49:07.747Z",
+  "filesScanned": 1,
+  "inventory": {
+    "readinessScore": 97,
+    "hndlCount": 0,
+    "bySeverity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 1,
+      "info": 0
+    },
+    "byCategory": {
+      "certificate": 1
+    },
+    "byAlgorithm": {
+      "RSA": 1
+    },
+    "assets": [
+      {
+        "algorithm": "RSA",
+        "kind": "other",
+        "posture": "quantum-vulnerable",
+        "count": 1,
+        "locations": [
+          {
+            "file": "127.0.0.1:8450",
+            "line": 1
+          }
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "fingerprint": "b972a45137b5f8a0b0854d98d800270251b2cf6b692a12085b856d914b01e8da",
+      "ruleId": "qprobe-tls-classical-cert",
+      "title": "Classical certificate key",
+      "category": "certificate",
+      "severity": "low",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": false,
+      "message": "Leaf certificate uses a classical RSA-2048 key, signed by the CA with RSA; its signature is forgeable once a CRQC exists.",
+      "remediation": "Plan migration to ML-DSA-65 (FIPS 204) certificate keys as your CA adds support.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "127.0.0.1:8450",
+        "line": 1
+      }
+    }
+  ],
+  "endpoints": [
+    {
+      "target": "127.0.0.1:8450",
+      "mode": "tls",
+      "positives": [
+        "PQC-hybrid TLS (X25519MLKEM768) selected"
+      ],
+      "tls": {
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "kexGroup": "X25519",
+        "kexType": "ECDH",
+        "certKeyType": "RSA",
+        "certKeyBits": 2048,
+        "certSubject": "localhost",
+        "certSigFamily": "RSA",
+        "certSigOid": "1.2.840.113549.1.1.11"
+      },
+      "hybrid": {
+        "hybridSelected": true,
+        "selectedGroup": 4588,
+        "isHelloRetryRequest": false,
+        "negotiatedVersion": 772
+      }
+    }
+  ]
+}

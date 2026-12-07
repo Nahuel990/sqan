@@ -1,0 +1,11 @@
+{
+  "name": "shipping-portal",
+  "version": "2.3.0",
+  "private": true,
+  "main": "server.js",
+  "dependencies": {
+    "config": "3.3.12",
+    "express": "4.21.1",
+    "jsonwebtoken": "9.0.2"
+  }
+}

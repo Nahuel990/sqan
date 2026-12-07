@@ -1,0 +1,10 @@
+replicaCount: 2
+image:
+  repository: registry.example.com/billing
+  tag: "1.9.3"
+certificate:
+  issuer: internal-ca
+  keyAlgorithm: RSA
+  keySize: 4096
+  dnsNames:
+    - billing.internal.example.com

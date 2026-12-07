@@ -1,0 +1,4 @@
+{
+    "name": "example/secure-drop",
+    "require": { "php": "^8.3", "ext-sodium": "*", "slim/slim": "4.14.0" }
+}

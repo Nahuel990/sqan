@@ -1,0 +1,112 @@
+{
+  "toolVersion": "qprobe 0.12.0",
+  "root": "127.0.0.1:8444",
+  "startedAt": "2026-12-06T13:32:53.141Z",
+  "finishedAt": "2026-12-06T13:32:53.164Z",
+  "filesScanned": 1,
+  "inventory": {
+    "readinessScore": 90,
+    "hndlCount": 1,
+    "bySeverity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "low": 1,
+      "info": 0
+    },
+    "byCategory": {
+      "key-exchange": 1,
+      "certificate": 1
+    },
+    "byAlgorithm": {
+      "X25519": 1,
+      "ECDSA": 1
+    },
+    "assets": [
+      {
+        "algorithm": "ECDSA",
+        "kind": "other",
+        "posture": "quantum-vulnerable",
+        "count": 1,
+        "locations": [
+          {
+            "file": "127.0.0.1:8444",
+            "line": 1
+          }
+        ]
+      },
+      {
+        "algorithm": "X25519",
+        "kind": "key-agreement",
+        "posture": "quantum-vulnerable",
+        "count": 1,
+        "locations": [
+          {
+            "file": "127.0.0.1:8444",
+            "line": 1
+          }
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "fingerprint": "16681dfde0ee651f5ffb71b42dec67f9de0d92a53424fe2a207a970ae2f2968a",
+      "ruleId": "qprobe-tls-classical-kex",
+      "title": "Classical TLS key exchange (no PQC hybrid)",
+      "category": "key-exchange",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "X25519",
+      "hndl": true,
+      "message": "TLS key exchange is classical X25519; the session key is harvest-now-decrypt-later exposed and the server did not select a PQC-hybrid group (X25519MLKEM768).",
+      "remediation": "Enable a PQC-hybrid key-exchange group (X25519MLKEM768) on the TLS terminator.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "127.0.0.1:8444",
+        "line": 1
+      }
+    },
+    {
+      "fingerprint": "5dcce22d457fc89b4ab903559786030269afc2bd9c5dc1966f77fde450354ce8",
+      "ruleId": "qprobe-tls-classical-cert",
+      "title": "Classical certificate key",
+      "category": "certificate",
+      "severity": "low",
+      "confidence": "high",
+      "algorithm": "ECDSA",
+      "hndl": false,
+      "message": "Leaf certificate uses a classical EC(prime256v1)-256 key, signed by the CA with ECDSA; its signature is forgeable once a CRQC exists.",
+      "remediation": "Plan migration to ML-DSA-65 (FIPS 204) certificate keys as your CA adds support.",
+      "cwe": "CWE-326",
+      "location": {
+        "file": "127.0.0.1:8444",
+        "line": 1
+      }
+    }
+  ],
+  "endpoints": [
+    {
+      "target": "127.0.0.1:8444",
+      "mode": "tls",
+      "positives": [],
+      "tls": {
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "kexGroup": "X25519",
+        "kexType": "ECDH",
+        "certKeyType": "EC(prime256v1)",
+        "certKeyBits": 256,
+        "certSubject": "localhost",
+        "certSigFamily": "ECDSA",
+        "certSigOid": "1.2.840.10045.4.3.2"
+      },
+      "hybrid": {
+        "hybridSelected": false,
+        "selectedGroup": 29,
+        "isHelloRetryRequest": false,
+        "negotiatedVersion": 772
+      }
+    }
+  ]
+}

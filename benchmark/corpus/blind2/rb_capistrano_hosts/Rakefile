@@ -1,0 +1,21 @@
+require "net/ssh"
+require "openssl"
+require_relative "lib/fleet/ssh_options"
+
+HOSTS = %w[app-1.example.internal app-2.example.internal].freeze
+
+desc "Create the deploy key used by CI (written to tmp/deploy_key)"
+task :deploy_key do
+  key = OpenSSL::PKey::RSA.new(4096)
+  File.write("tmp/deploy_key", key.private_to_pem, perm: 0o600)
+  puts key.public_key.to_pem
+end
+
+desc "Restart the app on every host"
+task :restart do
+  HOSTS.each do |host|
+    Net::SSH.start(host, "deploy", keys: ["tmp/deploy_key"], **Fleet::SSH_OPTIONS) do |ssh|
+      puts ssh.exec!("sudo systemctl restart app")
+    end
+  end
+end

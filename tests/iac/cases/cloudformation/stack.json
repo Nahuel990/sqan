@@ -1,0 +1,32 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Parameters": {
+    "MacSpec": {
+      "Type": "String",
+      "Default": "HMAC_256"
+    }
+  },
+  "Resources": {
+    "MacKey": {
+      "Type": "AWS::KMS::Key",
+      "Properties": {
+        "KeySpec": {"Ref": "MacSpec"},
+        "KeyUsage": "GENERATE_VERIFY_MAC"
+      }
+    },
+    "TlsListener": {
+      "Type": "AWS::ElasticLoadBalancingV2::Listener",
+      "Properties": {
+        "Protocol": "TLS",
+        "Port": 443,
+        "SslPolicy": "ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09"
+      }
+    },
+    "Api": {
+      "Type": "AWS::ApiGateway::DomainName",
+      "Properties": {
+        "DomainName": "api.example.com"
+      }
+    }
+  }
+}

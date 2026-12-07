@@ -1,0 +1,8 @@
+replicaCount: 2
+image:
+  repository: ghcr.io/example/admission-webhook
+  tag: 0.8.2
+certificate:
+  issuer: internal-ca
+  keyAlgorithm: Ed25519
+  duration: 2160h

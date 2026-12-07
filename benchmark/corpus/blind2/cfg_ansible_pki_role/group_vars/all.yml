@@ -1,0 +1,4 @@
+pki_dir: /etc/pki/internal
+pki_key_type: ECC
+pki_curve: secp384r1
+ssh_host_key_type: ed25519

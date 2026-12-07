@@ -1,0 +1,170 @@
+{
+  "tool": "pq-inventory",
+  "version": "dev",
+  "generated_at": "2026-12-06T18:16:06.27277Z",
+  "duration": "7ms",
+  "profile": {
+    "name": "interim-2026-12",
+    "version": 3,
+    "title": "Interim (December 2026)",
+    "description": "Curves other than P-384/P-521, EdDSA, DSA, deprecated DH and pairing-based cryptography are at risk because the advisory lists them as not approved. The advisory gives no reason; the claim that 256-bit curves are weakened by a classical attack is an inference and is labelled as one. RSA-3072+ and P-384 are stopgaps, RSA-2048 is for legacy support only, and hybrid post-quantum key exchange is expected."
+  },
+  "applicability": "The interim-2026-12 and cnsa-2.0 profiles follow NSA advisory PP-26-4956, which is written for National Security Systems, the Department of War and the Defense Industrial Base. Applying it to other organizations is a choice. Use the nist-ir-8547 profile for the conventional NIST timeline.",
+  "inputs": {
+    "repo": "1"
+  },
+  "summary": {
+    "assets": 3,
+    "by_status": {
+      "at-risk": 1,
+      "stopgap": 2
+    },
+    "by_severity": {
+      "high": 1,
+      "low": 2
+    },
+    "tls_endpoints": 0,
+    "tls_pq_negotiated": 0,
+    "tls_pq_supported_not_negotiated": 0
+  },
+  "findings": [
+    {
+      "rank": 1,
+      "tier": 2,
+      "flagged": false,
+      "score": 54,
+      "severity": "high",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "d682e930a00c3520",
+        "source": "repo",
+        "location": "16_tf_ec2_key_pairs/keypairs.tf:8",
+        "usage": "signature",
+        "algorithm": "Ed25519",
+        "key_bits": 256,
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "SSH public key (Ed25519) committed at 16_tf_ec2_key_pairs/keypairs.tf:8",
+          "observed_at": "2026-12-06T18:16:06.265528Z"
+        },
+        "confidence": "high",
+        "fingerprint": "SHA256:MSKOrjXpXtLf4aTB740Q5kRqRZ6SWpt5BgrlTNUQ66g",
+        "path": "16_tf_ec2_key_pairs/keypairs.tf",
+        "line": 8,
+        "attributes": {
+          "key_format": "openssh-public-key",
+          "ssh_key_type": "ssh-ed25519"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-key-material",
+        "action": "certificates-pki",
+        "title": "Replace the Ed25519 key committed at 16_tf_ec2_key_pairs/keypairs.tf:8",
+        "steps": [
+          "A Ed25519 public key or certificate (openssh-public-key) is committed at 16_tf_ec2_key_pairs/keypairs.tf:8. Find what trusts it (pinned key, authorized_keys, JWKS, trust store).",
+          "Replace it with an ML-DSA key where the consumer supports it, otherwise ECDSA P-384 or RSA-3072+ as a stopgap. For a certificate, reissue at the next renewal with the new key.",
+          "If the consumer cannot change yet, record it in the mitigation plan."
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "tier": 3,
+      "flagged": false,
+      "score": 22,
+      "severity": "low",
+      "classification": {
+        "status": "stopgap",
+        "basis": "guidance",
+        "rule_id": "classical-stopgap",
+        "rule_title": "RSA-3072+ and P-384 as stopgaps",
+        "source": "NSA PP-26-4956 p.2 (RSA-3072 or P-384 as base size) and p.7 (CNSA 1.0) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "note": "Still quantum-vulnerable (harvest now, decrypt later). Acceptable while you migrate to ML-KEM / ML-DSA."
+      },
+      "asset": {
+        "id": "d5360035c0ce1b6e",
+        "source": "repo",
+        "location": "16_tf_ec2_key_pairs/keypairs.tf:3",
+        "usage": "signature",
+        "algorithm": "RSA-3072",
+        "key_bits": 3072,
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "SSH public key (RSA-3072) committed at 16_tf_ec2_key_pairs/keypairs.tf:3",
+          "observed_at": "2026-12-06T18:16:06.265528Z"
+        },
+        "confidence": "high",
+        "fingerprint": "SHA256:ssJ6fxCFcBxe831Rmmn9hZCzNvR+Savl8B9/OPksf94",
+        "path": "16_tf_ec2_key_pairs/keypairs.tf",
+        "line": 3,
+        "attributes": {
+          "key_format": "openssh-public-key",
+          "ssh_key_type": "ssh-rsa"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-stopgap",
+        "action": "upgrade",
+        "title": "Keep RSA-3072 at 16_tf_ec2_key_pairs/keypairs.tf:3 for now; plan the post-quantum replacement",
+        "steps": [
+          "RSA-3072 is an acceptable stopgap under this profile.",
+          "Plan the move to ML-KEM (key exchange) or ML-DSA (signatures) when the library and its peers support it."
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "tier": 3,
+      "flagged": false,
+      "score": 22,
+      "severity": "low",
+      "classification": {
+        "status": "stopgap",
+        "basis": "guidance",
+        "rule_id": "classical-stopgap",
+        "rule_title": "RSA-3072+ and P-384 as stopgaps",
+        "source": "NSA PP-26-4956 p.2 (RSA-3072 or P-384 as base size) and p.7 (CNSA 1.0) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "note": "Still quantum-vulnerable (harvest now, decrypt later). Acceptable while you migrate to ML-KEM / ML-DSA."
+      },
+      "asset": {
+        "id": "cfd06ac2d8265a0b",
+        "source": "repo",
+        "location": "20_tf_azurerm_vm_ssh/variables.tf:3",
+        "usage": "signature",
+        "algorithm": "RSA-4096",
+        "key_bits": 4096,
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "SSH public key (RSA-4096) committed at 20_tf_azurerm_vm_ssh/variables.tf:3",
+          "observed_at": "2026-12-06T18:16:06.265528Z"
+        },
+        "confidence": "high",
+        "fingerprint": "SHA256:mH2D37ntrwMCk+JmT5ajcvI8teOktFpDZ0d7N7ym4iI",
+        "path": "20_tf_azurerm_vm_ssh/variables.tf",
+        "line": 3,
+        "attributes": {
+          "key_format": "openssh-public-key",
+          "ssh_key_type": "ssh-rsa"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-stopgap",
+        "action": "upgrade",
+        "title": "Keep RSA-4096 at 20_tf_azurerm_vm_ssh/variables.tf:3 for now; plan the post-quantum replacement",
+        "steps": [
+          "RSA-4096 is an acceptable stopgap under this profile.",
+          "Plan the move to ML-KEM (key exchange) or ML-DSA (signatures) when the library and its peers support it."
+        ]
+      }
+    }
+  ]
+}

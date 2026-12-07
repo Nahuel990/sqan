@@ -1,0 +1,12 @@
+{"tool":"pqinv","run":1,"seconds":0.114}
+{"tool":"pqcensus","run":1,"seconds":0.299}
+{"tool":"qscan","run":1,"seconds":0.3}
+{"tool":"cdxgen","run":1,"seconds":8.967}
+{"tool":"pqinv","run":2,"seconds":0.086}
+{"tool":"pqcensus","run":2,"seconds":0.357}
+{"tool":"qscan","run":2,"seconds":0.432}
+{"tool":"cdxgen","run":2,"seconds":8.485}
+{"tool":"pqinv","run":3,"seconds":0.113}
+{"tool":"pqcensus","run":3,"seconds":0.429}
+{"tool":"qscan","run":3,"seconds":0.459}
+{"tool":"cdxgen","run":3,"seconds":8.743}

@@ -1,0 +1,724 @@
+{
+  "crypto_agility": {
+    "components": {
+      "algorithm_selection": {
+        "evidence": [
+          "hard_coded_evidence=1",
+          "configured_evidence=4"
+        ],
+        "score": 45
+      },
+      "certificate_rotation": {
+        "evidence": [
+          "no certificate rotation signal observed"
+        ],
+        "score": 30
+      },
+      "dependency_constraints": {
+        "evidence": [
+          "crypto_dependencies=0",
+          "version_constrained=0"
+        ],
+        "score": 50
+      },
+      "dual_algorithm_support": {
+        "evidence": [
+          "no dual/hybrid signal observed"
+        ],
+        "score": 20
+      },
+      "key_rotation": {
+        "evidence": [
+          "no key rotation signal observed"
+        ],
+        "score": 30
+      },
+      "negotiation": {
+        "evidence": [
+          "no negotiation signal observed"
+        ],
+        "score": 25
+      },
+      "policy_centralization": {
+        "evidence": [
+          "no central policy signal observed"
+        ],
+        "score": 25
+      },
+      "provider_centralization": {
+        "evidence": [
+          "no centralized crypto provider path observed"
+        ],
+        "score": 30
+      }
+    },
+    "method": "Transparent deterministic signals; absence of a static signal is not proof that a capability does not exist. The 0-100 value is a declared engineering scale, not a normalized population percentile and not an externally calibrated maturity score. Scores are equal-weight component averages, and a mixed hard-coded plus configured signal can score below a no-signal baseline because ambiguity is penalized.",
+    "overall_score": 32,
+    "scale": "0-100",
+    "schema_version": 1
+  },
+  "dependencies": [],
+  "findings": [
+    {
+      "algorithm": "ECDSA",
+      "analyzer": "structured-config",
+      "category": "protocol-configuration",
+      "confidence": "MEDIUM",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "structured config algorithm=ECDSA",
+          "references": [
+            "NIST.FIPS.204",
+            "NIST.FIPS.205",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "389fa4507cd536c67db35b80b06ab0b0b034b7a5c67cf9a2d06ed00876d568f9",
+          "type": "structured_config"
+        }
+      ],
+      "finding_id": "QG-a865c7a0bd45d01c8c4f",
+      "migration_confidence": "MEDIUM",
+      "migration_target": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "ECDSA is Shor-relevant; the observed purpose anchors authenticity or signatures.",
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-ECDSA-SIGNATURE",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "24_k8s_cert_manager/certificates.yaml",
+        "span": {
+          "end_column": 20,
+          "end_line": 14,
+          "start_column": 0,
+          "start_line": 14
+        },
+        "symbol": "algorithm"
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "EdDSA",
+      "analyzer": "structured-config",
+      "category": "protocol-configuration",
+      "confidence": "MEDIUM",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "structured config algorithm=Ed25519",
+          "references": [
+            "NIST.FIPS.204",
+            "NIST.FIPS.205",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "381004f8c7897d5ab2198c9cc2ab81a831f5d0827472a728c0e991e0b44da189",
+          "type": "structured_config"
+        }
+      ],
+      "finding_id": "QG-9bcb7c951ed99dbcadc5",
+      "migration_confidence": "MEDIUM",
+      "migration_target": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "EdDSA is Shor-relevant; the observed purpose anchors authenticity or signatures.",
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-EDDSA-SIGNATURE",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "24_k8s_cert_manager/certificates.yaml",
+        "span": {
+          "end_column": 22,
+          "end_line": 30,
+          "start_column": 0,
+          "start_line": 30
+        },
+        "symbol": "algorithm"
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "RSA",
+      "analyzer": "structured-config",
+      "category": "protocol-configuration",
+      "confidence": "MEDIUM",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "structured config algorithm=RSA",
+          "references": [
+            "QG.ENGINEERING"
+          ],
+          "snippet_sha256": "87a10fd1d9e3a3053e470d38f1f4074c2fe39e5c0e24a5f3ec590cec50ffc317",
+          "type": "structured_config"
+        }
+      ],
+      "finding_id": "QG-64e2fc5cc6afd7c031dd",
+      "migration_confidence": "UNKNOWN",
+      "migration_target": [],
+      "purpose": "UNKNOWN",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "RSA is Shor-relevant; the downstream purpose is not verified, so the tool abstains from a purpose-specific critical rating.",
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "rule_id": "QG-UNKNOWN-CRYPTO",
+      "schema_version": 1,
+      "severity": "MEDIUM",
+      "source": {
+        "path": "24_k8s_cert_manager/certificates.yaml",
+        "span": {
+          "end_column": 18,
+          "end_line": 45,
+          "start_column": 0,
+          "start_line": 45
+        },
+        "symbol": "algorithm"
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "ECDSA",
+      "analyzer": "structured-config",
+      "category": "protocol-configuration",
+      "confidence": "MEDIUM",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "structured config algorithm=ECDSA",
+          "references": [
+            "NIST.FIPS.204",
+            "NIST.FIPS.205",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "389fa4507cd536c67db35b80b06ab0b0b034b7a5c67cf9a2d06ed00876d568f9",
+          "type": "structured_config"
+        }
+      ],
+      "finding_id": "QG-594f7c13ea6aed598311",
+      "migration_confidence": "MEDIUM",
+      "migration_target": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "ECDSA is Shor-relevant; the observed purpose anchors authenticity or signatures.",
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-ECDSA-SIGNATURE",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "26_helm_status_page/values.yaml",
+        "span": {
+          "end_column": 18,
+          "end_line": 3,
+          "start_column": 0,
+          "start_line": 3
+        },
+        "symbol": "algorithm"
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "ECDSA",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: ECDSA/signature token or API",
+          "references": [
+            "NIST.FIPS.204",
+            "NIST.FIPS.205",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "fcd7736e366a7861432048d9996bf27c9433ec6be50791b77a404886aadb9b27",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-9b041bd9df289505a6b8",
+      "migration_confidence": "LOW",
+      "migration_target": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "ECDSA is Shor-relevant; the observed purpose anchors authenticity or signatures; low evidence confidence limits authoritative severity.",
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-ECDSA-SIGNATURE",
+      "schema_version": 1,
+      "severity": "MEDIUM",
+      "source": {
+        "path": "40_pulumi_ts_aws/index.ts",
+        "span": {
+          "end_column": 21,
+          "end_line": 20,
+          "start_column": 16,
+          "start_line": 20
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    }
+  ],
+  "hndl": {
+    "affected_finding_ids": [],
+    "default_policy": "No enterprise data lifecycle is invented; missing context remains UNKNOWN.",
+    "inputs": {
+      "confidentiality_lifetime_years": null,
+      "data_sensitivity": null,
+      "exposure": null,
+      "system_context": null
+    },
+    "rationale": "No Shor-vulnerable confidentiality or key-establishment call site was verified by the current static scan.",
+    "schema_version": 1,
+    "status": "NO_STATIC_CONFIDENTIALITY_SIGNAL",
+    "unknown_inputs": [
+      "data_sensitivity",
+      "confidentiality_lifetime_years",
+      "system_context",
+      "exposure"
+    ]
+  },
+  "inventory": [
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-67fb0107e77b73b16552",
+      "asset_type": "protocol-configuration",
+      "confidence": "MEDIUM",
+      "dependency": null,
+      "name": "RSA unknown",
+      "provenance": [
+        "QG-64e2fc5cc6afd7c031dd",
+        "structured-config"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "24_k8s_cert_manager/certificates.yaml",
+        "span": {
+          "end_column": 18,
+          "end_line": 45,
+          "start_column": 0,
+          "start_line": 45
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-71042df7d8e6eda387c5",
+      "asset_type": "signing-workflow",
+      "confidence": "MEDIUM",
+      "dependency": null,
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-594f7c13ea6aed598311",
+        "structured-config"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "26_helm_status_page/values.yaml",
+        "span": {
+          "end_column": 18,
+          "end_line": 3,
+          "start_column": 0,
+          "start_line": 3
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-c100d9df6df46a2b7d25",
+      "asset_type": "signing-workflow",
+      "confidence": "MEDIUM",
+      "dependency": null,
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-a865c7a0bd45d01c8c4f",
+        "structured-config"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "24_k8s_cert_manager/certificates.yaml",
+        "span": {
+          "end_column": 20,
+          "end_line": 14,
+          "start_column": 0,
+          "start_line": 14
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-e29f0d69d34f6fb8e7ed",
+      "asset_type": "signing-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-9b041bd9df289505a6b8",
+        "experimental-text"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "40_pulumi_ts_aws/index.ts",
+        "span": {
+          "end_column": 21,
+          "end_line": 20,
+          "start_column": 16,
+          "start_line": 20
+        }
+      }
+    },
+    {
+      "algorithm": "EdDSA",
+      "asset_id": "QGA-c5a713b97f46df385985",
+      "asset_type": "signing-workflow",
+      "confidence": "MEDIUM",
+      "dependency": null,
+      "name": "EdDSA signature",
+      "provenance": [
+        "QG-9bcb7c951ed99dbcadc5",
+        "structured-config"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "24_k8s_cert_manager/certificates.yaml",
+        "span": {
+          "end_column": 22,
+          "end_line": 30,
+          "start_column": 0,
+          "start_line": 30
+        }
+      }
+    }
+  ],
+  "limits": {
+    "max_file_bytes": 2097152,
+    "max_files": 10000,
+    "max_total_bytes": 104857600,
+    "skipped": {
+      "binary": 0,
+      "byte_limit": 0,
+      "file_limit": 0,
+      "permission": 0,
+      "symlink": 0,
+      "too_large": 0,
+      "walk_error": 0
+    }
+  },
+  "migration_plans": [
+    {
+      "affected_call_sites": [
+        {
+          "path": "24_k8s_cert_manager/certificates.yaml"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-64e2fc5cc6afd7c031dd",
+      "plan_id": "QGP-61913d316d639d20943f",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "24_k8s_cert_manager/certificates.yaml"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "EdDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-9bcb7c951ed99dbcadc5",
+      "plan_id": "QGP-8968bd33dfab92667262",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "24_k8s_cert_manager/certificates.yaml"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-a865c7a0bd45d01c8c4f",
+      "plan_id": "QGP-71b860318bfd8ce6196d",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "26_helm_status_page/values.yaml"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-594f7c13ea6aed598311",
+      "plan_id": "QGP-3c11e3e24a1bae18379a",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "40_pulumi_ts_aws/index.ts"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-9b041bd9df289505a6b8",
+      "plan_id": "QGP-624e5642ae345bb268f3",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    }
+  ],
+  "parser_errors": [],
+  "repository": "blind_iac",
+  "schema_version": 1,
+  "summary": {
+    "active_findings": 5,
+    "bytes_analyzed": 11302,
+    "crypto_assets": 5,
+    "dependencies": 0,
+    "files_analyzed": 26,
+    "findings": 5,
+    "suppressed_findings": 0
+  },
+  "suppressions": [],
+  "tool": {
+    "name": "PQCensus",
+    "version": "0.1.0"
+  }
+}

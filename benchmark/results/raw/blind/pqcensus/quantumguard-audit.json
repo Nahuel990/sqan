@@ -1,0 +1,4560 @@
+{
+  "crypto_agility": {
+    "components": {
+      "algorithm_selection": {
+        "evidence": [
+          "hard_coded_evidence=33",
+          "configured_evidence=4"
+        ],
+        "score": 45
+      },
+      "certificate_rotation": {
+        "evidence": [
+          "no certificate rotation signal observed"
+        ],
+        "score": 30
+      },
+      "dependency_constraints": {
+        "evidence": [
+          "crypto_dependencies=11",
+          "version_constrained=10"
+        ],
+        "score": 40
+      },
+      "dual_algorithm_support": {
+        "evidence": [
+          "no dual/hybrid signal observed"
+        ],
+        "score": 20
+      },
+      "key_rotation": {
+        "evidence": [
+          "no key rotation signal observed"
+        ],
+        "score": 30
+      },
+      "negotiation": {
+        "evidence": [
+          "no negotiation signal observed"
+        ],
+        "score": 25
+      },
+      "policy_centralization": {
+        "evidence": [
+          "no central policy signal observed"
+        ],
+        "score": 25
+      },
+      "provider_centralization": {
+        "evidence": [
+          "no centralized crypto provider path observed"
+        ],
+        "score": 30
+      }
+    },
+    "method": "Transparent deterministic signals; absence of a static signal is not proof that a capability does not exist. The 0-100 value is a declared engineering scale, not a normalized population percentile and not an externally calibrated maturity score. Scores are equal-weight component averages, and a mixed hard-coded plus configured signal can score below a no-signal baseline because ambiguity is penalized.",
+    "overall_score": 31,
+    "scale": "0-100",
+    "schema_version": 1
+  },
+  "dependencies": [
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_mlkem_negative/Cargo.toml",
+      "name": "aes-gcm",
+      "version": "=0.10.3"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_mlkem_negative/Cargo.toml",
+      "name": "ml-kem",
+      "version": "=0.2.1"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_mlkem_negative/Cargo.toml",
+      "name": "rand",
+      "version": "=0.8.5"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_rsa_exporter/Cargo.toml",
+      "name": "rand",
+      "version": "=0.8.5"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_rustls_gateway/Cargo.toml",
+      "name": "rcgen",
+      "version": "=0.13.2"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_ring_notary/Cargo.toml",
+      "name": "ring",
+      "version": "=0.17.8"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_rsa_exporter/Cargo.toml",
+      "name": "rsa",
+      "version": "=0.9.6"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_rustls_gateway/Cargo.toml",
+      "name": "rustls",
+      "version": "=0.23.27"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_mlkem_negative/Cargo.toml",
+      "name": "sha2",
+      "version": "=0.10.8"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cpp",
+      "manifest": "c_tls_listener/CMakeLists.txt",
+      "name": "OpenSSL",
+      "version": null
+    },
+    {
+      "direct": true,
+      "ecosystem": "go",
+      "manifest": "go_jwt_service/go.mod",
+      "name": "github.com/golang-jwt/jwt/v5",
+      "version": "v5.2.1"
+    },
+    {
+      "direct": true,
+      "ecosystem": "go",
+      "manifest": "go_ssh_backup/go.mod",
+      "name": "golang.org/x/crypto",
+      "version": "v0.38.0"
+    },
+    {
+      "direct": true,
+      "ecosystem": "go",
+      "manifest": "go_ssh_backup/go.mod",
+      "name": "golang.org/x/sys",
+      "version": "v0.33.0"
+    },
+    {
+      "direct": true,
+      "ecosystem": "maven",
+      "manifest": "java_xdh_legacy/pom.xml",
+      "name": "org.junit.jupiter:junit-jupiter",
+      "version": "5.11.3"
+    },
+    {
+      "direct": true,
+      "ecosystem": "maven",
+      "manifest": "java_spring_webhooks/pom.xml",
+      "name": "org.springframework.boot:spring-boot-starter-oauth2-resource-server",
+      "version": null
+    },
+    {
+      "direct": true,
+      "ecosystem": "maven",
+      "manifest": "java_spring_webhooks/pom.xml",
+      "name": "org.springframework.boot:spring-boot-starter-web",
+      "version": null
+    },
+    {
+      "direct": true,
+      "ecosystem": "npm",
+      "manifest": "js_billing_jwt/package.json",
+      "name": "config",
+      "version": "3.3.12"
+    },
+    {
+      "direct": true,
+      "ecosystem": "npm",
+      "manifest": "js_billing_jwt/package.json",
+      "name": "express",
+      "version": "4.21.1"
+    },
+    {
+      "direct": true,
+      "ecosystem": "npm",
+      "manifest": "js_https_hybrid/package.json",
+      "name": "express",
+      "version": "4.21.1"
+    },
+    {
+      "direct": true,
+      "ecosystem": "npm",
+      "manifest": "js_billing_jwt/package.json",
+      "name": "jsonwebtoken",
+      "version": "9.0.2"
+    },
+    {
+      "direct": true,
+      "ecosystem": "pypi",
+      "manifest": "py_django_simplejwt/requirements.txt",
+      "name": "cryptography",
+      "version": "43.0.1"
+    },
+    {
+      "direct": true,
+      "ecosystem": "pypi",
+      "manifest": "py_ffdhe_gateway/requirements.txt",
+      "name": "cryptography",
+      "version": "43.0.1"
+    },
+    {
+      "direct": true,
+      "ecosystem": "pypi",
+      "manifest": "py_pyjwt_env/requirements.txt",
+      "name": "cryptography",
+      "version": "43.0.1"
+    },
+    {
+      "direct": true,
+      "ecosystem": "pypi",
+      "manifest": "py_receipt_signer/requirements.txt",
+      "name": "cryptography",
+      "version": "43.0.1"
+    },
+    {
+      "direct": true,
+      "ecosystem": "pypi",
+      "manifest": "py_vault_negative/requirements.txt",
+      "name": "cryptography",
+      "version": "43.0.1"
+    },
+    {
+      "direct": true,
+      "ecosystem": "pypi",
+      "manifest": "py_django_simplejwt/requirements.txt",
+      "name": "Django",
+      "version": "4.2.16"
+    },
+    {
+      "direct": true,
+      "ecosystem": "pypi",
+      "manifest": "py_django_simplejwt/requirements.txt",
+      "name": "djangorestframework",
+      "version": "3.15.2"
+    },
+    {
+      "direct": true,
+      "ecosystem": "pypi",
+      "manifest": "py_django_simplejwt/requirements.txt",
+      "name": "djangorestframework-simplejwt",
+      "version": "5.3.1"
+    },
+    {
+      "direct": true,
+      "ecosystem": "pypi",
+      "manifest": "py_paramiko_deploy/requirements.txt",
+      "name": "paramiko",
+      "version": "3.4.0"
+    },
+    {
+      "direct": true,
+      "ecosystem": "pypi",
+      "manifest": "py_pyjwt_env/requirements.txt",
+      "name": "PyJWT",
+      "version": "2.9.0"
+    },
+    {
+      "direct": true,
+      "ecosystem": "pypi",
+      "manifest": "py_paramiko_deploy/requirements.txt",
+      "name": "pytest",
+      "version": "8.3.3"
+    }
+  ],
+  "findings": [
+    {
+      "algorithm": "RSA",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: public-key RSA token or API",
+          "references": [
+            "QG.ENGINEERING"
+          ],
+          "snippet_sha256": "87209cbbdbcb6a27b51e6d9f943df153dd022156924dd4f618ff45d6f2132dde",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-cfa6b14a3e640f4a493e",
+      "migration_confidence": "UNKNOWN",
+      "migration_target": [],
+      "purpose": "UNKNOWN",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "RSA is Shor-relevant; the downstream purpose is not verified, so the tool abstains from a purpose-specific critical rating; low evidence confidence limits authoritative severity.",
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "rule_id": "QG-UNKNOWN-CRYPTO",
+      "schema_version": 1,
+      "severity": "MEDIUM",
+      "source": {
+        "path": "c_device_keys/src/keys.c",
+        "span": {
+          "end_column": 22,
+          "end_line": 4,
+          "start_column": 18,
+          "start_line": 4
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "X25519",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: classical key-agreement token or API",
+          "references": [
+            "NIST.FIPS.203",
+            "NIST.SP.800-227",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "3e60c8c9a1821072b29bdd191260e4be065d633da99d2529de3bbb795641a6e3",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-a5b71e930af0ed026af4",
+      "migration_confidence": "LOW",
+      "migration_target": [
+        "ML-KEM"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity.",
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-X25519-KEY-ESTABLISHMENT",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "c_tls_listener/server.c",
+        "span": {
+          "end_column": 60,
+          "end_line": 12,
+          "start_column": 54,
+          "start_line": 12
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "ECDSA",
+      "analyzer": "structured-config",
+      "category": "protocol-configuration",
+      "confidence": "MEDIUM",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "structured config algorithm=ECDSA",
+          "references": [
+            "NIST.FIPS.204",
+            "NIST.FIPS.205",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "389fa4507cd536c67db35b80b06ab0b0b034b7a5c67cf9a2d06ed00876d568f9",
+          "type": "structured_config"
+        }
+      ],
+      "finding_id": "QG-2465b0333edc1404e89c",
+      "migration_confidence": "MEDIUM",
+      "migration_target": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "ECDSA is Shor-relevant; the observed purpose anchors authenticity or signatures.",
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-ECDSA-SIGNATURE",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "cfg_k8s_certmanager/k8s/certificates.yaml",
+        "span": {
+          "end_column": 20,
+          "end_line": 12,
+          "start_column": 0,
+          "start_line": 12
+        },
+        "symbol": "algorithm"
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "EdDSA",
+      "analyzer": "structured-config",
+      "category": "protocol-configuration",
+      "confidence": "MEDIUM",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "structured config algorithm=Ed25519",
+          "references": [
+            "NIST.FIPS.204",
+            "NIST.FIPS.205",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "381004f8c7897d5ab2198c9cc2ab81a831f5d0827472a728c0e991e0b44da189",
+          "type": "structured_config"
+        }
+      ],
+      "finding_id": "QG-947788ea3e832d9f0cf5",
+      "migration_confidence": "MEDIUM",
+      "migration_target": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "EdDSA is Shor-relevant; the observed purpose anchors authenticity or signatures.",
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-EDDSA-SIGNATURE",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "cfg_k8s_certmanager/k8s/certificates.yaml",
+        "span": {
+          "end_column": 22,
+          "end_line": 28,
+          "start_column": 0,
+          "start_line": 28
+        },
+        "symbol": "algorithm"
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "RSA",
+      "analyzer": "structured-config",
+      "category": "protocol-configuration",
+      "confidence": "MEDIUM",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "structured config Algorithm=RS256",
+          "references": [
+            "NIST.FIPS.204",
+            "NIST.FIPS.205",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "72b885d85336f6b4ef73b1df7125ef8f416e63a00d6167aeb2dcaac3e2ce1446",
+          "type": "structured_config"
+        }
+      ],
+      "finding_id": "QG-8d5e7d20fbb35a64262f",
+      "migration_confidence": "MEDIUM",
+      "migration_target": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "RSA is Shor-relevant; the observed purpose anchors authenticity or signatures.",
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-RSA-SIGNATURE",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "cs_aspnet_api/appsettings.json",
+        "span": {
+          "end_column": 25,
+          "end_line": 5,
+          "start_column": 0,
+          "start_line": 5
+        },
+        "symbol": "Algorithm"
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "RSA",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: public-key RSA token or API",
+          "references": [
+            "QG.ENGINEERING"
+          ],
+          "snippet_sha256": "953502d0bf26dc4d716312e455f5744bb37c70c0aedd37ce9e34edb955d054dd",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-e4454843ddcc5504f7b9",
+      "migration_confidence": "UNKNOWN",
+      "migration_target": [],
+      "purpose": "UNKNOWN",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "RSA is Shor-relevant; the downstream purpose is not verified, so the tool abstains from a purpose-specific critical rating; low evidence confidence limits authoritative severity.",
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "rule_id": "QG-UNKNOWN-CRYPTO",
+      "schema_version": 1,
+      "severity": "MEDIUM",
+      "source": {
+        "path": "go_jwt_service/internal/token/token.go",
+        "span": {
+          "end_column": 19,
+          "end_line": 13,
+          "start_column": 15,
+          "start_line": 13
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "RSA",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: public-key RSA token or API",
+          "references": [
+            "QG.ENGINEERING"
+          ],
+          "snippet_sha256": "1f1b69e3ea175595044e71547fb5a4dd6620d31d5b2dcadca9bf54ddf1380511",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-8b2884ee72410ab80536",
+      "migration_confidence": "UNKNOWN",
+      "migration_target": [],
+      "purpose": "UNKNOWN",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "RSA is Shor-relevant; the downstream purpose is not verified, so the tool abstains from a purpose-specific critical rating; low evidence confidence limits authoritative severity.",
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "rule_id": "QG-UNKNOWN-CRYPTO",
+      "schema_version": 1,
+      "severity": "MEDIUM",
+      "source": {
+        "path": "go_jwt_service/internal/token/token.go",
+        "span": {
+          "end_column": 30,
+          "end_line": 21,
+          "start_column": 26,
+          "start_line": 21
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "RSA",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: public-key RSA token or API",
+          "references": [
+            "QG.ENGINEERING"
+          ],
+          "snippet_sha256": "cea7059a2d7c5347d779d35723217abf33912359a8399b50a94f7f242938c5b1",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-91ac4fc0b1c6a8e0a654",
+      "migration_confidence": "UNKNOWN",
+      "migration_target": [],
+      "purpose": "UNKNOWN",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "RSA is Shor-relevant; the downstream purpose is not verified, so the tool abstains from a purpose-specific critical rating; low evidence confidence limits authoritative severity.",
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "rule_id": "QG-UNKNOWN-CRYPTO",
+      "schema_version": 1,
+      "severity": "MEDIUM",
+      "source": {
+        "path": "go_jwt_service/internal/token/token_test.go",
+        "span": {
+          "end_column": 17,
+          "end_line": 10,
+          "start_column": 13,
+          "start_line": 10
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "ML-KEM",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: PQC KEM token or API",
+          "references": [
+            "NIST.FIPS.203",
+            "NIST.SP.800-227"
+          ],
+          "snippet_sha256": "51b2e868e0d9dddf9f0ceda9b5fc970a73b5b1058a0eee588acf75f758bdd1bb",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-099e4d666e7107a3af9e",
+      "migration_confidence": "UNKNOWN",
+      "migration_target": [],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_risk": "pqc-standard",
+      "rationale": "Experimental .go text evidence found ML-KEM; semantic resolution is not yet claimed.",
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227"
+      ],
+      "rule_id": "QG-ML-KEM",
+      "schema_version": 1,
+      "severity": "INFO",
+      "source": {
+        "path": "go_mlkem_negative/handshake.go",
+        "span": {
+          "end_column": 14,
+          "end_line": 4,
+          "start_column": 9,
+          "start_line": 4
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "ML-KEM",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: PQC KEM token or API",
+          "references": [
+            "NIST.FIPS.203",
+            "NIST.SP.800-227"
+          ],
+          "snippet_sha256": "1c23e1d3ed46b905920d88c0b9be887c0be81915052d26ceb8130c4d61abf5f9",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-0bf0b738898ce89d8527",
+      "migration_confidence": "UNKNOWN",
+      "migration_target": [],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_risk": "pqc-standard",
+      "rationale": "Experimental .go text evidence found ML-KEM; semantic resolution is not yet claimed.",
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227"
+      ],
+      "rule_id": "QG-ML-KEM",
+      "schema_version": 1,
+      "severity": "INFO",
+      "source": {
+        "path": "go_mlkem_negative/handshake.go",
+        "span": {
+          "end_column": 17,
+          "end_line": 11,
+          "start_column": 12,
+          "start_line": 11
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "ECDSA",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: ECDSA/signature token or API",
+          "references": [
+            "NIST.FIPS.204",
+            "NIST.FIPS.205",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "6344890ebcdc4402ac1e28eb5eb7685ca2e46050f7a7d01e84e3f0a92f812a80",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-9bc3f1d35fa537195c39",
+      "migration_confidence": "LOW",
+      "migration_target": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "ECDSA is Shor-relevant; the observed purpose anchors authenticity or signatures; low evidence confidence limits authoritative severity.",
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-ECDSA-SIGNATURE",
+      "schema_version": 1,
+      "severity": "MEDIUM",
+      "source": {
+        "path": "go_tls_selfsigned/server.go",
+        "span": {
+          "end_column": 14,
+          "end_line": 4,
+          "start_column": 9,
+          "start_line": 4
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "ECDSA",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: ECDSA/signature token or API",
+          "references": [
+            "NIST.FIPS.204",
+            "NIST.FIPS.205",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "e3f892f983dc2150b67b2555ebe37dd6c1259a551842bb566dfaf25deb626da0",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-334a296866328ad0f5f2",
+      "migration_confidence": "LOW",
+      "migration_target": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "ECDSA is Shor-relevant; the observed purpose anchors authenticity or signatures; low evidence confidence limits authoritative severity.",
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-ECDSA-SIGNATURE",
+      "schema_version": 1,
+      "severity": "MEDIUM",
+      "source": {
+        "path": "go_tls_selfsigned/server.go",
+        "span": {
+          "end_column": 19,
+          "end_line": 16,
+          "start_column": 14,
+          "start_line": 16
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "X25519",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: classical key-agreement token or API",
+          "references": [
+            "NIST.FIPS.203",
+            "NIST.SP.800-227",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "05cff6fa353d496e196ba6555a2b1ca7d37cc8686897f50ece451f53f71731b0",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-9d646d05b64ba35af7e2",
+      "migration_confidence": "LOW",
+      "migration_target": [
+        "ML-KEM"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity.",
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-X25519-KEY-ESTABLISHMENT",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "go_tls_selfsigned/server.go",
+        "span": {
+          "end_column": 65,
+          "end_line": 45,
+          "start_column": 59,
+          "start_line": 45
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "X25519",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: classical key-agreement token or API",
+          "references": [
+            "NIST.FIPS.203",
+            "NIST.SP.800-227",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "ca9ea2e4801832984b218dce22d9cf83469d9950b40ad00bd7eceff3389cf4f0",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-7c1b538c1ac83cc744e4",
+      "migration_confidence": "LOW",
+      "migration_target": [
+        "ML-KEM"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity.",
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-X25519-KEY-ESTABLISHMENT",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "java_xdh_legacy/src/main/java/com/example/relay/SessionKeys.java",
+        "span": {
+          "end_column": 57,
+          "end_line": 13,
+          "start_column": 51,
+          "start_line": 13
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "RSA",
+      "analyzer": "structured-config",
+      "category": "protocol-configuration",
+      "confidence": "MEDIUM",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "structured config algorithm=RS256",
+          "references": [
+            "NIST.FIPS.204",
+            "NIST.FIPS.205",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "72b885d85336f6b4ef73b1df7125ef8f416e63a00d6167aeb2dcaac3e2ce1446",
+          "type": "structured_config"
+        }
+      ],
+      "finding_id": "QG-cc94ef9a6deae48827c1",
+      "migration_confidence": "MEDIUM",
+      "migration_target": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "RSA is Shor-relevant; the observed purpose anchors authenticity or signatures.",
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-RSA-SIGNATURE",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "js_billing_jwt/config/default.json",
+        "span": {
+          "end_column": 25,
+          "end_line": 6,
+          "start_column": 0,
+          "start_line": 6
+        },
+        "symbol": "algorithm"
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "X25519",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: classical key-agreement token or API",
+          "references": [
+            "NIST.FIPS.203",
+            "NIST.SP.800-227",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "232240111e2deedb5ce0fb2350f35284b39278a23bd44332c58d1335df5bce54",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-6472f99581542fbcd5a3",
+      "migration_confidence": "LOW",
+      "migration_target": [
+        "ML-KEM"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity.",
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-X25519-KEY-ESTABLISHMENT",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "js_device_pairing/src/index.js",
+        "span": {
+          "end_column": 12,
+          "end_line": 4,
+          "start_column": 8,
+          "start_line": 4
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "X25519",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: classical key-agreement token or API",
+          "references": [
+            "NIST.FIPS.203",
+            "NIST.SP.800-227",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "82d1c6a7f4a1914a678956b9e4348ea23119d9eeb51f8e38997f1616c93ebc3c",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-83ec51122802ffd81b22",
+      "migration_confidence": "LOW",
+      "migration_target": [
+        "ML-KEM"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity.",
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-X25519-KEY-ESTABLISHMENT",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "js_device_pairing/src/index.js",
+        "span": {
+          "end_column": 40,
+          "end_line": 9,
+          "start_column": 36,
+          "start_line": 9
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "X25519",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: classical key-agreement token or API",
+          "references": [
+            "NIST.FIPS.203",
+            "NIST.SP.800-227",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "31b9eb9a41a091f20df7e377bcaef253d1382d2923e485ff329b22cb153f2928",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-24b35c79e6fdfa124e0e",
+      "migration_confidence": "LOW",
+      "migration_target": [
+        "ML-KEM"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity.",
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-X25519-KEY-ESTABLISHMENT",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "js_device_pairing/src/pairing.js",
+        "span": {
+          "end_column": 12,
+          "end_line": 6,
+          "start_column": 8,
+          "start_line": 6
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "X25519",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: classical key-agreement token or API",
+          "references": [
+            "NIST.FIPS.203",
+            "NIST.SP.800-227",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "729eb7384368d30c1f95f83734594a5264b38a6e0d3aea54ed670ccc7aeb9820",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-d4bc9855c1c60a8fca43",
+      "migration_confidence": "LOW",
+      "migration_target": [
+        "ML-KEM"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity.",
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-X25519-KEY-ESTABLISHMENT",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "js_device_pairing/src/pairing.js",
+        "span": {
+          "end_column": 18,
+          "end_line": 7,
+          "start_column": 14,
+          "start_line": 7
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "X25519",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: classical key-agreement token or API",
+          "references": [
+            "NIST.FIPS.203",
+            "NIST.SP.800-227",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "69ea960e322d0bb5b93d24a0de57b85cf74094d6bf0f03620e43d6a0d2aff584",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-7d0b7fb70830cd69a6ae",
+      "migration_confidence": "LOW",
+      "migration_target": [
+        "ML-KEM"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity.",
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-X25519-KEY-ESTABLISHMENT",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "js_device_pairing/src/pairing.js",
+        "span": {
+          "end_column": 15,
+          "end_line": 8,
+          "start_column": 11,
+          "start_line": 8
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "X25519",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: classical key-agreement token or API",
+          "references": [
+            "NIST.FIPS.203",
+            "NIST.SP.800-227",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "3b8972b06a27f381701a063c1ce9a648a53fe4e9ba1d90aaa96960b8c005fe45",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-c13e040f362491931ce2",
+      "migration_confidence": "LOW",
+      "migration_target": [
+        "ML-KEM"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity.",
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-X25519-KEY-ESTABLISHMENT",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "js_device_pairing/src/pairing.js",
+        "span": {
+          "end_column": 27,
+          "end_line": 11,
+          "start_column": 23,
+          "start_line": 11
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "X25519",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: classical key-agreement token or API",
+          "references": [
+            "NIST.FIPS.203",
+            "NIST.SP.800-227",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "09b8ad90baa186cde85217b6a2336cc9d0ccb517e21166cc0604ee8270aa4db9",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-9f8fe6e344fe356c6ac2",
+      "migration_confidence": "LOW",
+      "migration_target": [
+        "ML-KEM"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity.",
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-X25519-KEY-ESTABLISHMENT",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "js_device_pairing/src/pairing.js",
+        "span": {
+          "end_column": 21,
+          "end_line": 12,
+          "start_column": 17,
+          "start_line": 12
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "EdDSA",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: EdDSA/signature token or API",
+          "references": [
+            "NIST.FIPS.204",
+            "NIST.FIPS.205",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "440706e1dc93d327bacec3918fe2dae23758cab9ff1fb23e307286313dcea4a2",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-15cd86acfbcc2742fa83",
+      "migration_confidence": "LOW",
+      "migration_target": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "EdDSA is Shor-relevant; the observed purpose anchors authenticity or signatures; low evidence confidence limits authoritative severity.",
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-EDDSA-SIGNATURE",
+      "schema_version": 1,
+      "severity": "MEDIUM",
+      "source": {
+        "path": "js_device_pairing/src/pairing.js",
+        "span": {
+          "end_column": 71,
+          "end_line": 17,
+          "start_column": 64,
+          "start_line": 17
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "X25519",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: classical key-agreement token or API",
+          "references": [
+            "NIST.FIPS.203",
+            "NIST.SP.800-227",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "9373550f14c5591899583ef5f94d1d37ab9ac4c44b7ad99c82ca8ca6836f1124",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-e7efc865bdcda7f55409",
+      "migration_confidence": "LOW",
+      "migration_target": [
+        "ML-KEM"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity.",
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-X25519-KEY-ESTABLISHMENT",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "js_https_hybrid/server.js",
+        "span": {
+          "end_column": 35,
+          "end_line": 13,
+          "start_column": 29,
+          "start_line": 13
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "finite-field DH",
+      "analyzer": "python-ast",
+      "category": "cryptographic-use",
+      "confidence": "HIGH",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "finite-field Diffie-Hellman operation; call=cryptography.hazmat.primitives.asymmetric.dh.generate_parameters",
+          "references": [
+            "NIST.FIPS.203",
+            "NIST.SP.800-227",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "e4b88349a6e64f78ca6cbf83dd02baad230a2b5ae5122d4253598617152a6f7e",
+          "type": "ast_call"
+        }
+      ],
+      "finding_id": "QG-ad5e8ba88fd2466ee72f",
+      "migration_confidence": "HIGH",
+      "migration_target": [
+        "ML-KEM"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "finite-field DH is Shor-relevant; the observed purpose protects confidentiality or establishes keys.",
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-DH-KEY-ESTABLISHMENT",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "py_ffdhe_gateway/gateway/kex.py",
+        "span": {
+          "end_column": 60,
+          "end_line": 6,
+          "start_column": 10,
+          "start_line": 6
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "finite-field DH",
+      "analyzer": "python-ast",
+      "category": "cryptographic-use",
+      "confidence": "HIGH",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "finite-field Diffie-Hellman operation; call=cryptography.hazmat.primitives.asymmetric.dh.generate_parameters.generate_private_key",
+          "references": [
+            "NIST.FIPS.203",
+            "NIST.SP.800-227",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "60a20810881aeb5f3e438aaac45464a3fbc0c45ad8e8fd729d1a909564b03634",
+          "type": "ast_call"
+        }
+      ],
+      "finding_id": "QG-dba406d341ada067cd27",
+      "migration_confidence": "HIGH",
+      "migration_target": [
+        "ML-KEM"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "finite-field DH is Shor-relevant; the observed purpose protects confidentiality or establishes keys.",
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-DH-KEY-ESTABLISHMENT",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "py_ffdhe_gateway/gateway/kex.py",
+        "span": {
+          "end_column": 41,
+          "end_line": 10,
+          "start_column": 11,
+          "start_line": 10
+        },
+        "symbol": "legacy_handshake"
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "SHA-2/SHA-3",
+      "analyzer": "python-ast",
+      "category": "cryptographic-use",
+      "confidence": "MEDIUM",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "key derivation construction; call=cryptography.hazmat.primitives.kdf.hkdf.HKDF",
+          "references": [
+            "NIST.SP.800-57"
+          ],
+          "snippet_sha256": "ba50079e9bebcfc792971f837e301e368f861727316d67999ea0610137f8ef50",
+          "type": "ast_call"
+        }
+      ],
+      "finding_id": "QG-ce873015563a778621d4",
+      "migration_confidence": "UNKNOWN",
+      "migration_target": [],
+      "purpose": "KDF",
+      "quantum_risk": "not-shor-target",
+      "rationale": "Hash use is not treated as an equivalent Shor-vulnerable public-key finding; review security level and lifecycle.",
+      "references": [
+        "NIST.SP.800-57"
+      ],
+      "rule_id": "QG-SYMMETRIC-HASH",
+      "schema_version": 1,
+      "severity": "INFO",
+      "source": {
+        "path": "py_ffdhe_gateway/gateway/kex.py",
+        "span": {
+          "end_column": 86,
+          "end_line": 13,
+          "start_column": 18,
+          "start_line": 13
+        },
+        "symbol": "legacy_handshake"
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "SHA-2/SHA-3",
+      "analyzer": "python-ast",
+      "category": "cryptographic-use",
+      "confidence": "HIGH",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "hash constructor; call=cryptography.hazmat.primitives.hashes.SHA256",
+          "references": [
+            "NIST.SP.800-57"
+          ],
+          "snippet_sha256": "ba50079e9bebcfc792971f837e301e368f861727316d67999ea0610137f8ef50",
+          "type": "ast_call"
+        }
+      ],
+      "finding_id": "QG-2ced7c30af8b4155dcd8",
+      "migration_confidence": "UNKNOWN",
+      "migration_target": [],
+      "purpose": "HASHING",
+      "quantum_risk": "not-shor-target",
+      "rationale": "Hash use is not treated as an equivalent Shor-vulnerable public-key finding; review security level and lifecycle.",
+      "references": [
+        "NIST.SP.800-57"
+      ],
+      "rule_id": "QG-SYMMETRIC-HASH",
+      "schema_version": 1,
+      "severity": "INFO",
+      "source": {
+        "path": "py_ffdhe_gateway/gateway/kex.py",
+        "span": {
+          "end_column": 48,
+          "end_line": 13,
+          "start_column": 33,
+          "start_line": 13
+        },
+        "symbol": "legacy_handshake"
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "EdDSA",
+      "analyzer": "python-ast",
+      "category": "cryptographic-use",
+      "confidence": "HIGH",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "EdDSA signature operation; call=paramiko.Ed25519Key.from_private_key_file",
+          "references": [
+            "NIST.FIPS.204",
+            "NIST.FIPS.205",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "17c674810f080b2dd9181d8710af487c13d95cac20b0f3af948fd033e4059c68",
+          "type": "ast_call"
+        }
+      ],
+      "finding_id": "QG-d6cca5fe72ad8e9aa038",
+      "migration_confidence": "HIGH",
+      "migration_target": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "EdDSA is Shor-relevant; the observed purpose anchors authenticity or signatures.",
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-EDDSA-SIGNATURE",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "py_paramiko_deploy/deploy/remote.py",
+        "span": {
+          "end_column": 61,
+          "end_line": 9,
+          "start_column": 10,
+          "start_line": 9
+        },
+        "symbol": "connect"
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "ECDSA",
+      "analyzer": "python-ast",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "elliptic-curve key operation; purpose not visible; call=cryptography.hazmat.primitives.asymmetric.ec.SECP384R1",
+          "references": [
+            "QG.ENGINEERING"
+          ],
+          "snippet_sha256": "30a9ff03e17d3b1e1051464b633fbb4b9f3892f1b377f3d81b300d0f6faa021a",
+          "type": "ast_call"
+        }
+      ],
+      "finding_id": "QG-14faba5d0d297c645999",
+      "migration_confidence": "UNKNOWN",
+      "migration_target": [],
+      "purpose": "UNKNOWN",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "ECDSA is Shor-relevant; the downstream purpose is not verified, so the tool abstains from a purpose-specific critical rating; low evidence confidence limits authoritative severity.",
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "rule_id": "QG-UNKNOWN-CRYPTO",
+      "schema_version": 1,
+      "severity": "MEDIUM",
+      "source": {
+        "path": "py_receipt_signer/app/crypto_utils.py",
+        "span": {
+          "end_column": 30,
+          "end_line": 4,
+          "start_column": 16,
+          "start_line": 4
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "SHA-2/SHA-3",
+      "analyzer": "python-ast",
+      "category": "cryptographic-use",
+      "confidence": "HIGH",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "hash constructor; call=cryptography.hazmat.primitives.hashes.SHA384",
+          "references": [
+            "NIST.SP.800-57"
+          ],
+          "snippet_sha256": "1236e92e6270829241c47e057ea52bd59a59b52f8dc552a5ad40b9121cdfed45",
+          "type": "ast_call"
+        }
+      ],
+      "finding_id": "QG-b3488a5d7c44ff946a8b",
+      "migration_confidence": "UNKNOWN",
+      "migration_target": [],
+      "purpose": "HASHING",
+      "quantum_risk": "not-shor-target",
+      "rationale": "Hash use is not treated as an equivalent Shor-vulnerable public-key finding; review security level and lifecycle.",
+      "references": [
+        "NIST.SP.800-57"
+      ],
+      "rule_id": "QG-SYMMETRIC-HASH",
+      "schema_version": 1,
+      "severity": "INFO",
+      "source": {
+        "path": "py_receipt_signer/app/crypto_utils.py",
+        "span": {
+          "end_column": 30,
+          "end_line": 5,
+          "start_column": 15,
+          "start_line": 5
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "ECDSA",
+      "analyzer": "python-ast",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "elliptic-curve key operation; purpose not visible; call=cryptography.hazmat.primitives.asymmetric.ec.generate_private_key",
+          "references": [
+            "QG.ENGINEERING"
+          ],
+          "snippet_sha256": "060c59d5beafaad217c68e30e6cde4e701f234008457e1a8e1bfda89ee13f659",
+          "type": "ast_call"
+        }
+      ],
+      "finding_id": "QG-d2a41179efbbd4f40eb0",
+      "migration_confidence": "UNKNOWN",
+      "migration_target": [],
+      "purpose": "UNKNOWN",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "ECDSA is Shor-relevant; the downstream purpose is not verified, so the tool abstains from a purpose-specific critical rating; low evidence confidence limits authoritative severity.",
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "rule_id": "QG-UNKNOWN-CRYPTO",
+      "schema_version": 1,
+      "severity": "MEDIUM",
+      "source": {
+        "path": "py_receipt_signer/app/crypto_utils.py",
+        "span": {
+          "end_column": 49,
+          "end_line": 9,
+          "start_column": 11,
+          "start_line": 9
+        },
+        "symbol": "new_signing_key"
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "ECDSA",
+      "analyzer": "python-ast",
+      "category": "cryptographic-use",
+      "confidence": "HIGH",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "ECDSA signature context; call=cryptography.hazmat.primitives.asymmetric.ec.ECDSA",
+          "references": [
+            "NIST.FIPS.204",
+            "NIST.FIPS.205",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "4957a3d8f9e61cba11048ab121b0a4edace9cf4c72ee755c944eac47597bf51d",
+          "type": "ast_call"
+        }
+      ],
+      "finding_id": "QG-783cfed23923e93a1d4e",
+      "migration_confidence": "HIGH",
+      "migration_target": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "ECDSA is Shor-relevant; the observed purpose anchors authenticity or signatures.",
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-ECDSA-SIGNATURE",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "py_receipt_signer/app/crypto_utils.py",
+        "span": {
+          "end_column": 56,
+          "end_line": 13,
+          "start_column": 34,
+          "start_line": 13
+        },
+        "symbol": "sign_blob"
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "HMAC",
+      "analyzer": "python-ast",
+      "category": "cryptographic-use",
+      "confidence": "HIGH",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "HMAC construction; call=hmac.new",
+          "references": [
+            "NIST.SP.800-57"
+          ],
+          "snippet_sha256": "c84ee3aa3edff97b491a3db0ee795a9736480104358bae7d127cf785dad380b2",
+          "type": "ast_call"
+        }
+      ],
+      "finding_id": "QG-ab3145fbe361fa15c064",
+      "migration_confidence": "UNKNOWN",
+      "migration_target": [],
+      "purpose": "MAC",
+      "quantum_risk": "not-shor-target",
+      "rationale": "HMAC was observed in a MAC context; external implementation and protocol boundaries remain unknown.",
+      "references": [
+        "NIST.SP.800-57"
+      ],
+      "rule_id": "QG-HMAC",
+      "schema_version": 1,
+      "severity": "INFO",
+      "source": {
+        "path": "py_vault_negative/storage/vault.py",
+        "span": {
+          "end_column": 69,
+          "end_line": 26,
+          "start_column": 15,
+          "start_line": 26
+        },
+        "symbol": "tag"
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "ML-KEM",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: PQC KEM token or API",
+          "references": [
+            "NIST.FIPS.203",
+            "NIST.SP.800-227"
+          ],
+          "snippet_sha256": "261cae38336e00fae3bd5bcd85e6ca8f74f7e7eabea4824162a366f5e22e755a",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-311932c114a67493ed0f",
+      "migration_confidence": "UNKNOWN",
+      "migration_target": [],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_risk": "pqc-standard",
+      "rationale": "Experimental .rs text evidence found ML-KEM; semantic resolution is not yet claimed.",
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227"
+      ],
+      "rule_id": "QG-ML-KEM",
+      "schema_version": 1,
+      "severity": "INFO",
+      "source": {
+        "path": "rs_mlkem_negative/src/lib.rs",
+        "span": {
+          "end_column": 10,
+          "end_line": 3,
+          "start_column": 4,
+          "start_line": 3
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "ML-KEM",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: PQC KEM token or API",
+          "references": [
+            "NIST.FIPS.203",
+            "NIST.SP.800-227"
+          ],
+          "snippet_sha256": "de15cc01b740b2c45167f97811e96793b45ac95cd3e5668c40e84a4fcc4ed3e3",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-2a946a1a9b9fe8245be4",
+      "migration_confidence": "UNKNOWN",
+      "migration_target": [],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_risk": "pqc-standard",
+      "rationale": "Experimental .rs text evidence found ML-KEM; semantic resolution is not yet claimed.",
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227"
+      ],
+      "rule_id": "QG-ML-KEM",
+      "schema_version": 1,
+      "severity": "INFO",
+      "source": {
+        "path": "rs_mlkem_negative/src/lib.rs",
+        "span": {
+          "end_column": 10,
+          "end_line": 4,
+          "start_column": 4,
+          "start_line": 4
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    },
+    {
+      "algorithm": "X25519",
+      "analyzer": "experimental-text",
+      "category": "cryptographic-use",
+      "confidence": "LOW",
+      "environment": "production",
+      "evidence": [
+        {
+          "detail": "line token: classical key-agreement token or API",
+          "references": [
+            "NIST.FIPS.203",
+            "NIST.SP.800-227",
+            "NIST.IR.8547.IPD"
+          ],
+          "snippet_sha256": "1e1ef1a42ec11af8694dd6c1fd81ffb9c26def7444677185e090f6828e6829d0",
+          "type": "token"
+        }
+      ],
+      "finding_id": "QG-84c576cf7a0ce12e4207",
+      "migration_confidence": "LOW",
+      "migration_target": [
+        "ML-KEM"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_risk": "shor-vulnerable",
+      "rationale": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity.",
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "rule_id": "QG-X25519-KEY-ESTABLISHMENT",
+      "schema_version": 1,
+      "severity": "HIGH",
+      "source": {
+        "path": "rs_rustls_gateway/src/tls.rs",
+        "span": {
+          "end_column": 66,
+          "end_line": 10,
+          "start_column": 60,
+          "start_line": 10
+        },
+        "symbol": null
+      },
+      "status": "active",
+      "suppressible": true,
+      "suppression": null
+    }
+  ],
+  "hndl": {
+    "affected_finding_ids": [
+      "QG-a5b71e930af0ed026af4",
+      "QG-9d646d05b64ba35af7e2",
+      "QG-7c1b538c1ac83cc744e4",
+      "QG-6472f99581542fbcd5a3",
+      "QG-83ec51122802ffd81b22",
+      "QG-24b35c79e6fdfa124e0e",
+      "QG-d4bc9855c1c60a8fca43",
+      "QG-7d0b7fb70830cd69a6ae",
+      "QG-c13e040f362491931ce2",
+      "QG-9f8fe6e344fe356c6ac2",
+      "QG-e7efc865bdcda7f55409",
+      "QG-ad5e8ba88fd2466ee72f",
+      "QG-dba406d341ada067cd27",
+      "QG-84c576cf7a0ce12e4207"
+    ],
+    "default_policy": "No enterprise data lifecycle is invented; missing context remains UNKNOWN.",
+    "inputs": {
+      "confidentiality_lifetime_years": null,
+      "data_sensitivity": null,
+      "exposure": null,
+      "system_context": null
+    },
+    "rationale": "Captured ciphertext protected by Shor-vulnerable key establishment could be retained and decrypted after a future cryptographically relevant quantum computer exists.",
+    "schema_version": 1,
+    "status": "UNKNOWN",
+    "unknown_inputs": [
+      "data_sensitivity",
+      "confidentiality_lifetime_years",
+      "system_context",
+      "exposure"
+    ]
+  },
+  "inventory": [
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-9fadd5f611f6b3c45fce",
+      "asset_type": "algorithm-use",
+      "confidence": "LOW",
+      "dependency": "cryptography",
+      "name": "ECDSA unknown",
+      "provenance": [
+        "QG-d2a41179efbbd4f40eb0",
+        "python-ast"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "py_receipt_signer/app/crypto_utils.py",
+        "span": {
+          "end_column": 49,
+          "end_line": 9,
+          "start_column": 11,
+          "start_line": 9
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-a38a0d42436db609c16a",
+      "asset_type": "algorithm-use",
+      "confidence": "LOW",
+      "dependency": "cryptography",
+      "name": "ECDSA unknown",
+      "provenance": [
+        "QG-14faba5d0d297c645999",
+        "python-ast"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "py_receipt_signer/app/crypto_utils.py",
+        "span": {
+          "end_column": 30,
+          "end_line": 4,
+          "start_column": 16,
+          "start_line": 4
+        }
+      }
+    },
+    {
+      "algorithm": "HMAC",
+      "asset_id": "QGA-2795d52cc065f94f519d",
+      "asset_type": "algorithm-use",
+      "confidence": "HIGH",
+      "dependency": null,
+      "name": "HMAC mac",
+      "provenance": [
+        "QG-ab3145fbe361fa15c064",
+        "python-ast"
+      ],
+      "purpose": "MAC",
+      "quantum_status": "not-shor-target",
+      "source": {
+        "path": "py_vault_negative/storage/vault.py",
+        "span": {
+          "end_column": 69,
+          "end_line": 26,
+          "start_column": 15,
+          "start_line": 26
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-4a688365122bca6b42f5",
+      "asset_type": "algorithm-use",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "RSA unknown",
+      "provenance": [
+        "QG-cfa6b14a3e640f4a493e",
+        "experimental-text"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "c_device_keys/src/keys.c",
+        "span": {
+          "end_column": 22,
+          "end_line": 4,
+          "start_column": 18,
+          "start_line": 4
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-7a313c751c2e6a50ed2c",
+      "asset_type": "algorithm-use",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "RSA unknown",
+      "provenance": [
+        "QG-8b2884ee72410ab80536",
+        "experimental-text"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_jwt_service/internal/token/token.go",
+        "span": {
+          "end_column": 30,
+          "end_line": 21,
+          "start_column": 26,
+          "start_line": 21
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-a75b82456e2dc43c03dc",
+      "asset_type": "algorithm-use",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "RSA unknown",
+      "provenance": [
+        "QG-91ac4fc0b1c6a8e0a654",
+        "experimental-text"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_jwt_service/internal/token/token_test.go",
+        "span": {
+          "end_column": 17,
+          "end_line": 10,
+          "start_column": 13,
+          "start_line": 10
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-e36a1844bf6a24111259",
+      "asset_type": "algorithm-use",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "RSA unknown",
+      "provenance": [
+        "QG-e4454843ddcc5504f7b9",
+        "experimental-text"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_jwt_service/internal/token/token.go",
+        "span": {
+          "end_column": 19,
+          "end_line": 13,
+          "start_column": 15,
+          "start_line": 13
+        }
+      }
+    },
+    {
+      "algorithm": "SHA-2/SHA-3",
+      "asset_id": "QGA-0c0df61eb852ba9761a9",
+      "asset_type": "algorithm-use",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "SHA-2/SHA-3 hashing",
+      "provenance": [
+        "QG-b3488a5d7c44ff946a8b",
+        "python-ast"
+      ],
+      "purpose": "HASHING",
+      "quantum_status": "not-shor-target",
+      "source": {
+        "path": "py_receipt_signer/app/crypto_utils.py",
+        "span": {
+          "end_column": 30,
+          "end_line": 5,
+          "start_column": 15,
+          "start_line": 5
+        }
+      }
+    },
+    {
+      "algorithm": "SHA-2/SHA-3",
+      "asset_id": "QGA-4743cbacf26372635132",
+      "asset_type": "algorithm-use",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "SHA-2/SHA-3 hashing",
+      "provenance": [
+        "QG-2ced7c30af8b4155dcd8",
+        "python-ast"
+      ],
+      "purpose": "HASHING",
+      "quantum_status": "not-shor-target",
+      "source": {
+        "path": "py_ffdhe_gateway/gateway/kex.py",
+        "span": {
+          "end_column": 48,
+          "end_line": 13,
+          "start_column": 33,
+          "start_line": 13
+        }
+      }
+    },
+    {
+      "algorithm": "SHA-2/SHA-3",
+      "asset_id": "QGA-75087a9667fe4074807a",
+      "asset_type": "algorithm-use",
+      "confidence": "MEDIUM",
+      "dependency": "cryptography",
+      "name": "SHA-2/SHA-3 kdf",
+      "provenance": [
+        "QG-ce873015563a778621d4",
+        "python-ast"
+      ],
+      "purpose": "KDF",
+      "quantum_status": "not-shor-target",
+      "source": {
+        "path": "py_ffdhe_gateway/gateway/kex.py",
+        "span": {
+          "end_column": 86,
+          "end_line": 13,
+          "start_column": 18,
+          "start_line": 13
+        }
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-836ac1d0f35b8c5d88bf",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "OpenSSL",
+      "name": "OpenSSL",
+      "provenance": [
+        "dependency:c_tls_listener/CMakeLists.txt"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "c_tls_listener/CMakeLists.txt"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-9b6bdbaa4139373a5b25",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "PyJWT",
+      "name": "PyJWT",
+      "provenance": [
+        "dependency:py_pyjwt_env/requirements.txt"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "py_pyjwt_env/requirements.txt"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-24f06f47e331b00fa4ed",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "cryptography",
+      "provenance": [
+        "dependency:py_django_simplejwt/requirements.txt"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "py_django_simplejwt/requirements.txt"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-2a88b21ed31edde4fbad",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "cryptography",
+      "provenance": [
+        "dependency:py_vault_negative/requirements.txt"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "py_vault_negative/requirements.txt"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-3fea95d7c29544a47f62",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "cryptography",
+      "provenance": [
+        "dependency:py_ffdhe_gateway/requirements.txt"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "py_ffdhe_gateway/requirements.txt"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-6faec4f6e87cd0ae1993",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "cryptography",
+      "provenance": [
+        "dependency:py_receipt_signer/requirements.txt"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "py_receipt_signer/requirements.txt"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-b52b00a0ece1f1b7a332",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "cryptography",
+      "provenance": [
+        "dependency:py_pyjwt_env/requirements.txt"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "py_pyjwt_env/requirements.txt"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-ec36cc057b9f662a955e",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "jsonwebtoken",
+      "name": "jsonwebtoken",
+      "provenance": [
+        "dependency:js_billing_jwt/package.json"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "js_billing_jwt/package.json"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-ff24905c1f9088d084ef",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "org.springframework.boot:spring-boot-starter-oauth2-resource-server",
+      "name": "org.springframework.boot:spring-boot-starter-oauth2-resource-server",
+      "provenance": [
+        "dependency:java_spring_webhooks/pom.xml"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "java_spring_webhooks/pom.xml"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-96f635c92dc8129da277",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "org.springframework.boot:spring-boot-starter-web",
+      "name": "org.springframework.boot:spring-boot-starter-web",
+      "provenance": [
+        "dependency:java_spring_webhooks/pom.xml"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "java_spring_webhooks/pom.xml"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-5239e2bc85eb28ce53db",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "ring",
+      "name": "ring",
+      "provenance": [
+        "dependency:rs_ring_notary/Cargo.toml"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "rs_ring_notary/Cargo.toml"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-ad73172467665b9dae79",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "rustls",
+      "name": "rustls",
+      "provenance": [
+        "dependency:rs_rustls_gateway/Cargo.toml"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "rs_rustls_gateway/Cargo.toml"
+      }
+    },
+    {
+      "algorithm": "ML-KEM",
+      "asset_id": "QGA-7fc1d48bf5d2fd710350",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ML-KEM key_establishment",
+      "provenance": [
+        "QG-0bf0b738898ce89d8527",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "pqc-standard",
+      "source": {
+        "path": "go_mlkem_negative/handshake.go",
+        "span": {
+          "end_column": 17,
+          "end_line": 11,
+          "start_column": 12,
+          "start_line": 11
+        }
+      }
+    },
+    {
+      "algorithm": "ML-KEM",
+      "asset_id": "QGA-91cb149a0fbc0397e5f2",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ML-KEM key_establishment",
+      "provenance": [
+        "QG-2a946a1a9b9fe8245be4",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "pqc-standard",
+      "source": {
+        "path": "rs_mlkem_negative/src/lib.rs",
+        "span": {
+          "end_column": 10,
+          "end_line": 4,
+          "start_column": 4,
+          "start_line": 4
+        }
+      }
+    },
+    {
+      "algorithm": "ML-KEM",
+      "asset_id": "QGA-ba35d8296f7cc9f366ab",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ML-KEM key_establishment",
+      "provenance": [
+        "QG-099e4d666e7107a3af9e",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "pqc-standard",
+      "source": {
+        "path": "go_mlkem_negative/handshake.go",
+        "span": {
+          "end_column": 14,
+          "end_line": 4,
+          "start_column": 9,
+          "start_line": 4
+        }
+      }
+    },
+    {
+      "algorithm": "ML-KEM",
+      "asset_id": "QGA-bd1657c01e155a8f0815",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ML-KEM key_establishment",
+      "provenance": [
+        "QG-311932c114a67493ed0f",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "pqc-standard",
+      "source": {
+        "path": "rs_mlkem_negative/src/lib.rs",
+        "span": {
+          "end_column": 10,
+          "end_line": 3,
+          "start_column": 4,
+          "start_line": 3
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-0b27c93f284243ffd526",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-24b35c79e6fdfa124e0e",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "js_device_pairing/src/pairing.js",
+        "span": {
+          "end_column": 12,
+          "end_line": 6,
+          "start_column": 8,
+          "start_line": 6
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-1a894a040c99558b3a9b",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-7c1b538c1ac83cc744e4",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "java_xdh_legacy/src/main/java/com/example/relay/SessionKeys.java",
+        "span": {
+          "end_column": 57,
+          "end_line": 13,
+          "start_column": 51,
+          "start_line": 13
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-34298be5899dc05876ce",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-83ec51122802ffd81b22",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "js_device_pairing/src/index.js",
+        "span": {
+          "end_column": 40,
+          "end_line": 9,
+          "start_column": 36,
+          "start_line": 9
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-96c578aa577fce6b04e4",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-a5b71e930af0ed026af4",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "c_tls_listener/server.c",
+        "span": {
+          "end_column": 60,
+          "end_line": 12,
+          "start_column": 54,
+          "start_line": 12
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-99b0db7e797db880800d",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-9d646d05b64ba35af7e2",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_tls_selfsigned/server.go",
+        "span": {
+          "end_column": 65,
+          "end_line": 45,
+          "start_column": 59,
+          "start_line": 45
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-b68e8604d7e2f0baf27f",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-9f8fe6e344fe356c6ac2",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "js_device_pairing/src/pairing.js",
+        "span": {
+          "end_column": 21,
+          "end_line": 12,
+          "start_column": 17,
+          "start_line": 12
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-c5f3f946ad65fd8fa42c",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-e7efc865bdcda7f55409",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "js_https_hybrid/server.js",
+        "span": {
+          "end_column": 35,
+          "end_line": 13,
+          "start_column": 29,
+          "start_line": 13
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-c88c21f43eba8122a1e6",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-d4bc9855c1c60a8fca43",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "js_device_pairing/src/pairing.js",
+        "span": {
+          "end_column": 18,
+          "end_line": 7,
+          "start_column": 14,
+          "start_line": 7
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-d2fa207ceacdd42183c2",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-6472f99581542fbcd5a3",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "js_device_pairing/src/index.js",
+        "span": {
+          "end_column": 12,
+          "end_line": 4,
+          "start_column": 8,
+          "start_line": 4
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-d4aef8b8357eb5ab9138",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-c13e040f362491931ce2",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "js_device_pairing/src/pairing.js",
+        "span": {
+          "end_column": 27,
+          "end_line": 11,
+          "start_column": 23,
+          "start_line": 11
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-d8d9f09bcda5c0348ea0",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-7d0b7fb70830cd69a6ae",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "js_device_pairing/src/pairing.js",
+        "span": {
+          "end_column": 15,
+          "end_line": 8,
+          "start_column": 11,
+          "start_line": 8
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-dac2bde88eb0ac5a991e",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-84c576cf7a0ce12e4207",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "rs_rustls_gateway/src/tls.rs",
+        "span": {
+          "end_column": 66,
+          "end_line": 10,
+          "start_column": 60,
+          "start_line": 10
+        }
+      }
+    },
+    {
+      "algorithm": "finite-field DH",
+      "asset_id": "QGA-24423d66424bbecacfa9",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "finite-field DH key_establishment",
+      "provenance": [
+        "QG-ad5e8ba88fd2466ee72f",
+        "python-ast"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "py_ffdhe_gateway/gateway/kex.py",
+        "span": {
+          "end_column": 60,
+          "end_line": 6,
+          "start_column": 10,
+          "start_line": 6
+        }
+      }
+    },
+    {
+      "algorithm": "finite-field DH",
+      "asset_id": "QGA-2d7877bdff3b24a53488",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "finite-field DH key_establishment",
+      "provenance": [
+        "QG-dba406d341ada067cd27",
+        "python-ast"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "py_ffdhe_gateway/gateway/kex.py",
+        "span": {
+          "end_column": 41,
+          "end_line": 10,
+          "start_column": 11,
+          "start_line": 10
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-245c1c98611acd374b33",
+      "asset_type": "signing-workflow",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-783cfed23923e93a1d4e",
+        "python-ast"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "py_receipt_signer/app/crypto_utils.py",
+        "span": {
+          "end_column": 56,
+          "end_line": 13,
+          "start_column": 34,
+          "start_line": 13
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-2e923d826929ca48b74c",
+      "asset_type": "signing-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-334a296866328ad0f5f2",
+        "experimental-text"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_tls_selfsigned/server.go",
+        "span": {
+          "end_column": 19,
+          "end_line": 16,
+          "start_column": 14,
+          "start_line": 16
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-6b2b431e65903e015056",
+      "asset_type": "signing-workflow",
+      "confidence": "MEDIUM",
+      "dependency": null,
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-2465b0333edc1404e89c",
+        "structured-config"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "cfg_k8s_certmanager/k8s/certificates.yaml",
+        "span": {
+          "end_column": 20,
+          "end_line": 12,
+          "start_column": 0,
+          "start_line": 12
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-f9fa06d104eea6a6fd98",
+      "asset_type": "signing-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-9bc3f1d35fa537195c39",
+        "experimental-text"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_tls_selfsigned/server.go",
+        "span": {
+          "end_column": 14,
+          "end_line": 4,
+          "start_column": 9,
+          "start_line": 4
+        }
+      }
+    },
+    {
+      "algorithm": "EdDSA",
+      "asset_id": "QGA-3839a34304d321f86a81",
+      "asset_type": "signing-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "EdDSA signature",
+      "provenance": [
+        "QG-15cd86acfbcc2742fa83",
+        "experimental-text"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "js_device_pairing/src/pairing.js",
+        "span": {
+          "end_column": 71,
+          "end_line": 17,
+          "start_column": 64,
+          "start_line": 17
+        }
+      }
+    },
+    {
+      "algorithm": "EdDSA",
+      "asset_id": "QGA-40b49d95bdca39d12a99",
+      "asset_type": "signing-workflow",
+      "confidence": "MEDIUM",
+      "dependency": null,
+      "name": "EdDSA signature",
+      "provenance": [
+        "QG-947788ea3e832d9f0cf5",
+        "structured-config"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "cfg_k8s_certmanager/k8s/certificates.yaml",
+        "span": {
+          "end_column": 22,
+          "end_line": 28,
+          "start_column": 0,
+          "start_line": 28
+        }
+      }
+    },
+    {
+      "algorithm": "EdDSA",
+      "asset_id": "QGA-b46f8a9c03a41359c0af",
+      "asset_type": "signing-workflow",
+      "confidence": "HIGH",
+      "dependency": null,
+      "name": "EdDSA signature",
+      "provenance": [
+        "QG-d6cca5fe72ad8e9aa038",
+        "python-ast"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "py_paramiko_deploy/deploy/remote.py",
+        "span": {
+          "end_column": 61,
+          "end_line": 9,
+          "start_column": 10,
+          "start_line": 9
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-569334226ac177fb2324",
+      "asset_type": "signing-workflow",
+      "confidence": "MEDIUM",
+      "dependency": null,
+      "name": "RSA signature",
+      "provenance": [
+        "QG-cc94ef9a6deae48827c1",
+        "structured-config"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "js_billing_jwt/config/default.json",
+        "span": {
+          "end_column": 25,
+          "end_line": 6,
+          "start_column": 0,
+          "start_line": 6
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-a977a1a60d15b2503c5a",
+      "asset_type": "signing-workflow",
+      "confidence": "MEDIUM",
+      "dependency": null,
+      "name": "RSA signature",
+      "provenance": [
+        "QG-8d5e7d20fbb35a64262f",
+        "structured-config"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "cs_aspnet_api/appsettings.json",
+        "span": {
+          "end_column": 25,
+          "end_line": 5,
+          "start_column": 0,
+          "start_line": 5
+        }
+      }
+    }
+  ],
+  "limits": {
+    "max_file_bytes": 2097152,
+    "max_files": 10000,
+    "max_total_bytes": 104857600,
+    "skipped": {
+      "binary": 0,
+      "byte_limit": 0,
+      "file_limit": 0,
+      "permission": 0,
+      "symlink": 0,
+      "too_large": 0,
+      "walk_error": 0
+    }
+  },
+  "migration_plans": [
+    {
+      "affected_call_sites": [
+        {
+          "path": "c_device_keys/src/keys.c"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-cfa6b14a3e640f4a493e",
+      "plan_id": "QGP-a2a5df70e62c9414c287",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "c_tls_listener/server.c"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-a5b71e930af0ed026af4",
+      "plan_id": "QGP-562a258b407f9719401b",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "cfg_k8s_certmanager/k8s/certificates.yaml"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-2465b0333edc1404e89c",
+      "plan_id": "QGP-a7672de2553828374d2c",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "cfg_k8s_certmanager/k8s/certificates.yaml"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "EdDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-947788ea3e832d9f0cf5",
+      "plan_id": "QGP-5ddea3a7c899a5aec89e",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "cs_aspnet_api/appsettings.json"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-8d5e7d20fbb35a64262f",
+      "plan_id": "QGP-76413c881ce45ab62072",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_jwt_service/internal/token/token.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-8b2884ee72410ab80536",
+      "plan_id": "QGP-226bb660b849d0d0a1c8",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_jwt_service/internal/token/token.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-e4454843ddcc5504f7b9",
+      "plan_id": "QGP-3acf7ae377297cbb8d90",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_jwt_service/internal/token/token_test.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-91ac4fc0b1c6a8e0a654",
+      "plan_id": "QGP-802697bf4d5a493a65df",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_tls_selfsigned/server.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-334a296866328ad0f5f2",
+      "plan_id": "QGP-1ac3b38146e43b493d43",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_tls_selfsigned/server.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-9bc3f1d35fa537195c39",
+      "plan_id": "QGP-c210d1aedf5f56ede034",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_tls_selfsigned/server.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-9d646d05b64ba35af7e2",
+      "plan_id": "QGP-0bbe8ab398a6b66707dc",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "java_xdh_legacy/src/main/java/com/example/relay/SessionKeys.java"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-7c1b538c1ac83cc744e4",
+      "plan_id": "QGP-198e4363f60800587adc",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "js_billing_jwt/config/default.json"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-cc94ef9a6deae48827c1",
+      "plan_id": "QGP-d0c800de6de5d3a5faad",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "js_device_pairing/src/index.js"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-6472f99581542fbcd5a3",
+      "plan_id": "QGP-7de4458afbc807735adf",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "js_device_pairing/src/index.js"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-83ec51122802ffd81b22",
+      "plan_id": "QGP-8403ea2fd5eaefb43a2c",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "js_device_pairing/src/pairing.js"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "EdDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-15cd86acfbcc2742fa83",
+      "plan_id": "QGP-41012384cd63a2df0dba",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "js_device_pairing/src/pairing.js"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-24b35c79e6fdfa124e0e",
+      "plan_id": "QGP-b85735003d96b994d102",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "js_device_pairing/src/pairing.js"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-7d0b7fb70830cd69a6ae",
+      "plan_id": "QGP-1ba4261806218cfba956",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "js_device_pairing/src/pairing.js"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-9f8fe6e344fe356c6ac2",
+      "plan_id": "QGP-4b30e0f340e4cd1f230e",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "js_device_pairing/src/pairing.js"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-c13e040f362491931ce2",
+      "plan_id": "QGP-37254db10b88dd56f7ed",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "js_device_pairing/src/pairing.js"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-d4bc9855c1c60a8fca43",
+      "plan_id": "QGP-73311f165afb8ec6202a",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "js_https_hybrid/server.js"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-e7efc865bdcda7f55409",
+      "plan_id": "QGP-4afbd341fcd9d2241fb7",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "py_ffdhe_gateway/gateway/kex.py"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "HIGH",
+      "current_primitive": "finite-field DH",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-ad5e8ba88fd2466ee72f",
+      "plan_id": "QGP-d142fbaa72b4b324c523",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "py_ffdhe_gateway/gateway/kex.py"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "HIGH",
+      "current_primitive": "finite-field DH",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-dba406d341ada067cd27",
+      "plan_id": "QGP-f716ad0faa7c20768781",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "py_paramiko_deploy/deploy/remote.py"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "HIGH",
+      "current_primitive": "EdDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-d6cca5fe72ad8e9aa038",
+      "plan_id": "QGP-5185f06234b35066705c",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "py_receipt_signer/app/crypto_utils.py"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-14faba5d0d297c645999",
+      "plan_id": "QGP-65a3bed1988b0be1f393",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "py_receipt_signer/app/crypto_utils.py"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "HIGH",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-783cfed23923e93a1d4e",
+      "plan_id": "QGP-8f1dc9822a710294587a",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "py_receipt_signer/app/crypto_utils.py"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-d2a41179efbbd4f40eb0",
+      "plan_id": "QGP-c96cfc856eb67d5a2185",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "rs_rustls_gateway/src/tls.rs"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-84c576cf7a0ce12e4207",
+      "plan_id": "QGP-c37b6ed060f93cb7542c",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    }
+  ],
+  "parser_errors": [],
+  "repository": "blind",
+  "schema_version": 1,
+  "summary": {
+    "active_findings": 37,
+    "bytes_analyzed": 35334,
+    "crypto_assets": 49,
+    "dependencies": 31,
+    "files_analyzed": 61,
+    "findings": 37,
+    "suppressed_findings": 0
+  },
+  "suppressions": [],
+  "tool": {
+    "name": "PQCensus",
+    "version": "0.1.0"
+  }
+}

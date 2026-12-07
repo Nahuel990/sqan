@@ -1,0 +1,98 @@
+[
+ {
+  "tool": "pq-inventory",
+  "runs": 3,
+  "identical_runs": true,
+  "precision": 0.75,
+  "recall": 0.197,
+  "f1": 0.312,
+  "loc_recall": 0.197,
+  "loc_f1": 0.312,
+  "tp": 27,
+  "fp": 9,
+  "neutral": 4,
+  "deps": 0,
+  "file_level": 0,
+  "fallback": "0/1",
+  "by_kind": {
+   "config": "0/44",
+   "direct": "10/56",
+   "keyfile": "11/11",
+   "runtime": "0/8",
+   "wrapper": "6/18"
+  },
+  "seconds_median": 0.113
+ },
+ {
+  "tool": "PQCensus",
+  "runs": 3,
+  "identical_runs": true,
+  "precision": 0.765,
+  "recall": 0.19,
+  "f1": 0.304,
+  "loc_recall": 0.212,
+  "loc_f1": 0.333,
+  "tp": 26,
+  "fp": 8,
+  "neutral": 18,
+  "deps": 18,
+  "file_level": 0,
+  "fallback": "1/1",
+  "by_kind": {
+   "config": "2/44",
+   "direct": "19/56",
+   "keyfile": "0/11",
+   "runtime": "1/8",
+   "wrapper": "4/18"
+  },
+  "seconds_median": 0.357
+ },
+ {
+  "tool": "qScan",
+  "runs": 3,
+  "identical_runs": true,
+  "precision": 0.708,
+  "recall": 0.336,
+  "f1": 0.455,
+  "loc_recall": 0.504,
+  "loc_f1": 0.613,
+  "tp": 46,
+  "fp": 19,
+  "neutral": 33,
+  "deps": 21,
+  "file_level": 0,
+  "fallback": "0/1",
+  "by_kind": {
+   "config": "12/44",
+   "direct": "28/56",
+   "keyfile": "0/11",
+   "runtime": "0/8",
+   "wrapper": "6/18"
+  },
+  "seconds_median": 0.432
+ },
+ {
+  "tool": "cdxgen",
+  "runs": 3,
+  "identical_runs": true,
+  "precision": 0.857,
+  "recall": 0.044,
+  "f1": 0.083,
+  "loc_recall": 0.088,
+  "loc_f1": 0.16,
+  "tp": 6,
+  "fp": 1,
+  "neutral": 8,
+  "deps": 0,
+  "file_level": 6,
+  "fallback": "0/1",
+  "by_kind": {
+   "config": "0/44",
+   "direct": "0/56",
+   "keyfile": "5/11",
+   "runtime": "0/8",
+   "wrapper": "1/18"
+  },
+  "seconds_median": 8.743
+ }
+]

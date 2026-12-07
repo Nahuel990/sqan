@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "sslPolicyName": {
+      "type": "string",
+      "defaultValue": "AppGwSslPolicy20170401S"
+    },
+    "subnetId": { "type": "string" }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Network/applicationGateways",
+      "apiVersion": "2024-05-01",
+      "name": "agw-partners",
+      "location": "[resourceGroup().location]",
+      "properties": {
+        "sku": { "name": "Standard_v2", "tier": "Standard_v2", "capacity": 2 },
+        "sslPolicy": {
+          "policyType": "Predefined",
+          "policyName": "[parameters('sslPolicyName')]"
+        },
+        "gatewayIPConfigurations": [
+          { "name": "gw", "properties": { "subnet": { "id": "[parameters('subnetId')]" } } }
+        ]
+      }
+    },
+    {
+      "type": "Microsoft.Network/applicationGateways",
+      "apiVersion": "2024-05-01",
+      "name": "agw-public",
+      "location": "[resourceGroup().location]",
+      "properties": {
+        "sku": { "name": "WAF_v2", "tier": "WAF_v2", "capacity": 2 },
+        "gatewayIPConfigurations": [
+          { "name": "gw", "properties": { "subnet": { "id": "[parameters('subnetId')]" } } }
+        ]
+      }
+    }
+  ]
+}

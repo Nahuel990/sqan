@@ -1,0 +1,8 @@
+[package]
+name = "gateway"
+version = "1.2.0"
+edition = "2021"
+
+[dependencies]
+rustls = { version = "=0.23.27", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
+rcgen = "=0.13.2"

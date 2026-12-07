@@ -1,0 +1,12 @@
+{
+  "server": {
+    "port": 8080
+  },
+  "jwt": {
+    "algorithm": "RS256",
+    "issuer": "billing-api",
+    "expiresIn": "15m",
+    "privateKeyPath": "./secrets/jwt.key",
+    "publicKeyPath": "./secrets/jwt.pub"
+  }
+}

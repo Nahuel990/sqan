@@ -1,0 +1,2019 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "note",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "c_archive_pq_neg/pqarc.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 38,
+                  "endLine": 2,
+                  "startColumn": 32,
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Experimental .c text evidence found ML-KEM; semantic resolution is not yet claimed. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-6b32037596feb29f352a"
+          },
+          "properties": {
+            "algorithm": "ML-KEM",
+            "confidence": "LOW",
+            "purpose": "KEY_ESTABLISHMENT",
+            "quantumRisk": "pqc-standard"
+          },
+          "ruleId": "QG-ML-KEM"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "c_archive_pq_neg/pqarc.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 32,
+                  "endLine": 21,
+                  "startColumn": 26,
+                  "startLine": 21
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Experimental .c text evidence found ML-KEM; semantic resolution is not yet claimed. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-5eec1021f3b5256ad07e"
+          },
+          "properties": {
+            "algorithm": "ML-KEM",
+            "confidence": "LOW",
+            "purpose": "KEY_ESTABLISHMENT",
+            "quantumRisk": "pqc-standard"
+          },
+          "ruleId": "QG-ML-KEM"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "c_archive_pq_neg/pqarc.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 32,
+                  "endLine": 22,
+                  "startColumn": 26,
+                  "startLine": 22
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Experimental .c text evidence found ML-DSA; semantic resolution is not yet claimed. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-4aeded7eaeec7eaf8c1d"
+          },
+          "properties": {
+            "algorithm": "ML-DSA",
+            "confidence": "LOW",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "pqc-standard"
+          },
+          "ruleId": "QG-ML-DSA"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "c_firmware_signer/signer.c",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 23,
+                  "endLine": 4,
+                  "startColumn": 19,
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA is Shor-relevant; the downstream purpose is not verified, so the tool abstains from a purpose-specific critical rating; low evidence confidence limits authoritative severity. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-c6a056c0078d5758a30f"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "confidence": "LOW",
+            "purpose": "UNKNOWN",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-UNKNOWN-CRYPTO"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "c_telemetry_tls_client/tls_policy.h",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 46,
+                  "endLine": 5,
+                  "startColumn": 40,
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity. Next action: assess ML-KEM"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-0f2dfee173072f0216e4"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "confidence": "LOW",
+            "purpose": "KEY_ESTABLISHMENT",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-X25519-KEY-ESTABLISHMENT"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "c_telemetry_tls_client/tls_policy.h",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 43,
+                  "endLine": 7,
+                  "startColumn": 38,
+                  "startLine": 7
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDSA is Shor-relevant; the observed purpose anchors authenticity or signatures; low evidence confidence limits authoritative severity. Next action: assess ML-DSA, SLH-DSA"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-dc4cac390eb0acb612f6"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "confidence": "LOW",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-ECDSA-SIGNATURE"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "c_telemetry_tls_client/tls_policy.h",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 33,
+                  "endLine": 8,
+                  "startColumn": 26,
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "EdDSA is Shor-relevant; the observed purpose anchors authenticity or signatures; low evidence confidence limits authoritative severity. Next action: assess ML-DSA, SLH-DSA"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-13c71e3a1a0b5e28e3ab"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "confidence": "LOW",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-EDDSA-SIGNATURE"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "algorithm"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cfg_k8s_platform_certs/cert-manager/api-cert.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 21,
+                  "endLine": 13,
+                  "startColumn": 1,
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDSA is Shor-relevant; the observed purpose anchors authenticity or signatures. Next action: assess ML-DSA, SLH-DSA"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-7b4d405332aa3017cf17"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "confidence": "MEDIUM",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-ECDSA-SIGNATURE"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "algorithm"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cfg_k8s_platform_certs/cert-manager/api-cert.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 29,
+                  "startColumn": 1,
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA is Shor-relevant; the downstream purpose is not verified, so the tool abstains from a purpose-specific critical rating. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-7143ff5fb54e6f27fbe9"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "confidence": "MEDIUM",
+            "purpose": "UNKNOWN",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-UNKNOWN-CRYPTO"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "Algorithm"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cs_hr_portal_jwtbearer/appsettings.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 26,
+                  "endLine": 6,
+                  "startColumn": 1,
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA is Shor-relevant; the observed purpose anchors authenticity or signatures. Next action: assess ML-DSA, SLH-DSA"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-ac5a8596e7fd9400fd6d"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "confidence": "MEDIUM",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-RSA-SIGNATURE"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_backup_sftp/internal/transport/ssh.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 17,
+                  "endLine": 4,
+                  "startColumn": 10,
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "EdDSA is Shor-relevant; the observed purpose anchors authenticity or signatures; low evidence confidence limits authoritative severity. Next action: assess ML-DSA, SLH-DSA"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-b64998a4938d4b9a677e"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "confidence": "LOW",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-EDDSA-SIGNATURE"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_backup_sftp/internal/transport/ssh.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 25,
+                  "endLine": 18,
+                  "startColumn": 18,
+                  "startLine": 18
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "EdDSA is Shor-relevant; the observed purpose anchors authenticity or signatures; low evidence confidence limits authoritative severity. Next action: assess ML-DSA, SLH-DSA"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-fb42d2d4a9f99ad3bc61"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "confidence": "LOW",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-EDDSA-SIGNATURE"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_metrics_gateway_tls/cmd/gateway/main.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 65,
+                  "endLine": 15,
+                  "startColumn": 59,
+                  "startLine": 15
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity. Next action: assess ML-KEM"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-e9df39c07ece6b5f0901"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "confidence": "LOW",
+            "purpose": "KEY_ESTABLISHMENT",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-X25519-KEY-ESTABLISHMENT"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_orders_token_signer/internal/token/signer.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 15,
+                  "endLine": 4,
+                  "startColumn": 10,
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDSA is Shor-relevant; the observed purpose anchors authenticity or signatures; low evidence confidence limits authoritative severity. Next action: assess ML-DSA, SLH-DSA"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-2c0564eb7e0f8d5b6cdf"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "confidence": "LOW",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-ECDSA-SIGNATURE"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_orders_token_signer/internal/token/signer.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 15,
+                  "endLine": 14,
+                  "startColumn": 10,
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDSA is Shor-relevant; the observed purpose anchors authenticity or signatures; low evidence confidence limits authoritative severity. Next action: assess ML-DSA, SLH-DSA"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-6a5ee0727a45a51e1bbb"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "confidence": "LOW",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-ECDSA-SIGNATURE"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_orders_token_signer/internal/token/signer.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 17,
+                  "endLine": 20,
+                  "startColumn": 12,
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDSA is Shor-relevant; the observed purpose anchors authenticity or signatures; low evidence confidence limits authoritative severity. Next action: assess ML-DSA, SLH-DSA"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-69bee9e5771b239cac82"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "confidence": "LOW",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-ECDSA-SIGNATURE"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_orders_token_signer/internal/token/signer.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 36,
+                  "endLine": 36,
+                  "startColumn": 31,
+                  "startLine": 36
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDSA is Shor-relevant; the observed purpose anchors authenticity or signatures; low evidence confidence limits authoritative severity. Next action: assess ML-DSA, SLH-DSA"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-a29b83f33dc297d824cd"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "confidence": "LOW",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-ECDSA-SIGNATURE"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_pq_handshake_neg/handshake.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 15,
+                  "endLine": 9,
+                  "startColumn": 10,
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Experimental .go text evidence found ML-KEM; semantic resolution is not yet claimed. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-b1edc92e402ced043838"
+          },
+          "properties": {
+            "algorithm": "ML-KEM",
+            "confidence": "LOW",
+            "purpose": "KEY_ESTABLISHMENT",
+            "quantumRisk": "pqc-standard"
+          },
+          "ruleId": "QG-ML-KEM"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_pq_handshake_neg/handshake.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 18,
+                  "endLine": 24,
+                  "startColumn": 13,
+                  "startLine": 24
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Experimental .go text evidence found ML-KEM; semantic resolution is not yet claimed. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-affb360d69f1450c88a6"
+          },
+          "properties": {
+            "algorithm": "ML-KEM",
+            "confidence": "LOW",
+            "purpose": "KEY_ESTABLISHMENT",
+            "quantumRisk": "pqc-standard"
+          },
+          "ruleId": "QG-ML-KEM"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java_inventory_resource_server/src/main/java/com/example/inventory/security/SecurityConfig.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 61,
+                  "endLine": 19,
+                  "startColumn": 56,
+                  "startLine": 19
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA is Shor-relevant; the downstream purpose is not verified, so the tool abstains from a purpose-specific critical rating; low evidence confidence limits authoritative severity. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-745ccecb652d2c36e968"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "confidence": "LOW",
+            "purpose": "UNKNOWN",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-UNKNOWN-CRYPTO"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js_bastion_tunnel/lib/ssh-options.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 31,
+                  "endLine": 5,
+                  "startColumn": 24,
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "EdDSA is Shor-relevant; the observed purpose anchors authenticity or signatures; low evidence confidence limits authoritative severity. Next action: assess ML-DSA, SLH-DSA"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-0bd151039b8a94edd74f"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "confidence": "LOW",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-EDDSA-SIGNATURE"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js_device_pairing/src/pairing.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 13,
+                  "endLine": 10,
+                  "startColumn": 9,
+                  "startLine": 10
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity. Next action: assess ML-KEM"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-aed11c948af5f4530a81"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "confidence": "LOW",
+            "purpose": "KEY_ESTABLISHMENT",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-X25519-KEY-ESTABLISHMENT"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js_device_pairing/src/pairing.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 22,
+                  "endLine": 11,
+                  "startColumn": 18,
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity. Next action: assess ML-KEM"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-1c386ef6d8960c481c1c"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "confidence": "LOW",
+            "purpose": "KEY_ESTABLISHMENT",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-X25519-KEY-ESTABLISHMENT"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js_device_pairing/src/pairing.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 26,
+                  "endLine": 18,
+                  "startColumn": 22,
+                  "startLine": 18
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity. Next action: assess ML-KEM"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-e721ba699270fb3acd83"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "confidence": "LOW",
+            "purpose": "KEY_ESTABLISHMENT",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-X25519-KEY-ESTABLISHMENT"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js_session_cookie_neg/src/tokens.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 31,
+                  "endLine": 6,
+                  "startColumn": 26,
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA is Shor-relevant; the downstream purpose is not verified, so the tool abstains from a purpose-specific critical rating; low evidence confidence limits authoritative severity. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-3b95786c49e85e98cabd"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "confidence": "LOW",
+            "purpose": "UNKNOWN",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-UNKNOWN-CRYPTO"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "algorithm"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js_shipping_portal_auth/config/default.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 26,
+                  "endLine": 5,
+                  "startColumn": 1,
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA is Shor-relevant; the observed purpose anchors authenticity or signatures. Next action: assess ML-DSA, SLH-DSA"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-f172eeaed37d52a9f48d"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "confidence": "MEDIUM",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-RSA-SIGNATURE"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "sign"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_artifact_signer_cli/signer/cli.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 51,
+                  "endLine": 30,
+                  "startColumn": 31,
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Hash use is not treated as an equivalent Shor-vulnerable public-key finding; review security level and lifecycle. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-acd444f93b7f3feb203f"
+          },
+          "properties": {
+            "algorithm": "SHA-2/SHA-3",
+            "confidence": "HIGH",
+            "purpose": "HASHING",
+            "quantumRisk": "not-shor-target"
+          },
+          "ruleId": "QG-SYMMETRIC-HASH"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_artifact_signer_cli/signer/keys.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 60,
+                  "endLine": 5,
+                  "startColumn": 24,
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "EdDSA is Shor-relevant; the observed purpose anchors authenticity or signatures. Next action: assess ML-DSA, SLH-DSA"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-e8f313e282a7f6ce7488"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "confidence": "HIGH",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-EDDSA-SIGNATURE"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_artifact_signer_cli/signer/keys.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 87,
+                  "endLine": 6,
+                  "startColumn": 25,
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA is Shor-relevant; the downstream purpose is not verified, so the tool abstains from a purpose-specific critical rating. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-ff9b3c5786a101e87670"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "confidence": "MEDIUM",
+            "purpose": "UNKNOWN",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-UNKNOWN-CRYPTO"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "sign_blob"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_artifact_signer_cli/signer/keys.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 78,
+                  "endLine": 17,
+                  "startColumn": 31,
+                  "startLine": 16
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA is Shor-relevant; the observed purpose anchors authenticity or signatures. Next action: assess ML-DSA, SLH-DSA"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-f8b458a1d3e9272fff72"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "confidence": "HIGH",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-RSA-SIGNATURE"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "sign_blob"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_artifact_signer_cli/signer/keys.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 75,
+                  "endLine": 16,
+                  "startColumn": 60,
+                  "startLine": 16
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Hash use is not treated as an equivalent Shor-vulnerable public-key finding; review security level and lifecycle. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-4b03872a70995d41ded7"
+          },
+          "properties": {
+            "algorithm": "SHA-2/SHA-3",
+            "confidence": "HIGH",
+            "purpose": "HASHING",
+            "quantumRisk": "not-shor-target"
+          },
+          "ruleId": "QG-SYMMETRIC-HASH"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "sign_blob"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_artifact_signer_cli/signer/keys.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 95,
+                  "endLine": 17,
+                  "startColumn": 80,
+                  "startLine": 17
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Hash use is not treated as an equivalent Shor-vulnerable public-key finding; review security level and lifecycle. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-071800141cd52c0ecf15"
+          },
+          "properties": {
+            "algorithm": "SHA-2/SHA-3",
+            "confidence": "HIGH",
+            "purpose": "HASHING",
+            "quantumRisk": "not-shor-target"
+          },
+          "ruleId": "QG-SYMMETRIC-HASH"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "handle"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_django_clinic_api/patients/management/commands/rotate_jwt_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 54,
+                  "endLine": 16,
+                  "startColumn": 15,
+                  "startLine": 16
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDSA is Shor-relevant; the downstream purpose is not verified, so the tool abstains from a purpose-specific critical rating; low evidence confidence limits authoritative severity. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-3c1715b1321d54b51455"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "confidence": "LOW",
+            "purpose": "UNKNOWN",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-UNKNOWN-CRYPTO"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "handle"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_django_clinic_api/patients/management/commands/rotate_jwt_key.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 53,
+                  "endLine": 16,
+                  "startColumn": 39,
+                  "startLine": 16
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDSA is Shor-relevant; the downstream purpose is not verified, so the tool abstains from a purpose-specific critical rating; low evidence confidence limits authoritative severity. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-e56b0d0dc17fcbc9eec3"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "confidence": "LOW",
+            "purpose": "UNKNOWN",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-UNKNOWN-CRYPTO"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_telemetry_channel/channel/handshake.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 23,
+                  "endLine": 9,
+                  "startColumn": 9,
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDSA is Shor-relevant; the downstream purpose is not verified, so the tool abstains from a purpose-specific critical rating; low evidence confidence limits authoritative severity. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-0d9e0547f57b9f23247c"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "confidence": "LOW",
+            "purpose": "UNKNOWN",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-UNKNOWN-CRYPTO"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "new_ephemeral"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_telemetry_channel/channel/handshake.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 42,
+                  "endLine": 20,
+                  "startColumn": 12,
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDSA is Shor-relevant; the downstream purpose is not verified, so the tool abstains from a purpose-specific critical rating; low evidence confidence limits authoritative severity. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-16ca0d95f844099a1af1"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "confidence": "LOW",
+            "purpose": "UNKNOWN",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-UNKNOWN-CRYPTO"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "derive_session"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_telemetry_channel/channel/handshake.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 40,
+                  "endLine": 30,
+                  "startColumn": 31,
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDH is Shor-relevant; the observed purpose protects confidentiality or establishes keys. Next action: assess ML-KEM"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-d7d503e3a3b0d7d7455f"
+          },
+          "properties": {
+            "algorithm": "ECDH",
+            "confidence": "HIGH",
+            "purpose": "KEY_ESTABLISHMENT",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-ECDH-KEY-ESTABLISHMENT"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "derive_session"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_telemetry_channel/channel/handshake.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 75,
+                  "endLine": 31,
+                  "startColumn": 11,
+                  "startLine": 31
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Hash use is not treated as an equivalent Shor-vulnerable public-key finding; review security level and lifecycle. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-3861ecaf6208262d29ea"
+          },
+          "properties": {
+            "algorithm": "SHA-2/SHA-3",
+            "confidence": "MEDIUM",
+            "purpose": "KDF",
+            "quantumRisk": "not-shor-target"
+          },
+          "ruleId": "QG-SYMMETRIC-HASH"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "derive_session"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_telemetry_channel/channel/handshake.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 41,
+                  "endLine": 31,
+                  "startColumn": 26,
+                  "startLine": 31
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Hash use is not treated as an equivalent Shor-vulnerable public-key finding; review security level and lifecycle. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-02d269b92034749c3c96"
+          },
+          "properties": {
+            "algorithm": "SHA-2/SHA-3",
+            "confidence": "HIGH",
+            "purpose": "HASHING",
+            "quantumRisk": "not-shor-target"
+          },
+          "ruleId": "QG-SYMMETRIC-HASH"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "test_rejects_wrong_key_type"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_telemetry_channel/tests/test_handshake.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 75,
+                  "endLine": 15,
+                  "startColumn": 13,
+                  "startLine": 15
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA is Shor-relevant; the downstream purpose is not verified, so the tool abstains from a purpose-specific critical rating; the call site is classified as test or fixture code. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-8121919625879a5df2b3"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "confidence": "MEDIUM",
+            "purpose": "UNKNOWN",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-UNKNOWN-CRYPTO"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "sign"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_webhook_relay/relay/signing.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 70,
+                  "endLine": 18,
+                  "startColumn": 11,
+                  "startLine": 18
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "HMAC was observed in a MAC context; external implementation and protocol boundaries remain unknown. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-da58cbef10eeb7a5c841"
+          },
+          "properties": {
+            "algorithm": "HMAC",
+            "confidence": "HIGH",
+            "purpose": "MAC",
+            "quantumRisk": "not-shor-target"
+          },
+          "ruleId": "QG-HMAC"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "algorithm"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rb_rails_mobile_tokens/config/jwt.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 3,
+                  "startColumn": 1,
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDSA is Shor-relevant; the observed purpose anchors authenticity or signatures. Next action: assess ML-DSA, SLH-DSA"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-58914e1ef9b87f747fac"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "confidence": "MEDIUM",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-ECDSA-SIGNATURE"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rs_backup_pq_neg/src/main.rs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 11,
+                  "endLine": 5,
+                  "startColumn": 5,
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Experimental .rs text evidence found ML-KEM; semantic resolution is not yet claimed. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-c403eb30e44f65c73a9a"
+          },
+          "properties": {
+            "algorithm": "ML-KEM",
+            "confidence": "LOW",
+            "purpose": "KEY_ESTABLISHMENT",
+            "quantumRisk": "pqc-standard"
+          },
+          "ruleId": "QG-ML-KEM"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rs_backup_pq_neg/src/main.rs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 11,
+                  "endLine": 6,
+                  "startColumn": 5,
+                  "startLine": 6
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Experimental .rs text evidence found ML-KEM; semantic resolution is not yet claimed. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-58a114017c74cdf01f50"
+          },
+          "properties": {
+            "algorithm": "ML-KEM",
+            "confidence": "LOW",
+            "purpose": "KEY_ESTABLISHMENT",
+            "quantumRisk": "pqc-standard"
+          },
+          "ruleId": "QG-ML-KEM"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rs_backup_pq_neg/src/main.rs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 43,
+                  "endLine": 16,
+                  "startColumn": 37,
+                  "startLine": 16
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Experimental .rs text evidence found ML-KEM; semantic resolution is not yet claimed. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-583aed984588dba3a12c"
+          },
+          "properties": {
+            "algorithm": "ML-KEM",
+            "confidence": "LOW",
+            "purpose": "KEY_ESTABLISHMENT",
+            "quantumRisk": "pqc-standard"
+          },
+          "ruleId": "QG-ML-KEM"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rs_backup_pq_neg/src/policy.rs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 60,
+                  "endLine": 2,
+                  "startColumn": 56,
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity. Next action: assess ML-KEM"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-2b0524c4025a4848ff68"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "confidence": "LOW",
+            "purpose": "KEY_ESTABLISHMENT",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-X25519-KEY-ESTABLISHMENT"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rs_ingest_rustls/src/tls.rs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 67,
+                  "endLine": 11,
+                  "startColumn": 61,
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity. Next action: assess ML-KEM"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-7c7d82211fc70c5702fc"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "confidence": "LOW",
+            "purpose": "KEY_ESTABLISHMENT",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-X25519-KEY-ESTABLISHMENT"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rs_mesh_agent_ring/src/kx.rs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 86,
+                  "endLine": 1,
+                  "startColumn": 80,
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity. Next action: assess ML-KEM"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-0fb6fd8e9e749030ef32"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "confidence": "LOW",
+            "purpose": "KEY_ESTABLISHMENT",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-X25519-KEY-ESTABLISHMENT"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rs_mesh_agent_ring/src/kx.rs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 51,
+                  "endLine": 5,
+                  "startColumn": 45,
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity. Next action: assess ML-KEM"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-becf6a48609512098525"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "confidence": "LOW",
+            "purpose": "KEY_ESTABLISHMENT",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-X25519-KEY-ESTABLISHMENT"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rs_mesh_agent_ring/src/kx.rs",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 56,
+                  "endLine": 11,
+                  "startColumn": 50,
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity. Next action: assess ML-KEM"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-a4d33fcf5d6d00dcc59c"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "confidence": "LOW",
+            "purpose": "KEY_ESTABLISHMENT",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-X25519-KEY-ESTABLISHMENT"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ts_nest_billing_jwt/src/auth/auth.module.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 60,
+                  "endLine": 16,
+                  "startColumn": 55,
+                  "startLine": 16
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDSA is Shor-relevant; the observed purpose anchors authenticity or signatures; low evidence confidence limits authoritative severity. Next action: assess ML-DSA, SLH-DSA"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-9406a419b02fb44b9428"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "confidence": "LOW",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-ECDSA-SIGNATURE"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ts_nest_billing_jwt/src/auth/auth.module.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 64,
+                  "endLine": 17,
+                  "startColumn": 59,
+                  "startLine": 17
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDSA is Shor-relevant; the observed purpose anchors authenticity or signatures; low evidence confidence limits authoritative severity. Next action: assess ML-DSA, SLH-DSA"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-354fa28f4cb442a0fb1c"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "confidence": "LOW",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-ECDSA-SIGNATURE"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ts_notes_e2ee_client/src/crypto/algorithms.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 56,
+                  "endLine": 2,
+                  "startColumn": 52,
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity. Next action: assess ML-KEM"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-9b353866fc95d439f38d"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "confidence": "LOW",
+            "purpose": "KEY_ESTABLISHMENT",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-X25519-KEY-ESTABLISHMENT"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ts_notes_e2ee_client/src/crypto/vault.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 40,
+                  "endLine": 12,
+                  "startColumn": 36,
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "X25519 is Shor-relevant; the observed purpose protects confidentiality or establishes keys; low evidence confidence limits authoritative severity. Next action: assess ML-KEM"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-ea15fb1805e114476128"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "confidence": "LOW",
+            "purpose": "KEY_ESTABLISHMENT",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-X25519-KEY-ESTABLISHMENT"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "informationUri": "https://github.com/XiantingWu/PQCensus",
+          "name": "PQCensus",
+          "rules": [
+            {
+              "helpUri": "https://doi.org/10.6028/NIST.FIPS.203",
+              "id": "QG-ECDH-KEY-ESTABLISHMENT",
+              "name": "QG_ECDH_KEY_ESTABLISHMENT",
+              "properties": {
+                "tags": [
+                  "security",
+                  "post-quantum",
+                  "public-key"
+                ]
+              },
+              "shortDescription": {
+                "text": "Use a protocol-aware hybrid transition candidate combining classical and ML-KEM key establishment before retiring ECDH."
+              }
+            },
+            {
+              "helpUri": "https://doi.org/10.6028/NIST.FIPS.204",
+              "id": "QG-ECDSA-SIGNATURE",
+              "name": "QG_ECDSA_SIGNATURE",
+              "properties": {
+                "tags": [
+                  "security",
+                  "post-quantum",
+                  "public-key"
+                ]
+              },
+              "shortDescription": {
+                "text": "Plan a certificate and signature migration to ML-DSA or SLH-DSA with verifier rollout before issuer changes."
+              }
+            },
+            {
+              "helpUri": "https://doi.org/10.6028/NIST.FIPS.204",
+              "id": "QG-EDDSA-SIGNATURE",
+              "name": "QG_EDDSA_SIGNATURE",
+              "properties": {
+                "tags": [
+                  "security",
+                  "post-quantum",
+                  "public-key"
+                ]
+              },
+              "shortDescription": {
+                "text": "Plan a verifier-first signature migration to ML-DSA or SLH-DSA; preserve certificate and software-signing compatibility constraints."
+              }
+            },
+            {
+              "helpUri": "https://csrc.nist.gov/publications/detail/sp/800-57-part-1/rev-5/final",
+              "id": "QG-HMAC",
+              "name": "QG_HMAC",
+              "properties": {
+                "tags": [
+                  "security",
+                  "post-quantum",
+                  "symmetric"
+                ]
+              },
+              "shortDescription": {
+                "text": "Review key length and lifecycle; no blanket PQ replacement is implied by this finding."
+              }
+            },
+            {
+              "helpUri": "https://doi.org/10.6028/NIST.FIPS.204",
+              "id": "QG-ML-DSA",
+              "name": "QG_ML_DSA",
+              "properties": {
+                "tags": [
+                  "security",
+                  "post-quantum",
+                  "pqc"
+                ]
+              },
+              "shortDescription": {
+                "text": "Record parameter set, verifier rollout, certificate profile, and key lifecycle controls."
+              }
+            },
+            {
+              "helpUri": "https://doi.org/10.6028/NIST.FIPS.203",
+              "id": "QG-ML-KEM",
+              "name": "QG_ML_KEM",
+              "properties": {
+                "tags": [
+                  "security",
+                  "post-quantum",
+                  "pqc"
+                ]
+              },
+              "shortDescription": {
+                "text": "Record parameter set, protocol support, implementation validation, and fallback policy."
+              }
+            },
+            {
+              "helpUri": "https://doi.org/10.6028/NIST.FIPS.204",
+              "id": "QG-RSA-SIGNATURE",
+              "name": "QG_RSA_SIGNATURE",
+              "properties": {
+                "tags": [
+                  "security",
+                  "post-quantum",
+                  "public-key"
+                ]
+              },
+              "shortDescription": {
+                "text": "Migrate the signature workflow to ML-DSA or SLH-DSA after protocol and certificate compatibility review."
+              }
+            },
+            {
+              "helpUri": "https://csrc.nist.gov/publications/detail/sp/800-57-part-1/rev-5/final",
+              "id": "QG-SYMMETRIC-HASH",
+              "name": "QG_SYMMETRIC_HASH",
+              "properties": {
+                "tags": [
+                  "security",
+                  "post-quantum",
+                  "symmetric"
+                ]
+              },
+              "shortDescription": {
+                "text": "Do not treat ordinary SHA-256 use as equivalent to a Shor-vulnerable public-key finding; review output length and lifecycle requirements."
+              }
+            },
+            {
+              "helpUri": "https://github.com/XiantingWu/PQCensus/blob/main/docs/RULES.md",
+              "id": "QG-UNKNOWN-CRYPTO",
+              "name": "QG_UNKNOWN_CRYPTO",
+              "properties": {
+                "tags": [
+                  "security",
+                  "post-quantum",
+                  "evidence-gap"
+                ]
+              },
+              "shortDescription": {
+                "text": "Resolve the cryptographic purpose and runtime/protocol context before selecting any migration target."
+              }
+            },
+            {
+              "helpUri": "https://doi.org/10.6028/NIST.FIPS.203",
+              "id": "QG-X25519-KEY-ESTABLISHMENT",
+              "name": "QG_X25519_KEY_ESTABLISHMENT",
+              "properties": {
+                "tags": [
+                  "security",
+                  "post-quantum",
+                  "public-key"
+                ]
+              },
+              "shortDescription": {
+                "text": "Assess a protocol-supported hybrid key-establishment transition using ML-KEM; X25519 is not a signature and must not map to ML-DSA."
+              }
+            }
+          ],
+          "version": "0.1.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

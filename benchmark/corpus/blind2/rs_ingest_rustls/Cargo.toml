@@ -1,0 +1,10 @@
+[package]
+name = "ingest-edge"
+version = "0.6.0"
+edition = "2021"
+
+[dependencies]
+rustls = { version = "=0.23.16", default-features = false, features = ["aws_lc_rs", "std"] }
+rustls-pemfile = "=2.2.0"
+tokio = { version = "=1.41.0", features = ["full"] }
+tokio-rustls = "=0.26.0"

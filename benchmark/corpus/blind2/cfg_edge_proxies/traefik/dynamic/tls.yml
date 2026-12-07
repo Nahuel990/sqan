@@ -1,0 +1,10 @@
+tls:
+  options:
+    default:
+      minVersion: VersionTLS13
+      curvePreferences:
+        - X25519MLKEM768
+        - CurveP256
+    partners:
+      minVersion: VersionTLS12
+      sniStrict: true

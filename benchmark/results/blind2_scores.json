@@ -1,0 +1,122 @@
+{
+ "sqan v2": {
+  "tp": 152,
+  "fp": 7,
+  "fn": 61,
+  "neutral": 6,
+  "dependency_findings": 0,
+  "precision": 0.956,
+  "recall": 0.714,
+  "f1": 0.817,
+  "file_level_matches": 0,
+  "labels_live_qv": 213,
+  "fallback_found": "10/14",
+  "recall_by_kind": {
+   "config": "51/58",
+   "direct": "29/39",
+   "keyfile": "10/14",
+   "runtime": "4/14",
+   "wrapper": "58/88"
+  }
+ },
+ "sqan v1": {
+  "tp": 99,
+  "fp": 2,
+  "fn": 114,
+  "neutral": 3,
+  "dependency_findings": 0,
+  "precision": 0.98,
+  "recall": 0.465,
+  "f1": 0.631,
+  "file_level_matches": 0,
+  "labels_live_qv": 213,
+  "fallback_found": "8/14",
+  "recall_by_kind": {
+   "config": "41/58",
+   "direct": "21/39",
+   "keyfile": "10/14",
+   "runtime": "3/14",
+   "wrapper": "24/88"
+  }
+ },
+ "qScan": {
+  "tp": 57,
+  "fp": 13,
+  "fn": 156,
+  "neutral": 26,
+  "dependency_findings": 16,
+  "precision": 0.814,
+  "recall": 0.268,
+  "f1": 0.403,
+  "file_level_matches": 0,
+  "labels_live_qv": 213,
+  "fallback_found": "1/14",
+  "recall_by_kind": {
+   "config": "17/58",
+   "direct": "19/39",
+   "keyfile": "6/14",
+   "runtime": "2/14",
+   "wrapper": "13/88"
+  }
+ },
+ "pq-inventory": {
+  "tp": 25,
+  "fp": 3,
+  "fn": 188,
+  "neutral": 0,
+  "dependency_findings": 3,
+  "precision": 0.893,
+  "recall": 0.117,
+  "f1": 0.207,
+  "file_level_matches": 0,
+  "labels_live_qv": 213,
+  "fallback_found": "2/14",
+  "recall_by_kind": {
+   "config": "2/58",
+   "direct": "9/39",
+   "keyfile": "12/14",
+   "runtime": "0/14",
+   "wrapper": "2/88"
+  }
+ },
+ "PQCensus": {
+  "tp": 23,
+  "fp": 3,
+  "fn": 190,
+  "neutral": 10,
+  "dependency_findings": 16,
+  "precision": 0.885,
+  "recall": 0.108,
+  "f1": 0.192,
+  "file_level_matches": 0,
+  "labels_live_qv": 213,
+  "fallback_found": "3/14",
+  "recall_by_kind": {
+   "config": "8/58",
+   "direct": "9/39",
+   "keyfile": "0/14",
+   "runtime": "2/14",
+   "wrapper": "4/88"
+  }
+ },
+ "cdxgen": {
+  "tp": 3,
+  "fp": 2,
+  "fn": 210,
+  "neutral": 9,
+  "dependency_findings": 0,
+  "precision": 0.6,
+  "recall": 0.014,
+  "f1": 0.028,
+  "file_level_matches": 3,
+  "labels_live_qv": 213,
+  "fallback_found": "0/14",
+  "recall_by_kind": {
+   "config": "0/58",
+   "direct": "0/39",
+   "keyfile": "3/14",
+   "runtime": "0/14",
+   "wrapper": "0/88"
+  }
+ }
+}

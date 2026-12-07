@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+project(listener C)
+find_package(OpenSSL 3.5 REQUIRED)
+add_executable(listener server.c)
+target_link_libraries(listener OpenSSL::SSL OpenSSL::Crypto)

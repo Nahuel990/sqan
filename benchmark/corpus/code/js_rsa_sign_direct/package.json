@@ -1,0 +1,8 @@
+{
+  "name": "license-issuer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "issue.js",
+  "engines": { "node": ">=20" }
+}

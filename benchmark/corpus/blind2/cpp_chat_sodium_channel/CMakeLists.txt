@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(chatcore CXX)
+set(CMAKE_CXX_STANDARD 20)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(SODIUM REQUIRED libsodium>=1.0.20)
+add_executable(chatcore main.cpp secure_channel.cpp)
+target_include_directories(chatcore PRIVATE ${SODIUM_INCLUDE_DIRS})
+target_link_libraries(chatcore ${SODIUM_LIBRARIES})

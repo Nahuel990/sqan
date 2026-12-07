@@ -1,0 +1,2067 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "pq-inventory",
+          "version": "dev",
+          "informationUri": "https://github.com/mvdmanish4/pq-inventory",
+          "rules": [
+            {
+              "id": "interim-2026-12/classical-stopgap",
+              "name": "classical_stopgap",
+              "shortDescription": {
+                "text": "Public-key cryptography classified stopgap (guidance)"
+              },
+              "fullDescription": {
+                "text": "stopgap under interim-2026-12, based on guidance: NSA PP-26-4956 p.2 (RSA-3072 or P-384 as base size) and p.7 (CNSA 1.0) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+              },
+              "help": {
+                "text": "Still quantum-vulnerable (harvest now, decrypt later). Acceptable while you migrate to ML-KEM / ML-DSA. stopgap under interim-2026-12, based on guidance: NSA PP-26-4956 p.2 (RSA-3072 or P-384 as base size) and p.7 (CNSA 1.0) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+              },
+              "properties": {
+                "basis": "guidance",
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "stopgap"
+                ]
+              }
+            },
+            {
+              "id": "interim-2026-12/ecc-not-approved",
+              "name": "ecc_not_approved",
+              "shortDescription": {
+                "text": "Public-key cryptography classified at-risk (guidance)"
+              },
+              "fullDescription": {
+                "text": "at-risk under interim-2026-12, based on guidance: NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF Why (inference): These curves are weakened by a classical attack. The advisory itself gives no reason. Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+              },
+              "help": {
+                "text": "at-risk under interim-2026-12, based on guidance: NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF Why (inference): These curves are weakened by a classical attack. The advisory itself gives no reason. Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+              },
+              "properties": {
+                "basis": "guidance",
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "at-risk"
+                ]
+              }
+            },
+            {
+              "id": "interim-2026-12/library-classical-only",
+              "name": "library_classical_only",
+              "shortDescription": {
+                "text": "Public-key cryptography classified stopgap (inference)"
+              },
+              "fullDescription": {
+                "text": "stopgap under interim-2026-12, based on inference: NSA PP-26-4956 p.1 (inventory where cryptography is used) and p.2 (enable PQC) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml"
+              },
+              "help": {
+                "text": "This version of the library, toolchain or runtime has no ML-KEM, ML-DSA or default hybrid key exchange, so nothing built on it can move to post-quantum until it is upgraded or replaced. A manifest does not show which of its functions you call: the status is a planning signal (inventory and plan the upgrade), not evidence that a non-approved algorithm is in use.\n stopgap under interim-2026-12, based on inference: NSA PP-26-4956 p.1 (inventory where cryptography is used) and p.2 (enable PQC) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml"
+              },
+              "properties": {
+                "basis": "inference",
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "stopgap"
+                ]
+              }
+            },
+            {
+              "id": "interim-2026-12/library-pq-unknown",
+              "name": "library_pq_unknown",
+              "shortDescription": {
+                "text": "Public-key cryptography classified unknown (inference)"
+              },
+              "fullDescription": {
+                "text": "unknown under interim-2026-12, based on inference: NSA PP-26-4956 p.1 (inventory where cryptography is used) and p.2 (enable PQC) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml"
+              },
+              "help": {
+                "text": "The version is not pinned, is a floating tag, or the library table has no confirmed claim for this product. Read the lockfile or the installed version and check the product's release notes.\n unknown under interim-2026-12, based on inference: NSA PP-26-4956 p.1 (inventory where cryptography is used) and p.2 (enable PQC) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml"
+              },
+              "properties": {
+                "basis": "inference",
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "unknown"
+                ]
+              }
+            },
+            {
+              "id": "interim-2026-12/rsa-2048",
+              "name": "rsa_2048",
+              "shortDescription": {
+                "text": "Public-key cryptography classified at-risk (guidance)"
+              },
+              "fullDescription": {
+                "text": "at-risk under interim-2026-12, based on guidance: NSA PP-26-4956 p.1 (algorithms not approved in CNSA 2.0 or 1.0) and p.7 Table II (CNSA 1.0 RSA minimum 3072 bits); p.2 footnote 3 (2048 may be required for legacy support) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+              },
+              "help": {
+                "text": "Quantum-vulnerable and below the advisory's base size. Acceptable only for legacy compatibility. at-risk under interim-2026-12, based on guidance: NSA PP-26-4956 p.1 (algorithms not approved in CNSA 2.0 or 1.0) and p.7 Table II (CNSA 1.0 RSA minimum 3072 bits); p.2 footnote 3 (2048 may be required for legacy support) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+              },
+              "properties": {
+                "basis": "guidance",
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "at-risk"
+                ]
+              }
+            },
+            {
+              "id": "interim-2026-12/rsa-unknown-size",
+              "name": "rsa_unknown_size",
+              "shortDescription": {
+                "text": "Public-key cryptography classified at-risk (guidance)"
+              },
+              "fullDescription": {
+                "text": "at-risk under interim-2026-12, based on guidance: NSA PP-26-4956 p.2 https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+              },
+              "help": {
+                "text": "Key size not observed. Treated as RSA-2048 until confirmed. at-risk under interim-2026-12, based on guidance: NSA PP-26-4956 p.2 https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+              },
+              "properties": {
+                "basis": "guidance",
+                "tags": [
+                  "cryptography",
+                  "post-quantum",
+                  "at-risk"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "interim-2026-12/ecc-not-approved",
+          "level": "error",
+          "message": {
+            "text": "X25519 (key-exchange) at go_config_tls_curves/main.go:19 is at-risk. crypto/tls key-exchange group (tls.Config.CurvePreferences) (X25519) at go_config_tls_curves/main.go:19 Fix: Put a post-quantum hybrid first in the TLS group list at go_config_tls_curves/main.go:19."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_config_tls_curves/main.go"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "go_config_tls_curves/main.go:19",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "4a065aee81354a6f"
+          },
+          "properties": {
+            "basis": "guidance",
+            "rationale_basis": "inference",
+            "score": 64,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/ecc-not-approved",
+          "level": "error",
+          "message": {
+            "text": "ECDH-P256 (key-exchange) at go_config_tls_curves/main.go:20 is at-risk. crypto/tls key-exchange group (tls.Config.CurvePreferences) (ECDH-P256) at go_config_tls_curves/main.go:20 Fix: Put a post-quantum hybrid first in the TLS group list at go_config_tls_curves/main.go:20."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_config_tls_curves/main.go"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "go_config_tls_curves/main.go:20",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "5bf1e8f7af1f6680"
+          },
+          "properties": {
+            "basis": "guidance",
+            "rationale_basis": "inference",
+            "score": 64,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/ecc-not-approved",
+          "level": "error",
+          "message": {
+            "text": "X25519 (key-exchange) at go_x25519_direct/kex.go:12 is at-risk. crypto/ecdh curve (X25519) at go_x25519_direct/kex.go:12 Fix: Move the X25519 key exchange at go_x25519_direct/kex.go:12 to ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_x25519_direct/kex.go"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "go_x25519_direct/kex.go:12",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "a1e36690266e17bc"
+          },
+          "properties": {
+            "basis": "guidance",
+            "rationale_basis": "inference",
+            "score": 64,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/ecc-not-approved",
+          "level": "error",
+          "message": {
+            "text": "X25519 (key-exchange) at go_x25519_direct/kex.go:16 is at-risk. crypto/ecdh curve (X25519) at go_x25519_direct/kex.go:16 Fix: Move the X25519 key exchange at go_x25519_direct/kex.go:16 to ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_x25519_direct/kex.go"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "go_x25519_direct/kex.go:16",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "c700f5eb810805fd"
+          },
+          "properties": {
+            "basis": "guidance",
+            "rationale_basis": "inference",
+            "score": 64,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/ecc-not-approved",
+          "level": "error",
+          "message": {
+            "text": "ECDH-P256 (key-exchange) at js_ecdh_direct/handshake.js:6 is at-risk. crypto.createECDH (ECDH-P256) at js_ecdh_direct/handshake.js:6 Fix: Move the ECDH-P256 key exchange at js_ecdh_direct/handshake.js:6 to ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js_ecdh_direct/handshake.js"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "js_ecdh_direct/handshake.js:6",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "7f51d92259e2e4d9"
+          },
+          "properties": {
+            "basis": "guidance",
+            "rationale_basis": "inference",
+            "score": 64,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/rsa-unknown-size",
+          "level": "error",
+          "message": {
+            "text": "RSA (token-signing) at go_wrapper_jwt_rs256/auth/token.go:19 is at-risk. JWT signing method (RSA) at go_wrapper_jwt_rs256/auth/token.go:19 Fix: Change the JWT algorithm at go_wrapper_jwt_rs256/auth/token.go:19 from RS256 to ES384 or PS384."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_wrapper_jwt_rs256/auth/token.go"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "go_wrapper_jwt_rs256/auth/token.go:19",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "e23918ca21d0c451"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 57,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/ecc-not-approved",
+          "level": "error",
+          "message": {
+            "text": "ECDSA-P256 (token-signing) at js_wrapper_jwt_es256/lib/tokens.js:8 is at-risk. JWT alg setting (ECDSA-P256) at js_wrapper_jwt_es256/lib/tokens.js:8 Fix: Change the JWT algorithm at js_wrapper_jwt_es256/lib/tokens.js:8 from ES256 to ES384 or PS384."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js_wrapper_jwt_es256/lib/tokens.js"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "js_wrapper_jwt_es256/lib/tokens.js:8",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "b31fedc86c2b3102"
+          },
+          "properties": {
+            "basis": "guidance",
+            "rationale_basis": "inference",
+            "score": 57,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/ecc-not-approved",
+          "level": "error",
+          "message": {
+            "text": "ECDSA-P256 (certificate) at c_keyfile/certs/server.crt:1 is at-risk. Certificate (ECDSA-P256, expires 2028-12-04) committed at c_keyfile/certs/server.crt:1 Fix: Replace the ECDSA-P256 key committed at c_keyfile/certs/server.crt:1."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "c_keyfile/certs/server.crt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "c_keyfile/certs/server.crt:1",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "6b3105dd3baf60bc"
+          },
+          "properties": {
+            "basis": "guidance",
+            "rationale_basis": "inference",
+            "score": 54,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/ecc-not-approved",
+          "level": "error",
+          "message": {
+            "text": "ECDSA-P256 (signature) at c_keyfile/certs/server.key:1 is at-risk. Private key file (ECDSA-P256) committed at c_keyfile/certs/server.key:1 Fix: Rotate the private key committed at c_keyfile/certs/server.key:1."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "c_keyfile/certs/server.key"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "c_keyfile/certs/server.key:1",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "d60217449be91c62"
+          },
+          "properties": {
+            "basis": "guidance",
+            "rationale_basis": "inference",
+            "score": 54,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/rsa-2048",
+          "level": "error",
+          "message": {
+            "text": "RSA-2048 (certificate) at cfg_nginx/certs/shop-rsa.crt:1 is at-risk. Certificate (RSA-2048, expires 2028-12-04) committed at cfg_nginx/certs/shop-rsa.crt:1 Fix: Replace the RSA-2048 key committed at cfg_nginx/certs/shop-rsa.crt:1."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "cfg_nginx/certs/shop-rsa.crt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "cfg_nginx/certs/shop-rsa.crt:1",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "075ad85247283829"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 54,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/ecc-not-approved",
+          "level": "error",
+          "message": {
+            "text": "ECDSA-P256 (signature) at go_ecdsa_direct/receipts.go:15 is at-risk. ecdsa.GenerateKey (ECDSA-P256) at go_ecdsa_direct/receipts.go:15 Fix: Move the ECDSA-P256 signing key at go_ecdsa_direct/receipts.go:15 to ML-DSA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_ecdsa_direct/receipts.go"
+                },
+                "region": {
+                  "startLine": 15
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "go_ecdsa_direct/receipts.go:15",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "646bcb7bbc2e9c87"
+          },
+          "properties": {
+            "basis": "guidance",
+            "rationale_basis": "inference",
+            "score": 54,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/ecc-not-approved",
+          "level": "error",
+          "message": {
+            "text": "Ed25519 (signature) at go_wrapper_ssh_ed25519/internal/sshkey/sshkey.go:12 is at-risk. crypto/ed25519 key generation or signing (Ed25519) at go_wrapper_ssh_ed25519/internal/sshkey/sshkey.go:12 Fix: Move the Ed25519 signing key at go_wrapper_ssh_ed25519/internal/sshkey/sshkey.go:12 to ML-DSA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_wrapper_ssh_ed25519/internal/sshkey/sshkey.go"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "go_wrapper_ssh_ed25519/internal/sshkey/sshkey.go:12",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "ddc5e14eb10e0480"
+          },
+          "properties": {
+            "basis": "guidance",
+            "rationale_basis": "inference",
+            "score": 54,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/rsa-2048",
+          "level": "error",
+          "message": {
+            "text": "RSA-2048 (signature) at java_keyfile/src/main/resources/keys/webhook-signing-rsa.key:1 is at-risk. Private key file (RSA-2048) committed at java_keyfile/src/main/resources/keys/webhook-signing-rsa.key:1 Fix: Rotate the private key committed at java_keyfile/src/main/resources/keys/webhook-signing-rsa.key:1."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java_keyfile/src/main/resources/keys/webhook-signing-rsa.key"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "java_keyfile/src/main/resources/keys/webhook-signing-rsa.key:1",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "545cc6484a3fdd5d"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 54,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/ecc-not-approved",
+          "level": "error",
+          "message": {
+            "text": "ECDSA-P256 (certificate) at java_keyfile/src/main/resources/tls/server-ec.crt:1 is at-risk. Certificate (ECDSA-P256, expires 2028-12-04) committed at java_keyfile/src/main/resources/tls/server-ec.crt:1 Fix: Replace the ECDSA-P256 key committed at java_keyfile/src/main/resources/tls/server-ec.crt:1."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java_keyfile/src/main/resources/tls/server-ec.crt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "java_keyfile/src/main/resources/tls/server-ec.crt:1",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "8e4873c6fc74eb63"
+          },
+          "properties": {
+            "basis": "guidance",
+            "rationale_basis": "inference",
+            "score": 54,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/ecc-not-approved",
+          "level": "error",
+          "message": {
+            "text": "ECDSA-P256 (signature) at java_keyfile/src/main/resources/tls/server-ec.key:1 is at-risk. Private key file (ECDSA-P256) committed at java_keyfile/src/main/resources/tls/server-ec.key:1 Fix: Rotate the private key committed at java_keyfile/src/main/resources/tls/server-ec.key:1."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java_keyfile/src/main/resources/tls/server-ec.key"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "java_keyfile/src/main/resources/tls/server-ec.key:1",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "278ac86f4e8007c5"
+          },
+          "properties": {
+            "basis": "guidance",
+            "rationale_basis": "inference",
+            "score": 54,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/ecc-not-approved",
+          "level": "error",
+          "message": {
+            "text": "ECDSA-P256 (certificate) at js_keyfile_ec_cert/certs/server.crt:1 is at-risk. Certificate (ECDSA-P256, expires 2027-12-05) committed at js_keyfile_ec_cert/certs/server.crt:1 Fix: Replace the ECDSA-P256 key committed at js_keyfile_ec_cert/certs/server.crt:1."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js_keyfile_ec_cert/certs/server.crt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "js_keyfile_ec_cert/certs/server.crt:1",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "09ba021d615612ab"
+          },
+          "properties": {
+            "basis": "guidance",
+            "rationale_basis": "inference",
+            "score": 54,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/ecc-not-approved",
+          "level": "error",
+          "message": {
+            "text": "Ed25519 (signature) at js_wrapper_ts_ed25519/src/crypto/keys.ts:4 is at-risk. crypto.generateKeyPair (Ed25519) at js_wrapper_ts_ed25519/src/crypto/keys.ts:4 Fix: Move the Ed25519 signing key at js_wrapper_ts_ed25519/src/crypto/keys.ts:4 to ML-DSA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js_wrapper_ts_ed25519/src/crypto/keys.ts"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "js_wrapper_ts_ed25519/src/crypto/keys.ts:4",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "8fa4b18c0860e66b"
+          },
+          "properties": {
+            "basis": "guidance",
+            "rationale_basis": "inference",
+            "score": 54,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/rsa-2048",
+          "level": "error",
+          "message": {
+            "text": "RSA-2048 (signature) at py_keyfile_partner_pubkey/keys/partner_pub.pem:1 is at-risk. Public key (RSA-2048) committed at py_keyfile_partner_pubkey/keys/partner_pub.pem:1 Fix: Replace the RSA-2048 key committed at py_keyfile_partner_pubkey/keys/partner_pub.pem:1."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_keyfile_partner_pubkey/keys/partner_pub.pem"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "py_keyfile_partner_pubkey/keys/partner_pub.pem:1",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "8addd1ccea5a9e21"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 54,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/ecc-not-approved",
+          "level": "error",
+          "message": {
+            "text": "Ed25519 (signature) at py_wrapper_ed25519_signer/webhooks/signing.py:8 is at-risk. cryptography Ed25519/Ed448/X25519/X448 keys (Ed25519) at py_wrapper_ed25519_signer/webhooks/signing.py:8 Fix: Move the Ed25519 signing key at py_wrapper_ed25519_signer/webhooks/signing.py:8 to ML-DSA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_wrapper_ed25519_signer/webhooks/signing.py"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "py_wrapper_ed25519_signer/webhooks/signing.py:8",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "6e6e54736d6aa5e1"
+          },
+          "properties": {
+            "basis": "guidance",
+            "rationale_basis": "inference",
+            "score": 54,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/rsa-2048",
+          "level": "error",
+          "message": {
+            "text": "RSA-2048 (certificate) at rs_keyfile/keys/ca_rsa.crt:1 is at-risk. Certificate (RSA-2048, expires 2028-12-04) committed at rs_keyfile/keys/ca_rsa.crt:1 Fix: Replace the RSA-2048 key committed at rs_keyfile/keys/ca_rsa.crt:1."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rs_keyfile/keys/ca_rsa.crt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "rs_keyfile/keys/ca_rsa.crt:1",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "c8fd2aa35341ea0e"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 54,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/ecc-not-approved",
+          "level": "error",
+          "message": {
+            "text": "Ed25519 (signature) at rs_keyfile/keys/client_ed25519.pem:1 is at-risk. Private key file (Ed25519) committed at rs_keyfile/keys/client_ed25519.pem:1 Fix: Rotate the private key committed at rs_keyfile/keys/client_ed25519.pem:1."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rs_keyfile/keys/client_ed25519.pem"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "rs_keyfile/keys/client_ed25519.pem:1",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "1ab877d320778422"
+          },
+          "properties": {
+            "basis": "guidance",
+            "rationale_basis": "inference",
+            "score": 54,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/rsa-unknown-size",
+          "level": "error",
+          "message": {
+            "text": "RSA (key-exchange) at go_dead_test_rsa/store.go:18 is at-risk. RSA encryption (rsa.EncryptOAEP / EncryptPKCS1v15) (RSA) at go_dead_test_rsa/store.go:18 Fix: Move the RSA key exchange at go_dead_test_rsa/store.go:18 to ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_dead_test_rsa/store.go"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "go_dead_test_rsa/store.go:18",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "c79ca32b5e90cc53"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 54,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/rsa-unknown-size",
+          "level": "error",
+          "message": {
+            "text": "RSA (key-exchange) at py_dead_legacy_rsa/store.py:14 is at-risk. RSA-OAEP encryption (RSA) at py_dead_legacy_rsa/store.py:14 Fix: Move the RSA key exchange at py_dead_legacy_rsa/store.py:14 to ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_dead_legacy_rsa/store.py"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "py_dead_legacy_rsa/store.py:14",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "fac4d30d95b59448"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 54,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/rsa-unknown-size",
+          "level": "error",
+          "message": {
+            "text": "RSA (key-exchange) at py_rsa_oaep_pycryptodome/vault_client.py:14 is at-risk. RSA-OAEP encryption (RSA) at py_rsa_oaep_pycryptodome/vault_client.py:14 Fix: Move the RSA key exchange at py_rsa_oaep_pycryptodome/vault_client.py:14 to ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_rsa_oaep_pycryptodome/vault_client.py"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "py_rsa_oaep_pycryptodome/vault_client.py:14",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "aba909a9ed506345"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 54,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/rsa-unknown-size",
+          "level": "warning",
+          "message": {
+            "text": "RSA (signature) at go_rsa_sign_direct/main.go:23 is at-risk. RSA signature (rsa.SignPKCS1v15 / SignPSS) (RSA) at go_rsa_sign_direct/main.go:23 Fix: Move the RSA signing key at go_rsa_sign_direct/main.go:23 to ML-DSA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_rsa_sign_direct/main.go"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "go_rsa_sign_direct/main.go:23",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "964bacf925199154"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 46,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/rsa-2048",
+          "level": "warning",
+          "message": {
+            "text": "RSA-2048 (signature) at js_dead_unused_rsa/index.js:13 is at-risk. crypto.generateKeyPair (RSA-2048) at js_dead_unused_rsa/index.js:13 Fix: Move the RSA-2048 signing key at js_dead_unused_rsa/index.js:13 to ML-DSA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js_dead_unused_rsa/index.js"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "js_dead_unused_rsa/index.js:13",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "ce6e807de39b4079"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 46,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/ecc-not-approved",
+          "level": "warning",
+          "message": {
+            "text": "ECDSA-P256 (signature) at py_ecdh_direct/pairing.py:9 is at-risk. cryptography ec.generate_private_key (ECDSA-P256) at py_ecdh_direct/pairing.py:9 Fix: Move the ECDSA-P256 signing key at py_ecdh_direct/pairing.py:9 to ML-DSA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_ecdh_direct/pairing.py"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "py_ecdh_direct/pairing.py:9",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "61704a4e5479ff5e"
+          },
+          "properties": {
+            "basis": "guidance",
+            "rationale_basis": "inference",
+            "score": 46,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/rsa-unknown-size",
+          "level": "warning",
+          "message": {
+            "text": "RSA (signature) at py_rsa_sign_direct/release_signer.py:23 is at-risk. RSA signature padding (PSS / PKCS#1 v1.5) (RSA) at py_rsa_sign_direct/release_signer.py:23 Fix: Move the RSA signing key at py_rsa_sign_direct/release_signer.py:23 to ML-DSA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_rsa_sign_direct/release_signer.py"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "py_rsa_sign_direct/release_signer.py:23",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "f6810cbef0448989"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 46,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/rsa-unknown-size",
+          "level": "warning",
+          "message": {
+            "text": "RSA (key-exchange) at go_dead_test_rsa/legacy_test.go:15 is at-risk. RSA encryption (rsa.EncryptOAEP / EncryptPKCS1v15) (RSA) at go_dead_test_rsa/legacy_test.go:15 Fix: Move the RSA key exchange at go_dead_test_rsa/legacy_test.go:15 to ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_dead_test_rsa/legacy_test.go"
+                },
+                "region": {
+                  "startLine": 15
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "go_dead_test_rsa/legacy_test.go:15",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "4fef3c83fde384ed"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 38,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/rsa-unknown-size",
+          "level": "warning",
+          "message": {
+            "text": "RSA (key-exchange) at go_dead_test_rsa/legacy_test.go:19 is at-risk. RSA encryption (rsa.EncryptOAEP / EncryptPKCS1v15) (RSA) at go_dead_test_rsa/legacy_test.go:19 Fix: Move the RSA key exchange at go_dead_test_rsa/legacy_test.go:19 to ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_dead_test_rsa/legacy_test.go"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "go_dead_test_rsa/legacy_test.go:19",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "74115911ce9ce785"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 38,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/rsa-unknown-size",
+          "level": "warning",
+          "message": {
+            "text": "RSA (key-exchange) at py_dead_legacy_rsa/tests/test_legacy_compat.py:7 is at-risk. RSA-OAEP encryption (RSA) at py_dead_legacy_rsa/tests/test_legacy_compat.py:7 Fix: Move the RSA key exchange at py_dead_legacy_rsa/tests/test_legacy_compat.py:7 to ML-KEM."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_dead_legacy_rsa/tests/test_legacy_compat.py"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "py_dead_legacy_rsa/tests/test_legacy_compat.py:7",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "436b493cfec2d591"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 38,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/rsa-2048",
+          "level": "warning",
+          "message": {
+            "text": "RSA-2048 (signature) at go_dead_test_rsa/legacy_test.go:11 is at-risk. rsa.GenerateKey (RSA-2048) at go_dead_test_rsa/legacy_test.go:11 Fix: Move the RSA-2048 signing key at go_dead_test_rsa/legacy_test.go:11 to ML-DSA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_dead_test_rsa/legacy_test.go"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "go_dead_test_rsa/legacy_test.go:11",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "de976dae67a2f257"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 33,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/ecc-not-approved",
+          "level": "warning",
+          "message": {
+            "text": "ECDSA-P256 (signature) at js_dead_unused_rsa/test/legacy.test.js:7 is at-risk. crypto.generateKeyPair (ECDSA-P256) at js_dead_unused_rsa/test/legacy.test.js:7 Fix: Move the ECDSA-P256 signing key at js_dead_unused_rsa/test/legacy.test.js:7 to ML-DSA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js_dead_unused_rsa/test/legacy.test.js"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "js_dead_unused_rsa/test/legacy.test.js:7",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "01c1b34c80fd0598"
+          },
+          "properties": {
+            "basis": "guidance",
+            "rationale_basis": "inference",
+            "score": 33,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/rsa-2048",
+          "level": "warning",
+          "message": {
+            "text": "RSA-2048 (signature) at py_dead_legacy_rsa/tests/test_legacy_compat.py:6 is at-risk. cryptography rsa.generate_private_key (RSA-2048) at py_dead_legacy_rsa/tests/test_legacy_compat.py:6 Fix: Move the RSA-2048 signing key at py_dead_legacy_rsa/tests/test_legacy_compat.py:6 to ML-DSA."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_dead_legacy_rsa/tests/test_legacy_compat.py"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "py_dead_legacy_rsa/tests/test_legacy_compat.py:6",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "308607d94571b6b2"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 33,
+            "source": "repo",
+            "status": "at-risk"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/classical-stopgap",
+          "level": "warning",
+          "message": {
+            "text": "ECDH-P384 (key-exchange) at go_config_tls_curves/main.go:21 is stopgap. crypto/tls key-exchange group (tls.Config.CurvePreferences) (ECDH-P384) at go_config_tls_curves/main.go:21 Fix: Keep ECDH-P384 at go_config_tls_curves/main.go:21 for now; plan the post-quantum replacement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_config_tls_curves/main.go"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "go_config_tls_curves/main.go:21",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "9ac593cf6279683f"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 26,
+            "source": "repo",
+            "status": "stopgap"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/classical-stopgap",
+          "level": "note",
+          "message": {
+            "text": "RSA-3072 (signature) at go_keyfile_jwt_pubkey/keys/jwt_pub.pem:1 is stopgap. Public key (RSA-3072) committed at go_keyfile_jwt_pubkey/keys/jwt_pub.pem:1 Fix: Keep RSA-3072 at go_keyfile_jwt_pubkey/keys/jwt_pub.pem:1 for now; plan the post-quantum replacement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_keyfile_jwt_pubkey/keys/jwt_pub.pem"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "go_keyfile_jwt_pubkey/keys/jwt_pub.pem:1",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "aba2ca77db2eb436"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 22,
+            "source": "repo",
+            "status": "stopgap"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/classical-stopgap",
+          "level": "note",
+          "message": {
+            "text": "RSA-3072 (signature) at py_wrapper_paramiko_keys/infra/sshkeys.py:8 is stopgap. paramiko RSAKey.generate (RSA-3072) at py_wrapper_paramiko_keys/infra/sshkeys.py:8 Fix: Keep RSA-3072 at py_wrapper_paramiko_keys/infra/sshkeys.py:8 for now; plan the post-quantum replacement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_wrapper_paramiko_keys/infra/sshkeys.py"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "py_wrapper_paramiko_keys/infra/sshkeys.py:8",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "1386fc00645b1ead"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 22,
+            "source": "repo",
+            "status": "stopgap"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/library-classical-only",
+          "level": "note",
+          "message": {
+            "text": "classical-only-library (library) at go_wrapper_jwt_rs256/go.mod:5 is stopgap. github.com/golang-jwt/jwt/v5 5.2.1 at go_wrapper_jwt_rs256/go.mod:5: no release of this library has ML-KEM, ML-DSA or hybrid post-quantum key exchange (table source: https://github.com/golang-jwt/jwt/issues/508) Fix: No version of github.com/golang-jwt/jwt/v5 has post-quantum algorithms; plan a replacement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_wrapper_jwt_rs256/go.mod"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "go_wrapper_jwt_rs256/go.mod:5",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "5b4463c058527618"
+          },
+          "properties": {
+            "basis": "inference",
+            "score": 21,
+            "source": "repo",
+            "status": "stopgap"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/library-classical-only",
+          "level": "note",
+          "message": {
+            "text": "classical-only-library (library) at go_wrapper_ssh_ed25519/go.mod:5 is stopgap. golang.org/x/crypto 0.31.0 at go_wrapper_ssh_ed25519/go.mod:5: below 0.38.0, the first version with ssh: mlkem768x25519-sha256 key exchange (table source: https://github.com/golang/crypto/blob/v0.38.0/ssh/mlkem.go) Fix: Upgrade golang.org/x/crypto from 0.31.0 to 0.38.0 or later."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_wrapper_ssh_ed25519/go.mod"
+                },
+                "region": {
+                  "startLine": 5
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "go_wrapper_ssh_ed25519/go.mod:5",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "8933bc4bb9d5e3a4"
+          },
+          "properties": {
+            "basis": "inference",
+            "score": 21,
+            "source": "repo",
+            "status": "stopgap"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/library-classical-only",
+          "level": "note",
+          "message": {
+            "text": "classical-only-library (library) at py_config_jwt_alg/requirements.txt:1 is stopgap. PyJWT 2.10.1 at py_config_jwt_alg/requirements.txt:1: no release of this library has ML-KEM, ML-DSA or hybrid post-quantum key exchange (table source: https://pyjwt.readthedocs.io/en/latest/changelog.html) Fix: No version of PyJWT has post-quantum algorithms; plan a replacement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_config_jwt_alg/requirements.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "py_config_jwt_alg/requirements.txt:1",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "e90e81819034b849"
+          },
+          "properties": {
+            "basis": "inference",
+            "score": 21,
+            "source": "repo",
+            "status": "stopgap"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/library-classical-only",
+          "level": "note",
+          "message": {
+            "text": "classical-only-library (library) at py_dead_legacy_rsa/requirements.txt:1 is stopgap. cryptography 44.0.0 at py_dead_legacy_rsa/requirements.txt:1: below 48.0.0, the first version with ML-KEM key encapsulation and ML-DSA signing with OpenSSL 3.5 or later (so in the PyPI wheels) (table source: https://cryptography.io/en/latest/changelog/) Fix: Upgrade cryptography from 44.0.0 to 48.0.0 or later."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_dead_legacy_rsa/requirements.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "py_dead_legacy_rsa/requirements.txt:1",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "a5dfec52a985af8c"
+          },
+          "properties": {
+            "basis": "inference",
+            "score": 21,
+            "source": "repo",
+            "status": "stopgap"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/library-classical-only",
+          "level": "note",
+          "message": {
+            "text": "classical-only-library (library) at py_ecdh_direct/requirements.txt:1 is stopgap. cryptography 44.0.0 at py_ecdh_direct/requirements.txt:1: below 48.0.0, the first version with ML-KEM key encapsulation and ML-DSA signing with OpenSSL 3.5 or later (so in the PyPI wheels) (table source: https://cryptography.io/en/latest/changelog/) Fix: Upgrade cryptography from 44.0.0 to 48.0.0 or later."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_ecdh_direct/requirements.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "py_ecdh_direct/requirements.txt:1",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "31c4d9052e1d32a8"
+          },
+          "properties": {
+            "basis": "inference",
+            "score": 21,
+            "source": "repo",
+            "status": "stopgap"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/library-classical-only",
+          "level": "note",
+          "message": {
+            "text": "classical-only-library (library) at py_neg_aes_hmac/requirements.txt:1 is stopgap. cryptography 44.0.0 at py_neg_aes_hmac/requirements.txt:1: below 48.0.0, the first version with ML-KEM key encapsulation and ML-DSA signing with OpenSSL 3.5 or later (so in the PyPI wheels) (table source: https://cryptography.io/en/latest/changelog/) Fix: Upgrade cryptography from 44.0.0 to 48.0.0 or later."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_neg_aes_hmac/requirements.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "py_neg_aes_hmac/requirements.txt:1",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "8135eb6dd8805dd5"
+          },
+          "properties": {
+            "basis": "inference",
+            "score": 21,
+            "source": "repo",
+            "status": "stopgap"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/library-classical-only",
+          "level": "note",
+          "message": {
+            "text": "classical-only-library (library) at py_neg_rsa_strings/requirements.txt:1 is stopgap. cryptography 44.0.0 at py_neg_rsa_strings/requirements.txt:1: below 48.0.0, the first version with ML-KEM key encapsulation and ML-DSA signing with OpenSSL 3.5 or later (so in the PyPI wheels) (table source: https://cryptography.io/en/latest/changelog/) Fix: Upgrade cryptography from 44.0.0 to 48.0.0 or later."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_neg_rsa_strings/requirements.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "py_neg_rsa_strings/requirements.txt:1",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "afa4dd463c53405a"
+          },
+          "properties": {
+            "basis": "inference",
+            "score": 21,
+            "source": "repo",
+            "status": "stopgap"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/library-classical-only",
+          "level": "note",
+          "message": {
+            "text": "classical-only-library (library) at py_rsa_oaep_pycryptodome/requirements.txt:1 is stopgap. pycryptodome 3.21.0 at py_rsa_oaep_pycryptodome/requirements.txt:1: below 4.1.0, the first version with Crypto.PublicKey.MLDSA (FIPS 204) in 4.1.0; Crypto.PublicKey.MLKEM (FIPS 203) in 4.2.0 (table source: https://www.pycryptodome.org/src/changelog) Fix: Upgrade pycryptodome from 3.21.0 to 4.1.0 or later."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_rsa_oaep_pycryptodome/requirements.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "py_rsa_oaep_pycryptodome/requirements.txt:1",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "5073f6c7c2a9328f"
+          },
+          "properties": {
+            "basis": "inference",
+            "score": 21,
+            "source": "repo",
+            "status": "stopgap"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/library-classical-only",
+          "level": "note",
+          "message": {
+            "text": "classical-only-library (library) at py_rsa_sign_direct/requirements.txt:1 is stopgap. cryptography 44.0.0 at py_rsa_sign_direct/requirements.txt:1: below 48.0.0, the first version with ML-KEM key encapsulation and ML-DSA signing with OpenSSL 3.5 or later (so in the PyPI wheels) (table source: https://cryptography.io/en/latest/changelog/) Fix: Upgrade cryptography from 44.0.0 to 48.0.0 or later."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_rsa_sign_direct/requirements.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "py_rsa_sign_direct/requirements.txt:1",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "11679687fc4685ee"
+          },
+          "properties": {
+            "basis": "inference",
+            "score": 21,
+            "source": "repo",
+            "status": "stopgap"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/library-classical-only",
+          "level": "note",
+          "message": {
+            "text": "classical-only-library (library) at py_wrapper_ed25519_signer/requirements.txt:1 is stopgap. cryptography 44.0.0 at py_wrapper_ed25519_signer/requirements.txt:1: below 48.0.0, the first version with ML-KEM key encapsulation and ML-DSA signing with OpenSSL 3.5 or later (so in the PyPI wheels) (table source: https://cryptography.io/en/latest/changelog/) Fix: Upgrade cryptography from 44.0.0 to 48.0.0 or later."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_wrapper_ed25519_signer/requirements.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "py_wrapper_ed25519_signer/requirements.txt:1",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "cf7f896bcfc01b84"
+          },
+          "properties": {
+            "basis": "inference",
+            "score": 21,
+            "source": "repo",
+            "status": "stopgap"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/library-classical-only",
+          "level": "note",
+          "message": {
+            "text": "classical-only-library (library) at py_wrapper_paramiko_keys/requirements.txt:1 is stopgap. paramiko 3.5.0 at py_wrapper_paramiko_keys/requirements.txt:1: below 5.1.0, the first version with mlkem768x25519-sha256 key exchange (table source: https://www.paramiko.org/changelog.html) Fix: Upgrade paramiko from 3.5.0 to 5.1.0 or later."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_wrapper_paramiko_keys/requirements.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "py_wrapper_paramiko_keys/requirements.txt:1",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "cd162e828aa58873"
+          },
+          "properties": {
+            "basis": "inference",
+            "score": 21,
+            "source": "repo",
+            "status": "stopgap"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/classical-stopgap",
+          "level": "note",
+          "message": {
+            "text": "RSA-3072 (signature) at go_rsa_sign_direct/main.go:14 is stopgap. rsa.GenerateKey (RSA-3072) at go_rsa_sign_direct/main.go:14 Fix: Keep RSA-3072 at go_rsa_sign_direct/main.go:14 for now; plan the post-quantum replacement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go_rsa_sign_direct/main.go"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "go_rsa_sign_direct/main.go:14",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "256226d92fa14c90"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 19,
+            "source": "repo",
+            "status": "stopgap"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/classical-stopgap",
+          "level": "note",
+          "message": {
+            "text": "RSA-3072 (signature) at js_rsa_sign_direct/issue.js:6 is stopgap. crypto.generateKeyPair (RSA-3072) at js_rsa_sign_direct/issue.js:6 Fix: Keep RSA-3072 at js_rsa_sign_direct/issue.js:6 for now; plan the post-quantum replacement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js_rsa_sign_direct/issue.js"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "js_rsa_sign_direct/issue.js:6",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "567f578fdbc40b7c"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 19,
+            "source": "repo",
+            "status": "stopgap"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/classical-stopgap",
+          "level": "note",
+          "message": {
+            "text": "RSA-3072 (signature) at py_rsa_sign_direct/release_signer.py:10 is stopgap. cryptography rsa.generate_private_key (RSA-3072) at py_rsa_sign_direct/release_signer.py:10 Fix: Keep RSA-3072 at py_rsa_sign_direct/release_signer.py:10 for now; plan the post-quantum replacement."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "py_rsa_sign_direct/release_signer.py"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "py_rsa_sign_direct/release_signer.py:10",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "b187ae540ed548fb"
+          },
+          "properties": {
+            "basis": "guidance",
+            "score": 19,
+            "source": "repo",
+            "status": "stopgap"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/library-pq-unknown",
+          "level": "note",
+          "message": {
+            "text": "library-pq-unknown (library) at java_jwt_jjwt/pom.xml:17 is unknown. io.jsonwebtoken:jjwt-api 0.12.6 at java_jwt_jjwt/pom.xml:17: post-quantum support of this product is not confirmed in the library table (table source: https://github.com/jwtk/jjwt/blob/master/CHANGELOG.md) Fix: Check whether io.jsonwebtoken:jjwt-api supports post-quantum algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java_jwt_jjwt/pom.xml"
+                },
+                "region": {
+                  "startLine": 17
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "java_jwt_jjwt/pom.xml:17",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "1438b619b2a61433"
+          },
+          "properties": {
+            "basis": "inference",
+            "score": 14,
+            "source": "repo",
+            "status": "unknown"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/library-pq-unknown",
+          "level": "note",
+          "message": {
+            "text": "library-pq-unknown (library) at java_jwt_jjwt/pom.xml:22 is unknown. io.jsonwebtoken:jjwt-impl 0.12.6 at java_jwt_jjwt/pom.xml:22: post-quantum support of this product is not confirmed in the library table (table source: https://github.com/jwtk/jjwt/blob/master/CHANGELOG.md) Fix: Check whether io.jsonwebtoken:jjwt-impl supports post-quantum algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java_jwt_jjwt/pom.xml"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "java_jwt_jjwt/pom.xml:22",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "90303500ae2793f2"
+          },
+          "properties": {
+            "basis": "inference",
+            "score": 14,
+            "source": "repo",
+            "status": "unknown"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/library-pq-unknown",
+          "level": "note",
+          "message": {
+            "text": "library-pq-unknown (library) at js_forge_rsa_encrypt/package.json:7 is unknown. node-forge 1.3.1 at js_forge_rsa_encrypt/package.json:7: post-quantum support of this product is not confirmed in the library table (table source: https://github.com/digitalbazaar/forge) Fix: Check whether node-forge supports post-quantum algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js_forge_rsa_encrypt/package.json"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "js_forge_rsa_encrypt/package.json:7",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "f6e34a160bf30d6a"
+          },
+          "properties": {
+            "basis": "inference",
+            "score": 14,
+            "source": "repo",
+            "status": "unknown"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/library-pq-unknown",
+          "level": "note",
+          "message": {
+            "text": "library-pq-unknown (library) at js_rsa_sign_direct/package.json:7 is unknown. node \u003e=20 at js_rsa_sign_direct/package.json:7: the requirement \"\u003e=20\" does not pin a version, so it may resolve below or above 22.20.0 (bundles OpenSSL 3.5 (ML-KEM, ML-DSA, X25519MLKEM768 among the default TLS key shares) from 22.20.0). Read the lockfile or the installed version (table source: https://nodejs.org/en/blog/release/v22.20.0) Fix: Find the version of node in use; post-quantum needs 22.20.0 or later."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js_rsa_sign_direct/package.json"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "js_rsa_sign_direct/package.json:7",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "4efe9ecb4c087e38"
+          },
+          "properties": {
+            "basis": "inference",
+            "score": 14,
+            "source": "repo",
+            "status": "unknown"
+          }
+        },
+        {
+          "ruleId": "interim-2026-12/library-pq-unknown",
+          "level": "note",
+          "message": {
+            "text": "library-pq-unknown (library) at js_wrapper_jwt_es256/package.json:7 is unknown. jsonwebtoken 9.0.2 at js_wrapper_jwt_es256/package.json:7: post-quantum support of this product is not confirmed in the library table (table source: https://github.com/auth0/node-jsonwebtoken#algorithms-supported) Fix: Check whether jsonwebtoken supports post-quantum algorithms."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "js_wrapper_jwt_es256/package.json"
+                },
+                "region": {
+                  "startLine": 7
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "js_wrapper_jwt_es256/package.json:7",
+                  "kind": "resource"
+                }
+              ]
+            }
+          ],
+          "partialFingerprints": {
+            "pqInventoryAsset/v1": "acbdbbd0e470db7b"
+          },
+          "properties": {
+            "basis": "inference",
+            "score": 14,
+            "source": "repo",
+            "status": "unknown"
+          }
+        }
+      ]
+    }
+  ]
+}

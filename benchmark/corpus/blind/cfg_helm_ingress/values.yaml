@@ -1,0 +1,11 @@
+ingress-nginx:
+  controller:
+    replicaCount: 2
+    config:
+      ssl-protocols: "TLSv1.2 TLSv1.3"
+      ssl-ecdh-curve: "X25519MLKEM768:X25519:secp384r1"
+      ssl-ciphers: "ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384"
+      hsts: "true"
+      use-http2: "true"
+    service:
+      type: LoadBalancer

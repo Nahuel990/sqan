@@ -1,0 +1,7 @@
+{
+  "port": 8443,
+  "certFile": "/etc/gateway/tls.crt",
+  "keyFile": "/etc/gateway/tls.key",
+  "ecdhCurve": "X25519:P-256",
+  "minVersion": "TLSv1.2"
+}

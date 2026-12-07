@@ -1,0 +1,44 @@
+# Dev case: cert-manager certificates and an ingress-nginx ConfigMap.
+# RSA keys are being phased out (comment only).
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: web
+spec:
+  secretName: web-tls
+  dnsNames: [www.example.com]
+  privateKey:
+    algorithm: ECDSA
+    size: 384
+  issuerRef:
+    name: letsencrypt
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: no-key-settings
+spec:
+  secretName: plain-tls
+  issuerRef:
+    name: letsencrypt
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+spec:
+  template:
+    spec:
+      containers:
+        - name: app
+          image: example/app:1
+          args: ["--key-algorithm", "RSA"]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ingress-nginx-controller
+  namespace: ingress-nginx
+data:
+  ssl-protocols: "TLSv1.2 TLSv1.3"
+  ssl-ecdh-curve: "X25519MLKEM768:X25519:prime256v1"

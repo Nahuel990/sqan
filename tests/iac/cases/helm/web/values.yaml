@@ -1,0 +1,9 @@
+# Values for the web chart
+tls:
+  enabled: true
+  # RSA keeps old clients working
+  algorithm: RSA
+  size: 2048
+legacy:
+  enabled: false
+  algorithm: Ed25519

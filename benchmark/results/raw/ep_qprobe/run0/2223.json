@@ -1,0 +1,68 @@
+{
+  "toolVersion": "qprobe 0.12.0",
+  "root": "127.0.0.1:2223",
+  "startedAt": "2026-12-06T13:32:53.729Z",
+  "finishedAt": "2026-12-06T13:32:53.741Z",
+  "filesScanned": 1,
+  "inventory": {
+    "readinessScore": 92,
+    "hndlCount": 1,
+    "bySeverity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 1,
+      "low": 0,
+      "info": 0
+    },
+    "byCategory": {
+      "key-exchange": 1
+    },
+    "byAlgorithm": {
+      "ECDH": 1
+    },
+    "assets": [
+      {
+        "algorithm": "ECDH",
+        "kind": "key-agreement",
+        "posture": "quantum-vulnerable",
+        "count": 1,
+        "locations": [
+          {
+            "file": "127.0.0.1:2223",
+            "line": 1
+          }
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "fingerprint": "e97dadda18db19b0f3b1586a5a5935a1e45bc16c9c67ddee2f96300f097a3941",
+      "ruleId": "qprobe-ssh-classical-kex",
+      "title": "SSH offers only classical key exchange",
+      "category": "key-exchange",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "ECDH",
+      "hndl": true,
+      "message": "SSH endpoint offers no post-quantum key exchange (curve25519-sha256, ext-info-s, kex-strict-s-v00@openssh.com…); session keys are harvest-now-decrypt-later exposed.",
+      "remediation": "Enable a PQC hybrid SSH KEX (sntrup761x25519-sha512@openssh.com or mlkem768x25519-sha256).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "127.0.0.1:2223",
+        "line": 1
+      }
+    }
+  ],
+  "endpoints": [
+    {
+      "target": "127.0.0.1:2223",
+      "mode": "ssh",
+      "positives": [],
+      "ssh": {
+        "banner": "SSH-2.0-OpenSSH_10.0",
+        "pqKexOffered": false
+      }
+    }
+  ]
+}

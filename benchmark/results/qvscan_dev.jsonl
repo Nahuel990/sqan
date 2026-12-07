@@ -1,0 +1,209 @@
+{"file": "corpus/code/c_evp_ec_sign/ecsign.c", "line": 10, "algorithm": "EC", "kind": "api", "evidence": "EVP_PKEY_CTX *ctx = EVP_PKEY_CTX_new_id(EVP_PKEY_EC, NULL);"}
+{"file": "corpus/code/c_evp_ec_sign/ecsign.c", "line": 13, "algorithm": "EC", "kind": "api", "evidence": "|| EVP_PKEY_CTX_set_ec_paramgen_curve_nid(ctx, NID_X9_62_prime256v1) <= 0"}
+{"file": "corpus/code/c_evp_ec_sign/ecsign.c", "line": 14, "algorithm": "EC", "kind": "inferred", "evidence": "|| EVP_PKEY_keygen(ctx, &pkey) <= 0)"}
+{"file": "corpus/code/c_evp_ec_sign/ecsign.c", "line": 27, "algorithm": "EC", "kind": "inferred", "evidence": "&& EVP_DigestSignInit(md, NULL, EVP_sha256(), NULL, key) == 1"}
+{"file": "corpus/code/c_evp_ec_sign/ecsign.c", "line": 28, "algorithm": "EC", "kind": "inferred", "evidence": "&& EVP_DigestSign(md, sig, sig_len, msg, msg_len) == 1)"}
+{"file": "corpus/code/c_evp_ec_sign/ecsign.c", "line": 39, "algorithm": "EC", "kind": "wrapper", "evidence": "EVP_PKEY *key = generate_p256();"}
+{"file": "corpus/code/c_evp_ec_sign/ecsign.c", "line": 41, "algorithm": "EC", "kind": "wrapper", "evidence": "if (key == NULL || !sign_message(key, (const unsigned char *)msg, strlen(msg), sig, &sig_len)) {"}
+{"file": "corpus/code/c_evp_rsa_keygen/keygen.c", "line": 9, "algorithm": "RSA", "kind": "api", "evidence": "EVP_PKEY_CTX *ctx = EVP_PKEY_CTX_new_id(EVP_PKEY_RSA, NULL);"}
+{"file": "corpus/code/c_evp_rsa_keygen/keygen.c", "line": 12, "algorithm": "RSA", "kind": "api", "evidence": "|| EVP_PKEY_CTX_set_rsa_keygen_bits(ctx, 3072) <= 0"}
+{"file": "corpus/code/c_evp_rsa_keygen/keygen.c", "line": 13, "algorithm": "RSA", "kind": "inferred", "evidence": "|| EVP_PKEY_keygen(ctx, &pkey) <= 0) {"}
+{"file": "corpus/code/c_evp_x25519_derive/x25519_demo.c", "line": 6, "algorithm": "ED", "kind": "api", "evidence": "return EVP_PKEY_Q_keygen(NULL, NULL, \"X25519\");"}
+{"file": "corpus/code/c_evp_x25519_derive/x25519_demo.c", "line": 16, "algorithm": "ED", "kind": "inferred", "evidence": "&& EVP_PKEY_derive(ctx, out, out_len) == 1)"}
+{"file": "corpus/code/c_evp_x25519_derive/x25519_demo.c", "line": 26, "algorithm": "ED", "kind": "wrapper", "evidence": "EVP_PKEY *client = new_x25519_key();"}
+{"file": "corpus/code/c_evp_x25519_derive/x25519_demo.c", "line": 27, "algorithm": "ED", "kind": "wrapper", "evidence": "EVP_PKEY *server = new_x25519_key();"}
+{"file": "corpus/code/c_evp_x25519_derive/x25519_demo.c", "line": 30, "algorithm": "ED", "kind": "wrapper", "evidence": "|| !derive_shared(client, server, secret, &secret_len)) {"}
+{"file": "corpus/code/c_keyfile/certs/server.crt", "line": 1, "algorithm": "EC", "kind": "keyfile", "evidence": "-----BEGIN CERTIFICATE-----"}
+{"file": "corpus/code/c_keyfile/certs/server.key", "line": 1, "algorithm": "EC", "kind": "keyfile", "evidence": "-----BEGIN PRIVATE KEY-----"}
+{"file": "corpus/code/c_legacy_rsa/legacy_wrap.c", "line": 11, "algorithm": "RSA", "kind": "api", "evidence": "RSA *rsa = RSA_new();"}
+{"file": "corpus/code/c_legacy_rsa/legacy_wrap.c", "line": 17, "algorithm": "RSA", "kind": "api", "evidence": "if (RSA_generate_key_ex(rsa, 2048, e, NULL) != 1)"}
+{"file": "corpus/code/c_legacy_rsa/legacy_wrap.c", "line": 20, "algorithm": "RSA", "kind": "api", "evidence": "len = RSA_public_encrypt(sizeof(session_key), session_key, wrapped, rsa,"}
+{"file": "corpus/code/c_runtime_env/mkkey.c", "line": 12, "algorithm": "RSA", "kind": "constant", "evidence": "alg = \"RSA\";"}
+{"file": "corpus/code/c_runtime_env/mkkey.c", "line": 13, "algorithm": "RSA", "kind": "inferred", "evidence": "EVP_PKEY_CTX *ctx = EVP_PKEY_CTX_new_from_name(NULL, alg, NULL);"}
+{"file": "corpus/code/c_runtime_env/mkkey.c", "line": 15, "algorithm": "RSA", "kind": "inferred", "evidence": "if (ctx == NULL || EVP_PKEY_keygen_init(ctx) <= 0 || EVP_PKEY_keygen(ctx, &pkey) <= 0) {"}
+{"file": "corpus/code/c_tls_groups_classic/tls_server.c", "line": 12, "algorithm": "EC", "kind": "api", "evidence": "if (SSL_CTX_set1_groups_list(ctx, \"X25519:P-256\") != 1) {"}
+{"file": "corpus/code/c_tls_groups_classic/tls_server.c", "line": 12, "algorithm": "ED", "kind": "api", "evidence": "if (SSL_CTX_set1_groups_list(ctx, \"X25519:P-256\") != 1) {"}
+{"file": "corpus/code/c_tls_groups_hybrid/tls_server.c", "line": 12, "algorithm": "ED", "kind": "api", "evidence": "if (SSL_CTX_set1_groups_list(ctx, \"X25519MLKEM768:X25519\") != 1) {"}
+{"file": "corpus/code/c_wrapper/crypto_util.c", "line": 5, "algorithm": "EC", "kind": "inferred", "evidence": "return EVP_PKEY_Q_keygen(NULL, NULL, type, param);"}
+{"file": "corpus/code/c_wrapper/crypto_util.c", "line": 15, "algorithm": "EC", "kind": "inferred", "evidence": "&& EVP_DigestSignInit(md, NULL, EVP_sha384(), NULL, key) == 1"}
+{"file": "corpus/code/c_wrapper/crypto_util.c", "line": 16, "algorithm": "EC", "kind": "inferred", "evidence": "&& EVP_DigestSign(md, sig, sig_len, msg, msg_len) == 1)"}
+{"file": "corpus/code/c_wrapper/main.c", "line": 10, "algorithm": "EC", "kind": "constant", "evidence": "EVP_PKEY *key = cu_generate_key(\"EC\", \"P-384\");"}
+{"file": "corpus/code/c_wrapper/main.c", "line": 14, "algorithm": "EC", "kind": "wrapper", "evidence": "if (!cu_sign(key, (const unsigned char *)manifest, strlen(manifest), sig, &sig_len))"}
+{"file": "corpus/code/cfg_apache/ssl-vhost.conf", "line": 9, "algorithm": "EC", "kind": "config", "evidence": "SSLOpenSSLConfCmd Curves X25519:secp384r1"}
+{"file": "corpus/code/cfg_apache/ssl-vhost.conf", "line": 9, "algorithm": "ED", "kind": "config", "evidence": "SSLOpenSSLConfCmd Curves X25519:secp384r1"}
+{"file": "corpus/code/cfg_apache/ssl-vhost.conf", "line": 10, "algorithm": "EC", "kind": "config", "evidence": "SSLCipherSuite ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256"}
+{"file": "corpus/code/cfg_apache/ssl-vhost.conf", "line": 10, "algorithm": "RSA", "kind": "config", "evidence": "SSLCipherSuite ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256"}
+{"file": "corpus/code/cfg_ci_sshkeygen/.github/workflows/deploy.yml", "line": 14, "algorithm": "RSA", "kind": "script", "evidence": "ssh-keygen -t rsa -b 4096 -N \"\" -f \"$RUNNER_TEMP/deploy_key\""}
+{"file": "corpus/code/cfg_ci_sshkeygen/scripts/bootstrap.sh", "line": 6, "algorithm": "ED", "kind": "script", "evidence": "ssh-keygen -t ed25519 -N \"\" -C \"ops@bootstrap\" -f keys/ops_ed25519"}
+{"file": "corpus/code/cfg_ci_sshkeygen/scripts/bootstrap.sh", "line": 9, "algorithm": "RSA", "kind": "script", "evidence": "openssl req -x509 -newkey rsa:2048 -nodes -days 365 \\"}
+{"file": "corpus/code/cfg_ci_sshkeygen/scripts/bootstrap.sh", "line": 12, "algorithm": "EC", "kind": "script", "evidence": "openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out certs/mtls.key"}
+{"file": "corpus/code/cfg_haproxy/haproxy.cfg", "line": 4, "algorithm": "EC", "kind": "config", "evidence": "ssl-default-bind-curves X25519:P-256"}
+{"file": "corpus/code/cfg_haproxy/haproxy.cfg", "line": 4, "algorithm": "ED", "kind": "config", "evidence": "ssl-default-bind-curves X25519:P-256"}
+{"file": "corpus/code/cfg_haproxy/haproxy.cfg", "line": 5, "algorithm": "EC", "kind": "config", "evidence": "ssl-default-bind-sigalgs ECDSA+SHA256:RSA-PSS+SHA256"}
+{"file": "corpus/code/cfg_haproxy/haproxy.cfg", "line": 5, "algorithm": "RSA", "kind": "config", "evidence": "ssl-default-bind-sigalgs ECDSA+SHA256:RSA-PSS+SHA256"}
+{"file": "corpus/code/cfg_k8s_certmanager/certificates.yaml", "line": 14, "algorithm": "RSA", "kind": "config", "evidence": "algorithm: RSA"}
+{"file": "corpus/code/cfg_k8s_certmanager/certificates.yaml", "line": 31, "algorithm": "EC", "kind": "config", "evidence": "algorithm: ECDSA"}
+{"file": "corpus/code/cfg_k8s_certmanager/ingress-nginx-configmap.yaml", "line": 8, "algorithm": "EC", "kind": "config", "evidence": "ssl-ecdh-curve: \"X25519:prime256v1\""}
+{"file": "corpus/code/cfg_k8s_certmanager/ingress-nginx-configmap.yaml", "line": 8, "algorithm": "ED", "kind": "config", "evidence": "ssl-ecdh-curve: \"X25519:prime256v1\""}
+{"file": "corpus/code/cfg_nginx/certs/shop-rsa.crt", "line": 1, "algorithm": "RSA", "kind": "keyfile", "evidence": "-----BEGIN CERTIFICATE-----"}
+{"file": "corpus/code/cfg_nginx/nginx.conf", "line": 13, "algorithm": "RSA", "kind": "config", "evidence": "ssl_certificate     certs/shop-rsa.crt;"}
+{"file": "corpus/code/cfg_nginx/nginx.conf", "line": 16, "algorithm": "EC", "kind": "config", "evidence": "ssl_ecdh_curve      X25519:prime256v1;"}
+{"file": "corpus/code/cfg_nginx/nginx.conf", "line": 16, "algorithm": "ED", "kind": "config", "evidence": "ssl_ecdh_curve      X25519:prime256v1;"}
+{"file": "corpus/code/cfg_openssl_cnf/openssl.cnf", "line": 11, "algorithm": "EC", "kind": "config", "evidence": "Groups = X25519:secp384r1"}
+{"file": "corpus/code/cfg_openssl_cnf/openssl.cnf", "line": 11, "algorithm": "ED", "kind": "config", "evidence": "Groups = X25519:secp384r1"}
+{"file": "corpus/code/cfg_openssl_cnf/openssl.cnf", "line": 12, "algorithm": "EC", "kind": "config", "evidence": "SignatureAlgorithms = ECDSA+SHA256:RSA-PSS+SHA256:ed25519"}
+{"file": "corpus/code/cfg_openssl_cnf/openssl.cnf", "line": 12, "algorithm": "ED", "kind": "config", "evidence": "SignatureAlgorithms = ECDSA+SHA256:RSA-PSS+SHA256:ed25519"}
+{"file": "corpus/code/cfg_openssl_cnf/openssl.cnf", "line": 12, "algorithm": "RSA", "kind": "config", "evidence": "SignatureAlgorithms = ECDSA+SHA256:RSA-PSS+SHA256:ed25519"}
+{"file": "corpus/code/cfg_openssl_cnf/openssl.cnf", "line": 15, "algorithm": "RSA", "kind": "config", "evidence": "default_bits = 3072"}
+{"file": "corpus/code/cfg_sshd_classic/sshd_config", "line": 3, "algorithm": "RSA", "kind": "config", "evidence": "HostKey /etc/ssh/ssh_host_rsa_key"}
+{"file": "corpus/code/cfg_sshd_classic/sshd_config", "line": 4, "algorithm": "ED", "kind": "config", "evidence": "HostKey /etc/ssh/ssh_host_ed25519_key"}
+{"file": "corpus/code/cfg_sshd_classic/sshd_config", "line": 6, "algorithm": "DH", "kind": "config", "evidence": "KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256,diffie-hellman-group16-sha512"}
+{"file": "corpus/code/cfg_sshd_classic/sshd_config", "line": 6, "algorithm": "EC", "kind": "config", "evidence": "KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256,diffie-hellman-group16-sha512"}
+{"file": "corpus/code/cfg_sshd_classic/sshd_config", "line": 6, "algorithm": "ED", "kind": "config", "evidence": "KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256,diffie-hellman-group16-sha512"}
+{"file": "corpus/code/cfg_sshd_classic/sshd_config", "line": 7, "algorithm": "ED", "kind": "config", "evidence": "HostKeyAlgorithms ssh-ed25519,rsa-sha2-512"}
+{"file": "corpus/code/cfg_sshd_classic/sshd_config", "line": 7, "algorithm": "RSA", "kind": "config", "evidence": "HostKeyAlgorithms ssh-ed25519,rsa-sha2-512"}
+{"file": "corpus/code/cfg_sshd_classic/sshd_config", "line": 8, "algorithm": "EC", "kind": "config", "evidence": "PubkeyAcceptedAlgorithms ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-512"}
+{"file": "corpus/code/cfg_sshd_classic/sshd_config", "line": 8, "algorithm": "ED", "kind": "config", "evidence": "PubkeyAcceptedAlgorithms ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-512"}
+{"file": "corpus/code/cfg_sshd_classic/sshd_config", "line": 8, "algorithm": "RSA", "kind": "config", "evidence": "PubkeyAcceptedAlgorithms ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-512"}
+{"file": "corpus/code/cfg_sshd_pq/sshd_config", "line": 2, "algorithm": "ED", "kind": "config", "evidence": "HostKey /etc/ssh/ssh_host_ed25519_key"}
+{"file": "corpus/code/cfg_sshd_pq/sshd_config", "line": 6, "algorithm": "ED", "kind": "config", "evidence": "HostKeyAlgorithms ssh-ed25519"}
+{"file": "corpus/code/cfg_terraform/main.tf", "line": 15, "algorithm": "RSA", "kind": "config", "evidence": "algorithm = \"RSA\""}
+{"file": "corpus/code/cfg_terraform/main.tf", "line": 20, "algorithm": "EC", "kind": "config", "evidence": "algorithm   = \"ECDSA\""}
+{"file": "corpus/code/cfg_terraform/main.tf", "line": 21, "algorithm": "EC", "kind": "config", "evidence": "ecdsa_curve = \"P384\""}
+{"file": "corpus/code/cfg_terraform/main.tf", "line": 26, "algorithm": "RSA", "kind": "config", "evidence": "customer_master_key_spec = \"RSA_2048\""}
+{"file": "corpus/code/go_config_tls_curves/main.go", "line": 15, "algorithm": "EC", "kind": "runtime", "evidence": "Curves []string `json:\"curves\"`"}
+{"file": "corpus/code/go_config_tls_curves/main.go", "line": 15, "algorithm": "ED", "kind": "runtime", "evidence": "Curves []string `json:\"curves\"`"}
+{"file": "corpus/code/go_config_tls_curves/main.go", "line": 19, "algorithm": "ED", "kind": "api", "evidence": "\"X25519\":         tls.X25519,"}
+{"file": "corpus/code/go_config_tls_curves/main.go", "line": 20, "algorithm": "EC", "kind": "api", "evidence": "\"P256\":           tls.CurveP256,"}
+{"file": "corpus/code/go_config_tls_curves/main.go", "line": 21, "algorithm": "EC", "kind": "api", "evidence": "\"P384\":           tls.CurveP384,"}
+{"file": "corpus/code/go_config_tls_curves/tls.json", "line": 5, "algorithm": "EC", "kind": "config", "evidence": "\"curves\": [\"X25519\", \"P256\"]"}
+{"file": "corpus/code/go_config_tls_curves/tls.json", "line": 5, "algorithm": "ED", "kind": "config", "evidence": "\"curves\": [\"X25519\", \"P256\"]"}
+{"file": "corpus/code/go_ecdsa_direct/receipts.go", "line": 15, "algorithm": "EC", "kind": "api", "evidence": "k, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)"}
+{"file": "corpus/code/go_ecdsa_direct/receipts.go", "line": 24, "algorithm": "EC", "kind": "api", "evidence": "return ecdsa.SignASN1(rand.Reader, i.key, h[:])"}
+{"file": "corpus/code/go_ecdsa_direct/receipts.go", "line": 29, "algorithm": "EC", "kind": "api", "evidence": "return ecdsa.VerifyASN1(&i.key.PublicKey, h[:], sig)"}
+{"file": "corpus/code/go_keyfile_jwt_pubkey/keys/jwt_pub.pem", "line": 1, "algorithm": "RSA", "kind": "keyfile", "evidence": "-----BEGIN PUBLIC KEY-----"}
+{"file": "corpus/code/go_rsa_sign_direct/main.go", "line": 14, "algorithm": "RSA", "kind": "api", "evidence": "key, err := rsa.GenerateKey(rand.Reader, 3072)"}
+{"file": "corpus/code/go_rsa_sign_direct/main.go", "line": 23, "algorithm": "RSA", "kind": "api", "evidence": "sig, err := rsa.SignPSS(rand.Reader, key, crypto.SHA256, digest[:], nil)"}
+{"file": "corpus/code/go_wrapper_jwt_rs256/auth/token.go", "line": 19, "algorithm": "RSA", "kind": "api", "evidence": "return jwt.NewWithClaims(jwt.SigningMethodRS256, claims).SignedString(m.Key)"}
+{"file": "corpus/code/go_wrapper_jwt_rs256/main.go", "line": 18, "algorithm": "RSA", "kind": "api", "evidence": "key, err := x509.ParsePKCS1PrivateKey(block.Bytes)"}
+{"file": "corpus/code/go_wrapper_jwt_rs256/main.go", "line": 22, "algorithm": "RSA", "kind": "wrapper", "evidence": "tok, err := auth.Minter{Key: key}.Mint(\"svc-reporting\")"}
+{"file": "corpus/code/go_wrapper_ssh_ed25519/internal/sshkey/sshkey.go", "line": 12, "algorithm": "ED", "kind": "api", "evidence": "_, priv, err := ed25519.GenerateKey(rand.Reader)"}
+{"file": "corpus/code/go_wrapper_ssh_ed25519/internal/sshkey/sshkey.go", "line": 16, "algorithm": "ED", "kind": "inferred", "evidence": "return ssh.NewSignerFromKey(priv)"}
+{"file": "corpus/code/go_wrapper_ssh_ed25519/main.go", "line": 12, "algorithm": "ED", "kind": "wrapper", "evidence": "signer, err := sshkey.NewHostSigner()"}
+{"file": "corpus/code/go_x25519_direct/kex.go", "line": 12, "algorithm": "ED", "kind": "api", "evidence": "priv, err := ecdh.X25519().GenerateKey(rand.Reader)"}
+{"file": "corpus/code/go_x25519_direct/kex.go", "line": 16, "algorithm": "ED", "kind": "api", "evidence": "peer, err := ecdh.X25519().NewPublicKey(peerPub)"}
+{"file": "corpus/code/go_x25519_direct/kex.go", "line": 20, "algorithm": "ED", "kind": "inferred", "evidence": "shared, err := priv.ECDH(peer)"}
+{"file": "corpus/code/java_bc_ed25519/src/main/java/com/acme/firmware/FirmwareSigner.java", "line": 14, "algorithm": "ED", "kind": "api", "evidence": "Ed25519KeyPairGenerator generator = new Ed25519KeyPairGenerator();"}
+{"file": "corpus/code/java_bc_ed25519/src/main/java/com/acme/firmware/FirmwareSigner.java", "line": 20, "algorithm": "ED", "kind": "api", "evidence": "Ed25519Signer signer = new Ed25519Signer();"}
+{"file": "corpus/code/java_jca_ecdsa_sign/src/main/java/com/acme/receipts/ReceiptSigner.java", "line": 16, "algorithm": "EC", "kind": "api", "evidence": "KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"EC\");"}
+{"file": "corpus/code/java_jca_ecdsa_sign/src/main/java/com/acme/receipts/ReceiptSigner.java", "line": 17, "algorithm": "EC", "kind": "api", "evidence": "kpg.initialize(new ECGenParameterSpec(\"secp256r1\"));"}
+{"file": "corpus/code/java_jca_ecdsa_sign/src/main/java/com/acme/receipts/ReceiptSigner.java", "line": 24, "algorithm": "EC", "kind": "api", "evidence": "Signature signer = Signature.getInstance(\"SHA256withECDSA\");"}
+{"file": "corpus/code/java_jca_ecdsa_sign/src/main/java/com/acme/receipts/ReceiptSigner.java", "line": 25, "algorithm": "EC", "kind": "inferred", "evidence": "signer.initSign(keyPair.getPrivate());"}
+{"file": "corpus/code/java_jca_ecdsa_sign/src/main/java/com/acme/receipts/ReceiptSigner.java", "line": 27, "algorithm": "EC", "kind": "wrapper", "evidence": "return Base64.getEncoder().encodeToString(signer.sign());"}
+{"file": "corpus/code/java_jca_keyagreement/src/main/java/com/acme/channel/SessionKeys.java", "line": 16, "algorithm": "EC", "kind": "api", "evidence": "KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"EC\");"}
+{"file": "corpus/code/java_jca_keyagreement/src/main/java/com/acme/channel/SessionKeys.java", "line": 17, "algorithm": "EC", "kind": "api", "evidence": "kpg.initialize(new ECGenParameterSpec(\"secp384r1\"));"}
+{"file": "corpus/code/java_jca_keyagreement/src/main/java/com/acme/channel/SessionKeys.java", "line": 22, "algorithm": "EC", "kind": "api", "evidence": "KeyAgreement agreement = KeyAgreement.getInstance(\"ECDH\");"}
+{"file": "corpus/code/java_jca_keyagreement/src/main/java/com/acme/channel/SessionKeys.java", "line": 29, "algorithm": "DH", "kind": "api", "evidence": "KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"DH\");"}
+{"file": "corpus/code/java_jca_keyagreement/src/main/java/com/acme/channel/SessionKeys.java", "line": 35, "algorithm": "DH", "kind": "api", "evidence": "KeyAgreement agreement = KeyAgreement.getInstance(\"DH\");"}
+{"file": "corpus/code/java_jca_rsa_keygen/src/main/java/com/acme/keys/KeyService.java", "line": 12, "algorithm": "RSA", "kind": "api", "evidence": "KeyPairGenerator generator = KeyPairGenerator.getInstance(\"RSA\");"}
+{"file": "corpus/code/java_jca_rsa_oaep/src/main/java/com/acme/vault/KeyWrapper.java", "line": 24, "algorithm": "RSA", "kind": "api", "evidence": "Cipher cipher = Cipher.getInstance(\"RSA/ECB/OAEPWithSHA-256AndMGF1Padding\");"}
+{"file": "corpus/code/java_jca_rsa_oaep/src/main/java/com/acme/vault/KeyWrapper.java", "line": 26, "algorithm": "RSA", "kind": "wrapper", "evidence": "return cipher.wrap(dataKey);"}
+{"file": "corpus/code/java_jwt_jjwt/src/main/java/com/acme/auth/JwtIssuer.java", "line": 11, "algorithm": "RSA", "kind": "api", "evidence": "private final KeyPair keyPair = Jwts.SIG.RS256.keyPair().build();"}
+{"file": "corpus/code/java_jwt_jjwt/src/main/java/com/acme/auth/JwtIssuer.java", "line": 19, "algorithm": "RSA", "kind": "api", "evidence": ".signWith(keyPair.getPrivate(), Jwts.SIG.RS256)"}
+{"file": "corpus/code/java_jwt_jjwt/src/main/java/com/acme/auth/JwtIssuer.java", "line": 25, "algorithm": "RSA", "kind": "inferred", "evidence": ".verifyWith(keyPair.getPublic())"}
+{"file": "corpus/code/java_keyfile/src/main/resources/application.properties", "line": 3, "algorithm": "EC", "kind": "config", "evidence": "server.ssl.certificate=classpath:tls/server-ec.crt"}
+{"file": "corpus/code/java_keyfile/src/main/resources/application.properties", "line": 4, "algorithm": "EC", "kind": "config", "evidence": "server.ssl.certificate-private-key=classpath:tls/server-ec.key"}
+{"file": "corpus/code/java_keyfile/src/main/resources/application.properties", "line": 5, "algorithm": "RSA", "kind": "config", "evidence": "payments.webhook.signing-key=classpath:keys/webhook-signing-rsa.key"}
+{"file": "corpus/code/java_keyfile/src/main/resources/keys/webhook-signing-rsa.key", "line": 1, "algorithm": "RSA", "kind": "keyfile", "evidence": "-----BEGIN PRIVATE KEY-----"}
+{"file": "corpus/code/java_keyfile/src/main/resources/tls/server-ec.crt", "line": 1, "algorithm": "EC", "kind": "keyfile", "evidence": "-----BEGIN CERTIFICATE-----"}
+{"file": "corpus/code/java_keyfile/src/main/resources/tls/server-ec.key", "line": 1, "algorithm": "EC", "kind": "keyfile", "evidence": "-----BEGIN PRIVATE KEY-----"}
+{"file": "corpus/code/java_runtime_properties/src/main/java/com/acme/tokens/TokenCrypto.java", "line": 21, "algorithm": "EC", "kind": "runtime", "evidence": "String keyAlg = props.getProperty(\"crypto.keypair.algorithm\");"}
+{"file": "corpus/code/java_runtime_properties/src/main/java/com/acme/tokens/TokenCrypto.java", "line": 22, "algorithm": "EC", "kind": "runtime", "evidence": "String curve = props.getProperty(\"crypto.keypair.curve\");"}
+{"file": "corpus/code/java_runtime_properties/src/main/java/com/acme/tokens/TokenCrypto.java", "line": 30, "algorithm": "EC", "kind": "runtime", "evidence": "Signature sig = Signature.getInstance(props.getProperty(\"crypto.signature.algorithm\"));"}
+{"file": "corpus/code/java_runtime_properties/src/main/java/com/acme/tokens/TokenCrypto.java", "line": 33, "algorithm": "EC", "kind": "wrapper", "evidence": "return sig.sign();"}
+{"file": "corpus/code/java_runtime_properties/src/main/resources/application.properties", "line": 5, "algorithm": "EC", "kind": "config", "evidence": "crypto.keypair.algorithm=EC"}
+{"file": "corpus/code/java_runtime_properties/src/main/resources/application.properties", "line": 6, "algorithm": "EC", "kind": "config", "evidence": "crypto.keypair.curve=secp384r1"}
+{"file": "corpus/code/java_runtime_properties/src/main/resources/application.properties", "line": 8, "algorithm": "EC", "kind": "config", "evidence": "crypto.signature.algorithm=SHA384withECDSA"}
+{"file": "corpus/code/java_wrapper_constant/src/main/java/com/acme/docs/crypto/CryptoConstants.java", "line": 5, "algorithm": "RSA", "kind": "constant", "evidence": "public static final String KEY_ALGORITHM = \"RSA\";"}
+{"file": "corpus/code/java_wrapper_constant/src/main/java/com/acme/docs/crypto/CryptoConstants.java", "line": 7, "algorithm": "RSA", "kind": "constant", "evidence": "public static final String SIGNATURE_ALGORITHM = \"SHA256withRSA\";"}
+{"file": "corpus/code/java_wrapper_constant/src/main/java/com/acme/docs/crypto/DocumentSigner.java", "line": 12, "algorithm": "RSA", "kind": "constant", "evidence": "KeyPairGenerator kpg = KeyPairGenerator.getInstance(CryptoConstants.KEY_ALGORITHM);"}
+{"file": "corpus/code/java_wrapper_constant/src/main/java/com/acme/docs/crypto/DocumentSigner.java", "line": 18, "algorithm": "RSA", "kind": "constant", "evidence": "Signature sig = Signature.getInstance(CryptoConstants.SIGNATURE_ALGORITHM);"}
+{"file": "corpus/code/java_wrapper_constant/src/main/java/com/acme/docs/crypto/DocumentSigner.java", "line": 19, "algorithm": "RSA", "kind": "inferred", "evidence": "sig.initSign(key);"}
+{"file": "corpus/code/java_wrapper_constant/src/main/java/com/acme/docs/crypto/DocumentSigner.java", "line": 21, "algorithm": "RSA", "kind": "wrapper", "evidence": "return sig.sign();"}
+{"file": "corpus/code/js_config_tls_curves/config/tls.json", "line": 5, "algorithm": "EC", "kind": "config", "evidence": "\"ecdhCurve\": \"X25519:P-256\","}
+{"file": "corpus/code/js_config_tls_curves/config/tls.json", "line": 5, "algorithm": "ED", "kind": "config", "evidence": "\"ecdhCurve\": \"X25519:P-256\","}
+{"file": "corpus/code/js_config_tls_curves/gateway.js", "line": 9, "algorithm": "EC", "kind": "runtime", "evidence": "ecdhCurve: process.env.TLS_CURVES || cfg.ecdhCurve,"}
+{"file": "corpus/code/js_config_tls_curves/gateway.js", "line": 9, "algorithm": "ED", "kind": "runtime", "evidence": "ecdhCurve: process.env.TLS_CURVES || cfg.ecdhCurve,"}
+{"file": "corpus/code/js_ecdh_direct/handshake.js", "line": 6, "algorithm": "EC", "kind": "api", "evidence": "this.ecdh = crypto.createECDH('prime256v1');"}
+{"file": "corpus/code/js_ecdh_direct/handshake.js", "line": 11, "algorithm": "EC", "kind": "inferred", "evidence": "const shared = this.ecdh.computeSecret(peerPublicKey);"}
+{"file": "corpus/code/js_forge_rsa_encrypt/tokenize.js", "line": 5, "algorithm": "RSA", "kind": "api", "evidence": "const processorKey = forge.pki.publicKeyFromPem(fs.readFileSync(process.env.PROCESSOR_KEY_PEM, 'utf8'));"}
+{"file": "corpus/code/js_forge_rsa_encrypt/tokenize.js", "line": 8, "algorithm": "RSA", "kind": "inferred", "evidence": "const encrypted = processorKey.encrypt(pan, 'RSA-OAEP', { md: forge.md.sha256.create() });"}
+{"file": "corpus/code/js_keyfile_ec_cert/certs/server.crt", "line": 1, "algorithm": "EC", "kind": "keyfile", "evidence": "-----BEGIN CERTIFICATE-----"}
+{"file": "corpus/code/js_rsa_sign_direct/issue.js", "line": 6, "algorithm": "RSA", "kind": "api", "evidence": "const { privateKey, publicKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 3072 });"}
+{"file": "corpus/code/js_rsa_sign_direct/issue.js", "line": 13, "algorithm": "RSA", "kind": "inferred", "evidence": "const signature = crypto.sign('sha256', body, privateKey);"}
+{"file": "corpus/code/js_rsa_sign_direct/issue.js", "line": 18, "algorithm": "RSA", "kind": "wrapper", "evidence": "const key = createIssuerKey();"}
+{"file": "corpus/code/js_rsa_sign_direct/issue.js", "line": 19, "algorithm": "RSA", "kind": "wrapper", "evidence": "console.log(issueLicense(key, process.argv[2], Number(process.argv[3] || 5)));"}
+{"file": "corpus/code/js_wrapper_jwt_es256/lib/tokens.js", "line": 8, "algorithm": "EC", "kind": "inferred", "evidence": "return jwt.sign({ sub: userId, scope: scopes.join(' ') }, signingKey, { algorithm: 'ES256', expiresIn: '15m' });"}
+{"file": "corpus/code/js_wrapper_jwt_es256/server.js", "line": 8, "algorithm": "EC", "kind": "wrapper", "evidence": "const token = mintAccessToken('demo-user', ['orders:read']);"}
+{"file": "corpus/code/js_wrapper_ts_ed25519/src/crypto/keys.ts", "line": 4, "algorithm": "ED", "kind": "api", "evidence": "return generateKeyPairSync('ed25519');"}
+{"file": "corpus/code/js_wrapper_ts_ed25519/src/crypto/keys.ts", "line": 8, "algorithm": "ED", "kind": "inferred", "evidence": "return sign(null, Buffer.from(entry), privateKey).toString('base64');"}
+{"file": "corpus/code/js_wrapper_ts_ed25519/src/index.ts", "line": 3, "algorithm": "ED", "kind": "wrapper", "evidence": "const { privateKey } = newLogKey();"}
+{"file": "corpus/code/js_wrapper_ts_ed25519/src/index.ts", "line": 7, "algorithm": "ED", "kind": "wrapper", "evidence": "lines.push(`${entry} sig=${sealEntry(privateKey, entry)}`);"}
+{"file": "corpus/code/py_config_jwt_alg/settings.toml", "line": 4, "algorithm": "RSA", "kind": "config", "evidence": "jwt_algorithm = \"RS256\""}
+{"file": "corpus/code/py_config_jwt_alg/tokens.py", "line": 16, "algorithm": "RSA", "kind": "runtime", "evidence": "return jwt.encode(claims, PRIVATE_KEY, algorithm=AUTH[\"jwt_algorithm\"])"}
+{"file": "corpus/code/py_ecdh_direct/pairing.py", "line": 9, "algorithm": "EC", "kind": "api", "evidence": "self._priv = ec.generate_private_key(ec.SECP256R1())"}
+{"file": "corpus/code/py_ecdh_direct/pairing.py", "line": 18, "algorithm": "EC", "kind": "api", "evidence": "peer = ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(), peer_bytes)"}
+{"file": "corpus/code/py_ecdh_direct/pairing.py", "line": 19, "algorithm": "EC", "kind": "api", "evidence": "shared = self._priv.exchange(ec.ECDH(), peer)"}
+{"file": "corpus/code/py_keyfile_partner_pubkey/keys/partner_pub.pem", "line": 1, "algorithm": "RSA", "kind": "keyfile", "evidence": "-----BEGIN PUBLIC KEY-----"}
+{"file": "corpus/code/py_rsa_oaep_pycryptodome/vault_client.py", "line": 13, "algorithm": "RSA", "kind": "api", "evidence": "vault_key = RSA.import_key(vault_pub_pem)"}
+{"file": "corpus/code/py_rsa_oaep_pycryptodome/vault_client.py", "line": 14, "algorithm": "RSA", "kind": "api", "evidence": "wrapped = PKCS1_OAEP.new(vault_key, hashAlgo=SHA256).encrypt(data_key)"}
+{"file": "corpus/code/py_rsa_sign_direct/release_signer.py", "line": 9, "algorithm": "RSA", "kind": "api", "evidence": "def new_key(path: Path) -> rsa.RSAPrivateKey:"}
+{"file": "corpus/code/py_rsa_sign_direct/release_signer.py", "line": 10, "algorithm": "RSA", "kind": "api", "evidence": "key = rsa.generate_private_key(public_exponent=65537, key_size=3072)"}
+{"file": "corpus/code/py_rsa_sign_direct/release_signer.py", "line": 21, "algorithm": "RSA", "kind": "api", "evidence": "def sign_file(key: rsa.RSAPrivateKey, artifact: Path) -> bytes:"}
+{"file": "corpus/code/py_rsa_sign_direct/release_signer.py", "line": 24, "algorithm": "RSA", "kind": "inferred", "evidence": "return key.sign(data, pss, hashes.SHA256())"}
+{"file": "corpus/code/py_rsa_sign_direct/release_signer.py", "line": 28, "algorithm": "RSA", "kind": "wrapper", "evidence": "k = new_key(Path(\"release_key.pem\"))"}
+{"file": "corpus/code/py_rsa_sign_direct/release_signer.py", "line": 29, "algorithm": "RSA", "kind": "wrapper", "evidence": "sig = sign_file(k, Path(sys.argv[1]))"}
+{"file": "corpus/code/py_wrapper_ed25519_signer/dispatch.py", "line": 13, "algorithm": "ED", "kind": "wrapper", "evidence": "req.add_header(\"X-Signature\", signer.header_for(body))"}
+{"file": "corpus/code/py_wrapper_ed25519_signer/webhooks/signing.py", "line": 8, "algorithm": "ED", "kind": "api", "evidence": "self._key = Ed25519PrivateKey.from_private_bytes(raw_key)"}
+{"file": "corpus/code/py_wrapper_ed25519_signer/webhooks/signing.py", "line": 11, "algorithm": "ED", "kind": "inferred", "evidence": "return self._key.sign(body).hex()"}
+{"file": "corpus/code/py_wrapper_paramiko_keys/infra/sshkeys.py", "line": 8, "algorithm": "RSA", "kind": "api", "evidence": "key = paramiko.RSAKey.generate(bits=3072)"}
+{"file": "corpus/code/py_wrapper_paramiko_keys/provision.py", "line": 8, "algorithm": "RSA", "kind": "wrapper", "evidence": "priv, pub = make_deploy_key(f\"deploy@{host}\")"}
+{"file": "corpus/code/rs_dalek/src/main.rs", "line": 11, "algorithm": "ED", "kind": "inferred", "evidence": "Identity { key: SigningKey::generate(&mut OsRng) }"}
+{"file": "corpus/code/rs_dalek/src/main.rs", "line": 15, "algorithm": "ED", "kind": "inferred", "evidence": "self.key.sign(eph_pub.as_bytes())"}
+{"file": "corpus/code/rs_dalek/src/main.rs", "line": 22, "algorithm": "ED", "kind": "inferred", "evidence": "let my_secret = EphemeralSecret::random_from_rng(OsRng);"}
+{"file": "corpus/code/rs_dalek/src/main.rs", "line": 24, "algorithm": "ED", "kind": "wrapper", "evidence": "let hello_sig = identity.sign_hello(&my_public);"}
+{"file": "corpus/code/rs_dalek/src/main.rs", "line": 28, "algorithm": "ED", "kind": "inferred", "evidence": ".verify(my_public.as_bytes(), &hello_sig)"}
+{"file": "corpus/code/rs_dalek/src/main.rs", "line": 31, "algorithm": "ED", "kind": "inferred", "evidence": "let peer_secret = EphemeralSecret::random_from_rng(OsRng);"}
+{"file": "corpus/code/rs_dalek/src/main.rs", "line": 33, "algorithm": "ED", "kind": "inferred", "evidence": "let shared = my_secret.diffie_hellman(&peer_public);"}
+{"file": "corpus/code/rs_keyfile/keys/ca_rsa.crt", "line": 1, "algorithm": "RSA", "kind": "keyfile", "evidence": "-----BEGIN CERTIFICATE-----"}
+{"file": "corpus/code/rs_keyfile/keys/client_ed25519.pem", "line": 1, "algorithm": "ED", "kind": "keyfile", "evidence": "-----BEGIN PRIVATE KEY-----"}
+{"file": "corpus/code/rs_p256/src/main.rs", "line": 8, "algorithm": "EC", "kind": "inferred", "evidence": "let signing_key = SigningKey::random(&mut OsRng);"}
+{"file": "corpus/code/rs_p256/src/main.rs", "line": 9, "algorithm": "EC", "kind": "inferred", "evidence": "let signature: Signature = signing_key.sign(report);"}
+{"file": "corpus/code/rs_p256/src/main.rs", "line": 14, "algorithm": "EC", "kind": "inferred", "evidence": "let ephemeral = EphemeralSecret::random(&mut OsRng);"}
+{"file": "corpus/code/rs_p256/src/main.rs", "line": 15, "algorithm": "EC", "kind": "inferred", "evidence": "let shared = ephemeral.diffie_hellman(peer);"}
+{"file": "corpus/code/rs_p256/src/main.rs", "line": 21, "algorithm": "EC", "kind": "wrapper", "evidence": "let (vk, sig) = attest(report);"}
+{"file": "corpus/code/rs_p256/src/main.rs", "line": 22, "algorithm": "EC", "kind": "inferred", "evidence": "vk.verify(report, &sig).expect(\"bad signature\");"}
+{"file": "corpus/code/rs_p256/src/main.rs", "line": 24, "algorithm": "EC", "kind": "inferred", "evidence": "let peer = EphemeralSecret::random(&mut OsRng).public_key();"}
+{"file": "corpus/code/rs_p256/src/main.rs", "line": 25, "algorithm": "EC", "kind": "wrapper", "evidence": "let secret = session_secret(&peer);"}
+{"file": "corpus/code/rs_ring_wrapper/src/main.rs", "line": 9, "algorithm": "EC", "kind": "api", "evidence": "let signer = TokenSigner::new(&signature::ECDSA_P256_SHA256_FIXED_SIGNING);"}
+{"file": "corpus/code/rs_ring_wrapper/src/main.rs", "line": 10, "algorithm": "EC", "kind": "wrapper", "evidence": "let token = signer.sign(b\"sub=alice;exp=1767225600\");"}
+{"file": "corpus/code/rs_ring_wrapper/src/main.rs", "line": 14, "algorithm": "ED", "kind": "api", "evidence": "let my_key = agreement::EphemeralPrivateKey::generate(&agreement::X25519, &rng).unwrap();"}
+{"file": "corpus/code/rs_ring_wrapper/src/main.rs", "line": 15, "algorithm": "ED", "kind": "api", "evidence": "let peer_key = agreement::EphemeralPrivateKey::generate(&agreement::X25519, &rng).unwrap();"}
+{"file": "corpus/code/rs_ring_wrapper/src/main.rs", "line": 16, "algorithm": "ED", "kind": "api", "evidence": "let peer_public = agreement::UnparsedPublicKey::new(&agreement::X25519, peer_key.compute_public_key().unwrap());"}
+{"file": "corpus/code/rs_ring_wrapper/src/signer.rs", "line": 5, "algorithm": "EC", "kind": "api", "evidence": "key: EcdsaKeyPair,"}
+{"file": "corpus/code/rs_ring_wrapper/src/signer.rs", "line": 10, "algorithm": "EC", "kind": "api", "evidence": "pub fn new(alg: &'static EcdsaSigningAlgorithm) -> Self {"}
+{"file": "corpus/code/rs_ring_wrapper/src/signer.rs", "line": 12, "algorithm": "EC", "kind": "api", "evidence": "let pkcs8 = EcdsaKeyPair::generate_pkcs8(alg, &rng).expect(\"key generation failed\");"}
+{"file": "corpus/code/rs_ring_wrapper/src/signer.rs", "line": 13, "algorithm": "EC", "kind": "api", "evidence": "let key = EcdsaKeyPair::from_pkcs8(alg, pkcs8.as_ref(), &rng).expect(\"bad pkcs8\");"}
+{"file": "corpus/code/rs_ring_wrapper/src/signer.rs", "line": 22, "algorithm": "EC", "kind": "inferred", "evidence": "self.key.sign(&self.rng, msg).expect(\"signing failed\").as_ref().to_vec()"}
+{"file": "corpus/code/rs_rsa_direct/src/main.rs", "line": 6, "algorithm": "RSA", "kind": "api", "evidence": "let private_key = RsaPrivateKey::new(&mut rng, 2048).expect(\"key generation failed\");"}
+{"file": "corpus/code/rs_rsa_direct/src/main.rs", "line": 11, "algorithm": "RSA", "kind": "api", "evidence": ".encrypt(&mut rng, Pkcs1v15Encrypt, &license_key[..])"}
+{"file": "corpus/code/rs_rsa_direct/src/main.rs", "line": 14, "algorithm": "RSA", "kind": "api", "evidence": ".decrypt(Pkcs1v15Encrypt, &wrapped)"}
+{"file": "corpus/code/rs_rustls_runtime/config/tls.toml", "line": 4, "algorithm": "EC", "kind": "config", "evidence": "kx_groups = [\"x25519\", \"secp256r1\"]"}
+{"file": "corpus/code/rs_rustls_runtime/config/tls.toml", "line": 4, "algorithm": "ED", "kind": "config", "evidence": "kx_groups = [\"x25519\", \"secp256r1\"]"}
+{"file": "corpus/code/rs_rustls_runtime/src/main.rs", "line": 21, "algorithm": "ED", "kind": "api", "evidence": "\"x25519\" => kx_group::X25519,"}
+{"file": "corpus/code/rs_rustls_runtime/src/main.rs", "line": 22, "algorithm": "EC", "kind": "api", "evidence": "\"secp256r1\" => kx_group::SECP256R1,"}
+{"file": "corpus/code/rs_rustls_runtime/src/main.rs", "line": 23, "algorithm": "EC", "kind": "api", "evidence": "\"secp384r1\" => kx_group::SECP384R1,"}
+{"file": "corpus/code/rs_rustls_runtime/src/main.rs", "line": 33, "algorithm": "EC", "kind": "runtime", "evidence": "kx_groups: file.tls.kx_groups.iter().map(|g| group_by_name(g)).collect(),"}
+{"file": "corpus/code/rs_rustls_runtime/src/main.rs", "line": 33, "algorithm": "ED", "kind": "runtime", "evidence": "kx_groups: file.tls.kx_groups.iter().map(|g| group_by_name(g)).collect(),"}
+{"file": "corpus/code/rs_rustls_runtime/src/main.rs", "line": 41, "algorithm": "EC", "kind": "runtime", "evidence": "println!(\"client for {} ready, {} groups\", file.tls.server_name, config.crypto_provider().kx_groups.len());"}
+{"file": "corpus/code/rs_rustls_runtime/src/main.rs", "line": 41, "algorithm": "ED", "kind": "runtime", "evidence": "println!(\"client for {} ready, {} groups\", file.tls.server_name, config.crypto_provider().kx_groups.len());"}

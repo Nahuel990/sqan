@@ -1,0 +1,157 @@
+{"file":"c_device_keys/src/keys.c","line":10,"algorithm":"RSA","kind":"api","evidence":"EVP_PKEY_CTX *ctx = EVP_PKEY_CTX_new_from_name(NULL, \"RSA\", NULL);"}
+{"file":"c_device_keys/src/keys.c","line":14,"algorithm":"RSA","kind":"api","evidence":"if (EVP_PKEY_CTX_set_rsa_keygen_bits(ctx, bits) \u003c= 0)"}
+{"file":"c_device_keys/src/keys.c","line":25,"algorithm":"EC","kind":"api","evidence":"return EVP_PKEY_Q_keygen(NULL, NULL, \"EC\", DEVICE_CURVE);"}
+{"file":"c_device_keys/src/keys.c","line":25,"algorithm":"RSA","kind":"inferred","evidence":"return EVP_PKEY_Q_keygen(NULL, NULL, \"EC\", DEVICE_CURVE);"}
+{"file":"c_device_keys/src/keys.h","line":6,"algorithm":"EC","kind":"constant","evidence":"#define DEVICE_CURVE \"P-256\""}
+{"file":"c_device_keys/src/main.c","line":14,"algorithm":"RSA","kind":"wrapper","evidence":"key = make_rsa_key(CA_KEY_BITS);"}
+{"file":"c_tls_listener/server.c","line":12,"algorithm":"EC","kind":"api","evidence":"if (SSL_CTX_set1_groups_list(ctx, \"X25519MLKEM768:X25519:secp256r1\") != 1)"}
+{"file":"c_tls_listener/server.c","line":12,"algorithm":"ED","kind":"api","evidence":"if (SSL_CTX_set1_groups_list(ctx, \"X25519MLKEM768:X25519:secp256r1\") != 1)"}
+{"file":"cfg_ansible_pki/group_vars/all.yml","line":2,"algorithm":"EC","kind":"config","evidence":"pki_curve: secp384r1"}
+{"file":"cfg_ansible_pki/roles/pki/tasks/main.yml","line":10,"algorithm":"RSA","kind":"config","evidence":"type: RSA"}
+{"file":"cfg_ansible_pki/roles/pki/tasks/main.yml","line":16,"algorithm":"EC","kind":"config","evidence":"type: ECC"}
+{"file":"cfg_ansible_pki/roles/pki/tasks/main.yml","line":22,"algorithm":"ED","kind":"config","evidence":"type: ed25519"}
+{"file":"cfg_compose_orders/docker-compose.yml","line":7,"algorithm":"EC","kind":"config","evidence":"JWT_ALG: ES384"}
+{"file":"cfg_compose_orders/docker-compose.yml","line":16,"algorithm":"EC","kind":"config","evidence":"command: [\"postgres\", \"-c\", \"ssl=on\", \"-c\", \"ssl_ecdh_curve=prime256v1\", \"-c\", \"ssl_cert_file=/certs/db.crt\", \"-c\", \"ssl"}
+{"file":"cfg_envoy_mesh/envoy.yaml","line":16,"algorithm":"ED","kind":"config","evidence":"- X25519"}
+{"file":"cfg_envoy_mesh/envoy.yaml","line":44,"algorithm":"EC","kind":"config","evidence":"- ECDHE-RSA-AES128-GCM-SHA256"}
+{"file":"cfg_envoy_mesh/envoy.yaml","line":44,"algorithm":"RSA","kind":"config","evidence":"- ECDHE-RSA-AES128-GCM-SHA256"}
+{"file":"cfg_envoy_mesh/envoy.yaml","line":46,"algorithm":"EC","kind":"config","evidence":"- P-256"}
+{"file":"cfg_gha_release/.github/workflows/release.yml","line":14,"algorithm":"EC","kind":"script","evidence":"run: openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-384 -out release.key"}
+{"file":"cfg_haproxy_edge/certs/edge.pem","line":1,"algorithm":"EC","kind":"keyfile","evidence":"-----BEGIN CERTIFICATE-----"}
+{"file":"cfg_haproxy_edge/certs/edge.pem","line":12,"algorithm":"EC","kind":"keyfile","evidence":"-----BEGIN PRIVATE KEY-----"}
+{"file":"cfg_haproxy_edge/haproxy.cfg","line":4,"algorithm":"EC","kind":"config","evidence":"ssl-default-bind-curves X25519MLKEM768:X25519:P-256"}
+{"file":"cfg_haproxy_edge/haproxy.cfg","line":4,"algorithm":"ED","kind":"config","evidence":"ssl-default-bind-curves X25519MLKEM768:X25519:P-256"}
+{"file":"cfg_haproxy_edge/haproxy.cfg","line":14,"algorithm":"EC","kind":"config","evidence":"bind :443 ssl crt /etc/haproxy/certs/edge.pem alpn h2,http/1.1"}
+{"file":"cfg_helm_ingress/values.yaml","line":6,"algorithm":"EC","kind":"config","evidence":"ssl-ecdh-curve: \"X25519MLKEM768:X25519:secp384r1\""}
+{"file":"cfg_helm_ingress/values.yaml","line":6,"algorithm":"ED","kind":"config","evidence":"ssl-ecdh-curve: \"X25519MLKEM768:X25519:secp384r1\""}
+{"file":"cfg_helm_ingress/values.yaml","line":7,"algorithm":"EC","kind":"config","evidence":"ssl-ciphers: \"ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384\""}
+{"file":"cfg_helm_ingress/values.yaml","line":7,"algorithm":"RSA","kind":"config","evidence":"ssl-ciphers: \"ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384\""}
+{"file":"cfg_k8s_certmanager/k8s/certificates.yaml","line":12,"algorithm":"EC","kind":"config","evidence":"algorithm: ECDSA"}
+{"file":"cfg_k8s_certmanager/k8s/certificates.yaml","line":28,"algorithm":"ED","kind":"config","evidence":"algorithm: Ed25519"}
+{"file":"cfg_nginx_shop/nginx/conf.d/shop.conf","line":12,"algorithm":"RSA","kind":"config","evidence":"ssl_certificate     /etc/nginx/tls/site.crt;"}
+{"file":"cfg_nginx_shop/nginx/conf.d/shop.conf","line":13,"algorithm":"RSA","kind":"config","evidence":"ssl_certificate_key /etc/nginx/tls/site.key;"}
+{"file":"cfg_nginx_shop/nginx/conf.d/shop.conf","line":15,"algorithm":"EC","kind":"config","evidence":"ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;"}
+{"file":"cfg_nginx_shop/nginx/conf.d/shop.conf","line":15,"algorithm":"ED","kind":"config","evidence":"ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;"}
+{"file":"cfg_nginx_shop/nginx/conf.d/shop.conf","line":16,"algorithm":"DH","kind":"config","evidence":"ssl_dhparam /etc/nginx/tls/dhparam.pem;"}
+{"file":"cfg_nginx_shop/nginx/conf.d/shop.conf","line":17,"algorithm":"DH","kind":"config","evidence":"ssl_ciphers ECDHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES128-GCM-SHA256;"}
+{"file":"cfg_nginx_shop/nginx/conf.d/shop.conf","line":17,"algorithm":"EC","kind":"config","evidence":"ssl_ciphers ECDHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES128-GCM-SHA256;"}
+{"file":"cfg_nginx_shop/nginx/conf.d/shop.conf","line":17,"algorithm":"RSA","kind":"config","evidence":"ssl_ciphers ECDHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES128-GCM-SHA256;"}
+{"file":"cfg_nginx_shop/nginx/tls/dhparam.pem","line":1,"algorithm":"DH","kind":"keyfile","evidence":"-----BEGIN DH PARAMETERS-----"}
+{"file":"cfg_nginx_shop/nginx/tls/site.crt","line":1,"algorithm":"RSA","kind":"keyfile","evidence":"-----BEGIN CERTIFICATE-----"}
+{"file":"cfg_nginx_shop/nginx/tls/site.key","line":1,"algorithm":"RSA","kind":"keyfile","evidence":"-----BEGIN PRIVATE KEY-----"}
+{"file":"cfg_openssl_system/etc/ssl/openssl.cnf","line":11,"algorithm":"EC","kind":"config","evidence":"Groups = X25519MLKEM768:X25519:P-256"}
+{"file":"cfg_openssl_system/etc/ssl/openssl.cnf","line":11,"algorithm":"ED","kind":"config","evidence":"Groups = X25519MLKEM768:X25519:P-256"}
+{"file":"cfg_openssl_system/etc/ssl/openssl.cnf","line":12,"algorithm":"EC","kind":"config","evidence":"SignatureAlgorithms = ed25519:ECDSA+SHA256:RSA-PSS+SHA256"}
+{"file":"cfg_openssl_system/etc/ssl/openssl.cnf","line":12,"algorithm":"ED","kind":"config","evidence":"SignatureAlgorithms = ed25519:ECDSA+SHA256:RSA-PSS+SHA256"}
+{"file":"cfg_openssl_system/etc/ssl/openssl.cnf","line":12,"algorithm":"RSA","kind":"config","evidence":"SignatureAlgorithms = ed25519:ECDSA+SHA256:RSA-PSS+SHA256"}
+{"file":"cfg_openssl_system/etc/ssl/openssl.cnf","line":15,"algorithm":"RSA","kind":"config","evidence":"default_bits = 3072"}
+{"file":"cfg_sshd_bastion/etc/ssh/sshd_config","line":3,"algorithm":"ED","kind":"config","evidence":"HostKey /etc/ssh/ssh_host_ed25519_key"}
+{"file":"cfg_sshd_bastion/etc/ssh/sshd_config","line":4,"algorithm":"RSA","kind":"config","evidence":"HostKey /etc/ssh/ssh_host_rsa_key"}
+{"file":"cfg_sshd_bastion/etc/ssh/sshd_config","line":6,"algorithm":"ED","kind":"config","evidence":"KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,curve25519-sha256"}
+{"file":"cfg_sshd_bastion/etc/ssh/sshd_config","line":7,"algorithm":"ED","kind":"config","evidence":"HostKeyAlgorithms ssh-ed25519,rsa-sha2-512"}
+{"file":"cfg_sshd_bastion/etc/ssh/sshd_config","line":7,"algorithm":"RSA","kind":"config","evidence":"HostKeyAlgorithms ssh-ed25519,rsa-sha2-512"}
+{"file":"cfg_sshd_bastion/etc/ssh/sshd_config","line":8,"algorithm":"EC","kind":"config","evidence":"PubkeyAcceptedAlgorithms ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-256"}
+{"file":"cfg_sshd_bastion/etc/ssh/sshd_config","line":8,"algorithm":"ED","kind":"config","evidence":"PubkeyAcceptedAlgorithms ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-256"}
+{"file":"cfg_sshd_bastion/etc/ssh/sshd_config","line":8,"algorithm":"RSA","kind":"config","evidence":"PubkeyAcceptedAlgorithms ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-256"}
+{"file":"cfg_terraform_platform/main.tf","line":3,"algorithm":"RSA","kind":"config","evidence":"default = \"RSA_4096\""}
+{"file":"cfg_terraform_platform/main.tf","line":7,"algorithm":"ED","kind":"config","evidence":"algorithm = \"ED25519\""}
+{"file":"cfg_terraform_platform/main.tf","line":18,"algorithm":"EC","kind":"config","evidence":"customer_master_key_spec = \"ECC_NIST_P384\""}
+{"file":"cfg_terraform_platform/main.tf","line":24,"algorithm":"RSA","kind":"config","evidence":"customer_master_key_spec = var.jwt_key_spec"}
+{"file":"cfg_terraform_platform/main.tf","line":36,"algorithm":"RSA","kind":"config","evidence":"key_algorithm     = \"RSA_2048\""}
+{"file":"cs_aspnet_api/Program.cs","line":8,"algorithm":"RSA","kind":"api","evidence":"var rsa = RSA.Create();"}
+{"file":"cs_aspnet_api/Program.cs","line":19,"algorithm":"RSA","kind":"api","evidence":"IssuerSigningKey = new RsaSecurityKey(rsa),"}
+{"file":"cs_aspnet_api/Program.cs","line":20,"algorithm":"RSA","kind":"runtime","evidence":"ValidAlgorithms = new[] { jwt[\"Algorithm\"]! },"}
+{"file":"cs_aspnet_api/Services/WebhookSigner.cs","line":8,"algorithm":"EC","kind":"api","evidence":"private readonly ECDsa _key = ECDsa.Create(ECCurve.NamedCurves.nistP256);"}
+{"file":"cs_aspnet_api/Services/WebhookSigner.cs","line":12,"algorithm":"EC","kind":"inferred","evidence":"var sig = _key.SignData(Encoding.UTF8.GetBytes(payload), HashAlgorithmName.SHA256);"}
+{"file":"cs_aspnet_api/appsettings.json","line":5,"algorithm":"RSA","kind":"config","evidence":"\"Algorithm\": \"RS256\","}
+{"file":"cs_ecdh_sync/KeyExchange.cs","line":10,"algorithm":"EC","kind":"api","evidence":"using var local = ECDiffieHellman.Create(ECCurve.NamedCurves.nistP384);"}
+{"file":"cs_ecdh_sync/KeyExchange.cs","line":11,"algorithm":"EC","kind":"api","evidence":"using var peer = ECDiffieHellman.Create();"}
+{"file":"cs_ecdh_sync/KeyExchange.cs","line":20,"algorithm":"DSA","kind":"api","evidence":"using var dsa = DSA.Create(2048);"}
+{"file":"cs_ecdh_sync/Program.cs","line":5,"algorithm":"EC","kind":"wrapper","evidence":"var (pub, key) = KeyExchange.Derive(peer);"}
+{"file":"go_jwt_service/cmd/api/main.go","line":19,"algorithm":"RSA","kind":"api","evidence":"key, err := x509.ParsePKCS1PrivateKey(block.Bytes)"}
+{"file":"go_jwt_service/cmd/api/main.go","line":24,"algorithm":"RSA","kind":"inferred","evidence":"tok, err := token.Sign(key, r.FormValue(\"user\"))"}
+{"file":"go_jwt_service/internal/token/token.go","line":11,"algorithm":"RSA","kind":"api","evidence":"var signingMethod = jwt.SigningMethodRS256"}
+{"file":"go_jwt_service/internal/token/token.go","line":18,"algorithm":"RSA","kind":"inferred","evidence":"return t.SignedString(key)"}
+{"file":"go_jwt_service/internal/token/token.go","line":24,"algorithm":"RSA","kind":"api","evidence":"if _, ok := t.Method.(*jwt.SigningMethodRSA); !ok {"}
+{"file":"go_ssh_backup/keys/backup_ed25519","line":1,"algorithm":"ED","kind":"keyfile","evidence":"-----BEGIN OPENSSH PRIVATE KEY-----"}
+{"file":"go_ssh_backup/keys/backup_ed25519.pub","line":1,"algorithm":"ED","kind":"keyfile","evidence":"ssh-ed25519"}
+{"file":"go_ssh_backup/main.go","line":28,"algorithm":"EC","kind":"api","evidence":"HostKeyAlgorithms: []string{ssh.KeyAlgoED25519, ssh.KeyAlgoECDSA256},"}
+{"file":"go_ssh_backup/main.go","line":28,"algorithm":"ED","kind":"api","evidence":"HostKeyAlgorithms: []string{ssh.KeyAlgoED25519, ssh.KeyAlgoECDSA256},"}
+{"file":"go_ssh_backup/main.go","line":30,"algorithm":"ED","kind":"constant","evidence":"KeyExchanges: []string{\"mlkem768x25519-sha256\", \"curve25519-sha256\"},"}
+{"file":"go_tls_selfsigned/server.go","line":16,"algorithm":"EC","kind":"api","evidence":"priv, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)"}
+{"file":"go_tls_selfsigned/server.go","line":37,"algorithm":"EC","kind":"wrapper","evidence":"cert, err := selfSigned(\"metrics.local\")"}
+{"file":"go_tls_selfsigned/server.go","line":45,"algorithm":"EC","kind":"api","evidence":"CurvePreferences: []tls.CurveID{tls.X25519MLKEM768, tls.X25519, tls.CurveP256},"}
+{"file":"go_tls_selfsigned/server.go","line":45,"algorithm":"ED","kind":"api","evidence":"CurvePreferences: []tls.CurveID{tls.X25519MLKEM768, tls.X25519, tls.CurveP256},"}
+{"file":"java_crypto_negative/src/main/java/com/example/files/FileProtector.java","line":42,"algorithm":"RSA","kind":"constant","evidence":"if (header.contains(\"RSA\")) {"}
+{"file":"java_license_tool/src/main/java/com/example/license/CryptoAlgorithms.java","line":4,"algorithm":"RSA","kind":"constant","evidence":"static final String KEY_ALGORITHM = \"RSA\";"}
+{"file":"java_license_tool/src/main/java/com/example/license/CryptoAlgorithms.java","line":5,"algorithm":"RSA","kind":"constant","evidence":"static final String SIGNATURE_ALGORITHM = \"SHA256withRSA\";"}
+{"file":"java_license_tool/src/main/java/com/example/license/KeyTool.java","line":10,"algorithm":"RSA","kind":"constant","evidence":"KeyPairGenerator kpg = KeyPairGenerator.getInstance(CryptoAlgorithms.KEY_ALGORITHM);"}
+{"file":"java_license_tool/src/main/java/com/example/license/KeyTool.java","line":15,"algorithm":"RSA","kind":"wrapper","evidence":"System.out.println(new LicenseSigner(Path.of(args[0] + \".key\")).sign(\"{\\\"seats\\\":5}\"));"}
+{"file":"java_license_tool/src/main/java/com/example/license/LicenseSigner.java","line":18,"algorithm":"RSA","kind":"constant","evidence":"KeyFactory kf = KeyFactory.getInstance(CryptoAlgorithms.KEY_ALGORITHM);"}
+{"file":"java_license_tool/src/main/java/com/example/license/LicenseSigner.java","line":23,"algorithm":"RSA","kind":"constant","evidence":"Signature s = Signature.getInstance(CryptoAlgorithms.SIGNATURE_ALGORITHM);"}
+{"file":"java_license_tool/src/main/java/com/example/license/LicenseSigner.java","line":24,"algorithm":"RSA","kind":"inferred","evidence":"s.initSign(key);"}
+{"file":"java_license_tool/src/main/java/com/example/license/LicenseSigner.java","line":26,"algorithm":"RSA","kind":"wrapper","evidence":"return Base64.getEncoder().encodeToString(s.sign());"}
+{"file":"java_spring_webhooks/src/main/java/com/example/shop/config/SigningConfig.java","line":16,"algorithm":"EC","kind":"api","evidence":"KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"EC\");"}
+{"file":"java_spring_webhooks/src/main/java/com/example/shop/config/SigningConfig.java","line":17,"algorithm":"EC","kind":"api","evidence":"kpg.initialize(new ECGenParameterSpec(\"secp256r1\"));"}
+{"file":"java_spring_webhooks/src/main/java/com/example/shop/webhook/WebhookSigner.java","line":17,"algorithm":"EC","kind":"api","evidence":"Signature sig = Signature.getInstance(\"SHA256withECDSA\");"}
+{"file":"java_spring_webhooks/src/main/java/com/example/shop/webhook/WebhookSigner.java","line":18,"algorithm":"EC","kind":"inferred","evidence":"sig.initSign(key);"}
+{"file":"java_spring_webhooks/src/main/java/com/example/shop/webhook/WebhookSigner.java","line":20,"algorithm":"EC","kind":"wrapper","evidence":"return Base64.getUrlEncoder().withoutPadding().encodeToString(sig.sign());"}
+{"file":"java_spring_webhooks/src/main/resources/application.yml","line":11,"algorithm":"RSA","kind":"config","evidence":"jws-algorithms: RS256"}
+{"file":"java_xdh_legacy/src/main/java/com/example/relay/SessionKeys.java","line":13,"algorithm":"ED","kind":"api","evidence":"this.local = KeyPairGenerator.getInstance(\"X25519\").generateKeyPair();"}
+{"file":"java_xdh_legacy/src/main/java/com/example/relay/SessionKeys.java","line":21,"algorithm":"ED","kind":"api","evidence":"KeyAgreement ka = KeyAgreement.getInstance(\"XDH\");"}
+{"file":"java_xdh_legacy/src/main/java/com/example/relay/SessionKeys.java","line":29,"algorithm":"DSA","kind":"api","evidence":"KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"DSA\");"}
+{"file":"js_billing_jwt/config/default.json","line":6,"algorithm":"RSA","kind":"config","evidence":"\"algorithm\": \"RS256\","}
+{"file":"js_billing_jwt/src/auth.js","line":11,"algorithm":"RSA","kind":"runtime","evidence":"algorithm: jwtCfg.algorithm,"}
+{"file":"js_billing_jwt/src/auth.js","line":22,"algorithm":"RSA","kind":"runtime","evidence":"req.user = jwt.verify(token, publicKey, { algorithms: [jwtCfg.algorithm], issuer: jwtCfg.issuer });"}
+{"file":"js_device_pairing/src/index.js","line":3,"algorithm":"ED","kind":"wrapper","evidence":"const identity = pairing.deviceIdentity();"}
+{"file":"js_device_pairing/src/index.js","line":4,"algorithm":"EC","kind":"wrapper","evidence":"const { ecdh, pub } = pairing.startPairing();"}
+{"file":"js_device_pairing/src/index.js","line":10,"algorithm":"ED","kind":"wrapper","evidence":"const proof = pairing.signChallenge(identity.privateKey, msg.challenge);"}
+{"file":"js_device_pairing/src/pairing.js","line":3,"algorithm":"EC","kind":"constant","evidence":"const CURVE = 'prime256v1';"}
+{"file":"js_device_pairing/src/pairing.js","line":6,"algorithm":"EC","kind":"api","evidence":"const ecdh = crypto.createECDH(CURVE);"}
+{"file":"js_device_pairing/src/pairing.js","line":17,"algorithm":"ED","kind":"api","evidence":"const { publicKey, privateKey } = crypto.generateKeyPairSync('ed25519');"}
+{"file":"js_device_pairing/src/pairing.js","line":22,"algorithm":"ED","kind":"api","evidence":"return crypto.sign(null, Buffer.from(challenge), privateKey);"}
+{"file":"js_https_hybrid/certs/server.crt","line":1,"algorithm":"EC","kind":"keyfile","evidence":"-----BEGIN CERTIFICATE-----"}
+{"file":"js_https_hybrid/certs/server.key","line":1,"algorithm":"EC","kind":"keyfile","evidence":"-----BEGIN PRIVATE KEY-----"}
+{"file":"js_https_hybrid/server.js","line":13,"algorithm":"ED","kind":"constant","evidence":"ecdhCurve: 'X25519MLKEM768:X25519',"}
+{"file":"js_webcrypto_envelope/src/envelope.mjs","line":4,"algorithm":"RSA","kind":"api","evidence":"name: 'RSA-OAEP',"}
+{"file":"js_webcrypto_envelope/src/envelope.mjs","line":11,"algorithm":"RSA","kind":"inferred","evidence":"return subtle.generateKey(WRAP_ALG, true, ['wrapKey', 'unwrapKey']);"}
+{"file":"js_webcrypto_envelope/src/envelope.mjs","line":18,"algorithm":"RSA","kind":"api","evidence":"const wrapped = await subtle.wrapKey('raw', cek, recipientPublicKey, { name: 'RSA-OAEP' });"}
+{"file":"php_partner_keys/src/KeyService.php","line":7,"algorithm":"EC","kind":"constant","evidence":"private const DEVICE_CURVE = 'prime256v1';"}
+{"file":"php_partner_keys/src/KeyService.php","line":12,"algorithm":"RSA","kind":"api","evidence":"'private_key_type' =\u003e OPENSSL_KEYTYPE_RSA,"}
+{"file":"php_partner_keys/src/KeyService.php","line":20,"algorithm":"EC","kind":"api","evidence":"'private_key_type' =\u003e OPENSSL_KEYTYPE_EC,"}
+{"file":"php_partner_keys/src/KeyService.php","line":28,"algorithm":"RSA","kind":"api","evidence":"if (!openssl_public_encrypt($data, $out, $pub, OPENSSL_PKCS1_OAEP_PADDING)) {"}
+{"file":"php_partner_keys/src/TokenIssuer.php","line":17,"algorithm":"EC","kind":"constant","evidence":"return JWT::encode(['sub' =\u003e $partnerId, 'iat' =\u003e $now, 'exp' =\u003e $now + 600], $this-\u003eprivatePem, 'ES256');"}
+{"file":"php_partner_keys/src/TokenIssuer.php","line":22,"algorithm":"EC","kind":"constant","evidence":"return JWT::decode($token, new Key($this-\u003epublicPem, 'ES256'));"}
+{"file":"py_django_simplejwt/config/settings.py","line":28,"algorithm":"RSA","kind":"constant","evidence":"\"ALGORITHM\": \"RS256\","}
+{"file":"py_django_simplejwt/keys/jwt_private.pem","line":1,"algorithm":"RSA","kind":"keyfile","evidence":"-----BEGIN PRIVATE KEY-----"}
+{"file":"py_django_simplejwt/keys/jwt_public.pem","line":1,"algorithm":"RSA","kind":"keyfile","evidence":"-----BEGIN PUBLIC KEY-----"}
+{"file":"py_ffdhe_gateway/gateway/kex.py","line":6,"algorithm":"DH","kind":"api","evidence":"_PARAMS = dh.generate_parameters(generator=2, key_size=2048)"}
+{"file":"py_ffdhe_gateway/gateway/kex.py","line":12,"algorithm":"DH","kind":"inferred","evidence":"shared = priv.exchange(peer)"}
+{"file":"py_paramiko_deploy/deploy/remote.py","line":9,"algorithm":"ED","kind":"api","evidence":"key = paramiko.Ed25519Key.from_private_key_file(KEY_PATH)"}
+{"file":"py_paramiko_deploy/deploy/remote.py","line":13,"algorithm":"ED","kind":"wrapper","evidence":"client.connect(host, username=user, pkey=key, look_for_keys=False, allow_agent=False)"}
+{"file":"py_paramiko_deploy/deploy/remote.py","line":18,"algorithm":"ED","kind":"wrapper","evidence":"client = connect(host)"}
+{"file":"py_pyjwt_env/.env.example","line":1,"algorithm":"EC","kind":"config","evidence":"TOKEN_ALG=ES256"}
+{"file":"py_pyjwt_env/auth/tokens.py","line":6,"algorithm":"EC","kind":"constant","evidence":"TOKEN_ALG = os.environ.get(\"TOKEN_ALG\", \"ES256\")"}
+{"file":"py_pyjwt_env/auth/tokens.py","line":16,"algorithm":"EC","kind":"runtime","evidence":"return jwt.encode(claims, _PRIVATE_KEY, algorithm=TOKEN_ALG)"}
+{"file":"py_pyjwt_env/auth/tokens.py","line":20,"algorithm":"EC","kind":"runtime","evidence":"return jwt.decode(token, public_key, algorithms=[TOKEN_ALG], audience=\"api\", issuer=ISSUER)"}
+{"file":"py_receipt_signer/app/crypto_utils.py","line":4,"algorithm":"EC","kind":"api","evidence":"SIGNING_CURVE = ec.SECP384R1()"}
+{"file":"py_receipt_signer/app/crypto_utils.py","line":9,"algorithm":"EC","kind":"api","evidence":"return ec.generate_private_key(SIGNING_CURVE)"}
+{"file":"py_receipt_signer/app/crypto_utils.py","line":13,"algorithm":"EC","kind":"api","evidence":"return private_key.sign(data, ec.ECDSA(SIGNING_HASH))"}
+{"file":"py_receipt_signer/app/receipts.py","line":8,"algorithm":"EC","kind":"wrapper","evidence":"self._key = new_signing_key()"}
+{"file":"py_receipt_signer/app/receipts.py","line":13,"algorithm":"EC","kind":"wrapper","evidence":"return {\"receipt\": receipt, \"sig\": sign_blob(self._key, body).hex()}"}
+{"file":"rb_billing_tokens/lib/billing/device_link.rb","line":6,"algorithm":"EC","kind":"api","evidence":"@key = OpenSSL::PKey::EC.generate(\"prime256v1\")"}
+{"file":"rb_billing_tokens/lib/billing/device_link.rb","line":15,"algorithm":"EC","kind":"inferred","evidence":"secret = @key.derive(peer)"}
+{"file":"rb_billing_tokens/lib/billing/signer.rb","line":6,"algorithm":"RSA","kind":"constant","evidence":"ALG = \"RS256\".freeze"}
+{"file":"rb_billing_tokens/lib/billing/signer.rb","line":9,"algorithm":"RSA","kind":"api","evidence":"@key = OpenSSL::PKey::RSA.new(File.read(pem_path))"}
+{"file":"rb_billing_tokens/lib/billing/signer.rb","line":13,"algorithm":"RSA","kind":"inferred","evidence":"JWT.encode(claims, @key, ALG)"}
+{"file":"rb_billing_tokens/lib/billing/signer.rb","line":17,"algorithm":"RSA","kind":"inferred","evidence":"JWT.decode(token, @key.public_key, true, algorithm: ALG).first"}
+{"file":"rs_ring_notary/src/lib.rs","line":5,"algorithm":"EC","kind":"api","evidence":"key: EcdsaKeyPair,"}
+{"file":"rs_ring_notary/src/lib.rs","line":12,"algorithm":"EC","kind":"api","evidence":"let key = EcdsaKeyPair::from_pkcs8(\u0026signature::ECDSA_P256_SHA256_ASN1_SIGNING, der, \u0026rng)?;"}
+{"file":"rs_ring_notary/src/lib.rs","line":26,"algorithm":"EC","kind":"api","evidence":"signature::UnparsedPublicKey::new(\u0026signature::ECDSA_P256_SHA256_ASN1, public_key)"}
+{"file":"rs_rsa_exporter/src/main.rs","line":8,"algorithm":"RSA","kind":"api","evidence":"let private_key = RsaPrivateKey::new(\u0026mut rng, BITS)?;"}
+{"file":"rs_rsa_exporter/src/main.rs","line":13,"algorithm":"RSA","kind":"api","evidence":"let enc = public_key.encrypt(\u0026mut rng, Pkcs1v15Encrypt, chunk)?;"}
+{"file":"rs_rsa_exporter/src/main.rs","line":14,"algorithm":"RSA","kind":"api","evidence":"let dec = private_key.decrypt(Pkcs1v15Encrypt, \u0026enc)?;"}
+{"file":"rs_rustls_gateway/src/tls.rs","line":10,"algorithm":"ED","kind":"api","evidence":"kx_groups: vec![kx_group::X25519MLKEM768, kx_group::X25519],"}
+{"file":"rs_rustls_gateway/src/tls.rs","line":16,"algorithm":"EC","kind":"api","evidence":"let key = rcgen::KeyPair::generate_for(\u0026rcgen::PKCS_ECDSA_P384_SHA384)?;"}
+{"file":"rs_rustls_gateway/src/tls.rs","line":23,"algorithm":"EC","kind":"wrapper","evidence":"let (chain, key) = dev_identity().expect(\"dev identity\");"}
+{"file":"rs_rustls_gateway/src/tls.rs","line":24,"algorithm":"ED","kind":"wrapper","evidence":"let cfg = ServerConfig::builder_with_provider(Arc::new(provider()))"}

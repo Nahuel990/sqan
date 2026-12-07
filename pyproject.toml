@@ -1,0 +1,32 @@
+[build-system]
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
+
+[project]
+name = "sqan"
+dynamic = ["version"]
+description = "Post-quantum cryptographic discovery and assessment: finds RSA, DSA, DH, ECDH/ECDSA and EdDSA/X25519 in source code, configs, key files and infrastructure-as-code"
+readme = "README.md"
+requires-python = ">=3.8"
+license-files = ["LICENSE.md", "NOTICE"]
+keywords = ["post-quantum", "cryptography", "security", "sarif", "cbom"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: Other/Proprietary License",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Rust",
+  "Topic :: Security :: Cryptography",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://github.com/Nahuel990/sqan"
+Repository = "https://github.com/Nahuel990/sqan"
+
+[tool.maturin]
+bindings = "bin"
+strip = true

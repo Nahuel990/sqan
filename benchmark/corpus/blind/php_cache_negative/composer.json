@@ -1,0 +1,7 @@
+{
+    "name": "example/page-cache",
+    "require": {
+        "php": ">=8.1",
+        "ext-openssl": "*"
+    }
+}

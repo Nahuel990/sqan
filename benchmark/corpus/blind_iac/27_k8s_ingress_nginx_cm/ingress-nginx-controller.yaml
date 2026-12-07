@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ingress-nginx-controller
+  namespace: ingress-nginx
+data:
+  ssl-protocols: "TLSv1.2 TLSv1.3"
+  ssl-ecdh-curve: "secp384r1"
+  ssl-prefer-server-ciphers: "true"
+  use-http2: "true"

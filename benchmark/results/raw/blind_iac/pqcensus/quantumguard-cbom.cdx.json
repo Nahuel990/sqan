@@ -1,0 +1,271 @@
+{
+  "$schema": "https://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "urn:quantumguard:crypto-asset:QGA-67fb0107e77b73b16552",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "cryptoFunctions": [
+            "other"
+          ],
+          "primitive": "unknown"
+        },
+        "assetType": "algorithm"
+      },
+      "name": "RSA unknown",
+      "properties": [
+        {
+          "name": "quantumguard:asset-id",
+          "value": "QGA-67fb0107e77b73b16552"
+        },
+        {
+          "name": "quantumguard:purpose",
+          "value": "UNKNOWN"
+        },
+        {
+          "name": "quantumguard:quantum-status",
+          "value": "shor-vulnerable"
+        },
+        {
+          "name": "quantumguard:confidence",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "quantumguard:provenance",
+          "value": "QG-64e2fc5cc6afd7c031dd,structured-config"
+        },
+        {
+          "name": "quantumguard:source-path",
+          "value": "24_k8s_cert_manager/certificates.yaml"
+        },
+        {
+          "name": "quantumguard:source-line",
+          "value": "45"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "urn:quantumguard:crypto-asset:QGA-71042df7d8e6eda387c5",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "primitive": "signature"
+        },
+        "assetType": "algorithm"
+      },
+      "name": "ECDSA signature",
+      "properties": [
+        {
+          "name": "quantumguard:asset-id",
+          "value": "QGA-71042df7d8e6eda387c5"
+        },
+        {
+          "name": "quantumguard:purpose",
+          "value": "SIGNATURE"
+        },
+        {
+          "name": "quantumguard:quantum-status",
+          "value": "shor-vulnerable"
+        },
+        {
+          "name": "quantumguard:confidence",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "quantumguard:provenance",
+          "value": "QG-594f7c13ea6aed598311,structured-config"
+        },
+        {
+          "name": "quantumguard:source-path",
+          "value": "26_helm_status_page/values.yaml"
+        },
+        {
+          "name": "quantumguard:source-line",
+          "value": "3"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "urn:quantumguard:crypto-asset:QGA-c100d9df6df46a2b7d25",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "primitive": "signature"
+        },
+        "assetType": "algorithm"
+      },
+      "name": "ECDSA signature",
+      "properties": [
+        {
+          "name": "quantumguard:asset-id",
+          "value": "QGA-c100d9df6df46a2b7d25"
+        },
+        {
+          "name": "quantumguard:purpose",
+          "value": "SIGNATURE"
+        },
+        {
+          "name": "quantumguard:quantum-status",
+          "value": "shor-vulnerable"
+        },
+        {
+          "name": "quantumguard:confidence",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "quantumguard:provenance",
+          "value": "QG-a865c7a0bd45d01c8c4f,structured-config"
+        },
+        {
+          "name": "quantumguard:source-path",
+          "value": "24_k8s_cert_manager/certificates.yaml"
+        },
+        {
+          "name": "quantumguard:source-line",
+          "value": "14"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "urn:quantumguard:crypto-asset:QGA-c5a713b97f46df385985",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "EdDSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "primitive": "signature"
+        },
+        "assetType": "algorithm"
+      },
+      "name": "EdDSA signature",
+      "properties": [
+        {
+          "name": "quantumguard:asset-id",
+          "value": "QGA-c5a713b97f46df385985"
+        },
+        {
+          "name": "quantumguard:purpose",
+          "value": "SIGNATURE"
+        },
+        {
+          "name": "quantumguard:quantum-status",
+          "value": "shor-vulnerable"
+        },
+        {
+          "name": "quantumguard:confidence",
+          "value": "MEDIUM"
+        },
+        {
+          "name": "quantumguard:provenance",
+          "value": "QG-9bcb7c951ed99dbcadc5,structured-config"
+        },
+        {
+          "name": "quantumguard:source-path",
+          "value": "24_k8s_cert_manager/certificates.yaml"
+        },
+        {
+          "name": "quantumguard:source-line",
+          "value": "30"
+        }
+      ],
+      "type": "cryptographic-asset"
+    },
+    {
+      "bom-ref": "urn:quantumguard:crypto-asset:QGA-e29f0d69d34f6fb8e7ed",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "algorithmFamily": "ECDSA",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "primitive": "signature"
+        },
+        "assetType": "algorithm"
+      },
+      "name": "ECDSA signature",
+      "properties": [
+        {
+          "name": "quantumguard:asset-id",
+          "value": "QGA-e29f0d69d34f6fb8e7ed"
+        },
+        {
+          "name": "quantumguard:purpose",
+          "value": "SIGNATURE"
+        },
+        {
+          "name": "quantumguard:quantum-status",
+          "value": "shor-vulnerable"
+        },
+        {
+          "name": "quantumguard:confidence",
+          "value": "LOW"
+        },
+        {
+          "name": "quantumguard:provenance",
+          "value": "QG-9b041bd9df289505a6b8,experimental-text"
+        },
+        {
+          "name": "quantumguard:source-path",
+          "value": "40_pulumi_ts_aws/index.ts"
+        },
+        {
+          "name": "quantumguard:source-line",
+          "value": "20"
+        }
+      ],
+      "type": "cryptographic-asset"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "urn:quantumguard:crypto-asset:QGA-67fb0107e77b73b16552",
+        "urn:quantumguard:crypto-asset:QGA-71042df7d8e6eda387c5",
+        "urn:quantumguard:crypto-asset:QGA-c100d9df6df46a2b7d25",
+        "urn:quantumguard:crypto-asset:QGA-c5a713b97f46df385985",
+        "urn:quantumguard:crypto-asset:QGA-e29f0d69d34f6fb8e7ed"
+      ],
+      "ref": "urn:quantumguard:application:6f579f223e47c948f236"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "urn:quantumguard:application:6f579f223e47c948f236",
+      "name": "blind_iac",
+      "type": "application",
+      "version": "0.1.0"
+    },
+    "properties": [
+      {
+        "name": "pqcensus:producer",
+        "value": "PQCensus"
+      },
+      {
+        "name": "quantumguard:inventory-sha256",
+        "value": "87a3aafa0528e600bf665d2c906726de46dd5c6f5030d959b81919590185d9cd"
+      },
+      {
+        "name": "quantumguard:source-stays-local",
+        "value": "true"
+      }
+    ]
+  },
+  "serialNumber": "urn:uuid:89498897-fc28-5fb6-a9cb-914db8df099e",
+  "specVersion": "1.7",
+  "version": 1
+}

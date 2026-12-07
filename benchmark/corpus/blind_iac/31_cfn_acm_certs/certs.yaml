@@ -1,0 +1,21 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Parameters:
+  CreateLegacyCert:
+    Type: String
+    Default: "false"
+    AllowedValues: ["true", "false"]
+Conditions:
+  LegacyEnabled: !Equals [!Ref CreateLegacyCert, "true"]
+Resources:
+  LegacyCert:
+    Type: AWS::CertificateManager::Certificate
+    Condition: LegacyEnabled
+    Properties:
+      DomainName: legacy.example.com
+      ValidationMethod: DNS
+      KeyAlgorithm: EC_secp384r1
+  StoreCert:
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName: store.example.com
+      ValidationMethod: DNS

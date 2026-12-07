@@ -1,0 +1,1 @@
+{"Resources": {"K": {"Type": "AWS::KMS::Key", "Properties": {"KeySpec": 

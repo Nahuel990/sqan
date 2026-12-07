@@ -1,0 +1,2697 @@
+{
+  "content_sha256": "9e51e6aa1e98b1388381df6bda5136ff094e3af93e162f78fd8a016a6a2d2e21",
+  "plans": [
+    {
+      "affected_call_sites": [
+        {
+          "path": "c_evp_rsa_keygen/keygen.c"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-7fdf3ec779e038af266c",
+      "plan_id": "QGP-def14c51c32a41b25eba",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "c_evp_x25519_derive/x25519_demo.c"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-5e3886e7f66397f143d5",
+      "plan_id": "QGP-418b04011b54f7bbe1c2",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "c_legacy_rsa/legacy_wrap.c"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-ca4882ba647e568933d0",
+      "plan_id": "QGP-7943ec2f1588d5226cbf",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "c_tls_groups_classic/tls_server.c"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-11adbf5d9fa9ea30331d",
+      "plan_id": "QGP-5aabec2378f914b8919e",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "c_tls_groups_hybrid/tls_server.c"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-2bcfc63ebb0f4b47af51",
+      "plan_id": "QGP-bf33ed5261b2e05f84a8",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "cfg_k8s_certmanager/certificates.yaml"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-304271910cf0e5fbeefa",
+      "plan_id": "QGP-f169b04c71c1a2a2c7b2",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "cfg_k8s_certmanager/certificates.yaml"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-fe9b2913625491187b3a",
+      "plan_id": "QGP-96ddc9975bd4ce4d4aa8",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_config_tls_curves/main.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-6c93528445f8a8ce1f21",
+      "plan_id": "QGP-eb52f59b2205d8f99bbe",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_dead_test_rsa/legacy_test.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-a7a7859dea26bcbaea83",
+      "plan_id": "QGP-6052a9cede0ff91c7729",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_dead_test_rsa/legacy_test.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-af29b2fe0aed3a07740c",
+      "plan_id": "QGP-a7e7ba636c7fcc242115",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_dead_test_rsa/legacy_test.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-ecc0c5f6f9af8b420bce",
+      "plan_id": "QGP-f1d14ea8c8b31741940f",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_ecdsa_direct/receipts.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-4a5d1a709171cb258ee5",
+      "plan_id": "QGP-8fb9946ff46a50ccb0f9",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_ecdsa_direct/receipts.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-666ad9fdd65e328bc247",
+      "plan_id": "QGP-789fad37d5bc9fabb69b",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_ecdsa_direct/receipts.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-7ccd037bb5a32f199ff1",
+      "plan_id": "QGP-2c6fe8bd73b9151fee5b",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_ecdsa_direct/receipts.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-a627d7ae8e6251b6ff57",
+      "plan_id": "QGP-6959d863c100b05a0a8e",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_ecdsa_direct/receipts.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-e0dc478420dc3c55487f",
+      "plan_id": "QGP-92581a8a81bcbc112970",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_rsa_sign_direct/main.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-3b77146969d479e01fef",
+      "plan_id": "QGP-31d7744d10391c338573",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_rsa_sign_direct/main.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-d8f507528cb7973138fe",
+      "plan_id": "QGP-93c7e3b6098432362d47",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_wrapper_jwt_rs256/auth/token.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-6aadcd0f0ae7d1d6b757",
+      "plan_id": "QGP-ab077bb9c2e6f8304b98",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_wrapper_ssh_ed25519/internal/sshkey/sshkey.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "EdDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-00bdabead43693b0bc4e",
+      "plan_id": "QGP-85dd768d59ae998ae93a",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_wrapper_ssh_ed25519/internal/sshkey/sshkey.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "EdDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-76d3a5a4ef06e221ce1e",
+      "plan_id": "QGP-3514f177f0c495676bda",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_x25519_direct/kex.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-2f096e1a57bb7a3efba4",
+      "plan_id": "QGP-41bf8485c9c781156190",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_x25519_direct/kex.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-b26a495c64d0348b3b9b",
+      "plan_id": "QGP-828c69cd538dcaf12243",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_x25519_direct/kex.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-b59ad66629373c688856",
+      "plan_id": "QGP-af72eb823bd746c1c9c6",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "go_x25519_direct/kex.go"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-facffcc66a6c7286c6b7",
+      "plan_id": "QGP-9da585e1c6f833dcd20e",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "java_jca_keyagreement/src/main/java/com/acme/channel/SessionKeys.java"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-54cc35fa888d513f8dfa",
+      "plan_id": "QGP-2ddf0c3eefac7b5f097c",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "java_jca_rsa_oaep/src/main/java/com/acme/vault/KeyWrapper.java"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-7c7f1a921ca25ac974bb",
+      "plan_id": "QGP-de08de9d3d5e33e80aa1",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "java_jwt_jjwt/src/main/java/com/acme/auth/JwtIssuer.java"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-3d03b9dbe3e517808fec",
+      "plan_id": "QGP-a66dc4be6ecc25de5d61",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "java_jwt_jjwt/src/main/java/com/acme/auth/JwtIssuer.java"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-e6b195ec75dc20b34cd4",
+      "plan_id": "QGP-42914c15a760872659dd",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "js_ecdh_direct/handshake.js"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-218e9bab3fdba1b2d6fa",
+      "plan_id": "QGP-926c5d16b72d669b36d6",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "js_ecdh_direct/handshake.js"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-7910a310ef0fae403500",
+      "plan_id": "QGP-8b30068226e5abf23d23",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "js_ecdh_direct/handshake.js"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-e415e09c6f5d2622d429",
+      "plan_id": "QGP-b261be9a24ff1e141c63",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "js_neg_rsa_strings/policy.js"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "EdDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-f0e2591cca0bca5b4713",
+      "plan_id": "QGP-f7fa85f62a260b6cc7f0",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "js_wrapper_jwt_es256/lib/tokens.js"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-d7a0246d3d6bbff4d8e0",
+      "plan_id": "QGP-fd42e8840d7c5176a636",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "js_wrapper_ts_ed25519/src/crypto/keys.ts"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "EdDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-d7ead466bc142159b909",
+      "plan_id": "QGP-44d1fc16c8a776d40607",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "py_dead_legacy_rsa/tests/test_legacy_compat.py"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "HIGH",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-451508b17b1ec63bc999",
+      "plan_id": "QGP-b723bad67bdf03a92440",
+      "purpose": "ENCRYPTION",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "py_dead_legacy_rsa/tests/test_legacy_compat.py"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-63bc9a1b75ed5a0c0cd0",
+      "plan_id": "QGP-7105309c353d3023dd54",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "LOW",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "py_ecdh_direct/pairing.py"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-730cc2296b5b01c6e6b1",
+      "plan_id": "QGP-9f605fd5a894c9685673",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "py_ecdh_direct/pairing.py"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-83eb460fadfe5139985d",
+      "plan_id": "QGP-cba12c0ab6cf2b09abff",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "py_ecdh_direct/pairing.py"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "HIGH",
+      "current_primitive": "ECDH",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-850a4d8595d7e551f75c",
+      "plan_id": "QGP-a4ce5a5471bcb16729ab",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "py_ecdh_direct/pairing.py"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-c1c4aa66a0bb69ee6b05",
+      "plan_id": "QGP-9e985a2f78363eab5806",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "py_rsa_oaep_pycryptodome/vault_client.py"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "HIGH",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-8ea090908ebb0b3e6812",
+      "plan_id": "QGP-6c1c789781a070954e0b",
+      "purpose": "ENCRYPTION",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "py_rsa_sign_direct/release_signer.py"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "HIGH",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-05e68208d22720155298",
+      "plan_id": "QGP-c4b3a75ab3e28a170762",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "py_rsa_sign_direct/release_signer.py"
+        }
+      ],
+      "compatibility_constraints": [
+        "Determine whether this primitive signs, encrypts, establishes keys, authenticates, or appears only in dead/test code before selecting a PQC target."
+      ],
+      "confidence": "UNKNOWN",
+      "current_primitive": "RSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-7e796e6d79538b61406f",
+      "plan_id": "QGP-5d528356bbfececc828e",
+      "purpose": "UNKNOWN",
+      "recommended_targets": [],
+      "references": [
+        "QG.ENGINEERING"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "unknown",
+      "unresolved_unknowns": [
+        "Cryptographic purpose is UNKNOWN; QuantumGuard intentionally abstains from an algorithm recommendation."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "py_wrapper_ed25519_signer/webhooks/signing.py"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "HIGH",
+      "current_primitive": "EdDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-20e2ff57023a4104bda7",
+      "plan_id": "QGP-a88e2c51379e2460f4ba",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "rs_dead/src/lib.rs"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-3db989dbc39822181e12",
+      "plan_id": "QGP-c8fcc4e4259d62a44615",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "rs_dead/src/lib.rs"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-e8f78910d98d179d64b7",
+      "plan_id": "QGP-0b6ddfb9b37530ebe1a7",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "rs_p256/src/main.rs"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-5dec4140d4a71bc3ccd9",
+      "plan_id": "QGP-97fc94a93821d862d1b0",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "rs_p256/src/main.rs"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm verifier, certificate, token, and message-format support before changing signers.",
+        "Do not replace a signature primitive with ML-KEM."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "ECDSA",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-88affa395896f9e3cc3f",
+      "plan_id": "QGP-46cbc4c639f6a2a34ae2",
+      "purpose": "SIGNATURE",
+      "recommended_targets": [
+        "ML-DSA",
+        "SLH-DSA"
+      ],
+      "references": [
+        "NIST.FIPS.204",
+        "NIST.FIPS.205",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "digital-signature",
+      "unresolved_unknowns": [
+        "Verifier and certificate ecosystem compatibility are not visible."
+      ],
+      "urgency": "MEDIUM",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "rs_p256/src/main.rs"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-982c27a2d57f33535547",
+      "plan_id": "QGP-a3a96ebbbfdb47b8bc0d",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "rs_ring_wrapper/src/main.rs"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-245f84bbea4357c131a6",
+      "plan_id": "QGP-260cd9ac820ccd77969e",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "rs_ring_wrapper/src/main.rs"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-ac030823becb3c97eab8",
+      "plan_id": "QGP-0ccb14b945422f5996b9",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "rs_ring_wrapper/src/main.rs"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-cb8bebe971790a134351",
+      "plan_id": "QGP-51c7e2e9fb0007fbb225",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    },
+    {
+      "affected_call_sites": [
+        {
+          "path": "rs_rustls_runtime/src/main.rs"
+        }
+      ],
+      "compatibility_constraints": [
+        "Confirm the application protocol or library supports ML-KEM or an approved hybrid construction.",
+        "Do not replace encryption or key establishment with a signature primitive."
+      ],
+      "confidence": "MEDIUM",
+      "current_primitive": "X25519",
+      "deployment_ordering": [
+        "Inventory consumers, peers, certificates, keys, and stored artifacts.",
+        "Add negotiation or dual-read/verify support.",
+        "Deploy hybrid or dual support where the protocol permits it.",
+        "Prefer the PQ-capable path and monitor compatibility.",
+        "Retire legacy keys and algorithms only after rollback criteria are satisfied."
+      ],
+      "finding_id": "QG-b5c7b28ea287620fdae3",
+      "plan_id": "QGP-4e9a31565c7b2223f51f",
+      "purpose": "KEY_ESTABLISHMENT",
+      "recommended_targets": [
+        "ML-KEM"
+      ],
+      "references": [
+        "NIST.FIPS.203",
+        "NIST.SP.800-227",
+        "NIST.IR.8547.IPD"
+      ],
+      "required_abstraction_changes": [
+        "Centralize primitive selection behind a tested crypto policy/provider boundary.",
+        "Represent legacy, hybrid/dual, PQ-preferred, and legacy-retired states explicitly."
+      ],
+      "rollback_considerations": [
+        "Keep a bounded compatibility rollback while validating interoperability.",
+        "Do not silently downgrade after the legacy-retirement gate."
+      ],
+      "schema_version": 1,
+      "target_class": "key-establishment",
+      "unresolved_unknowns": [
+        "Protocol negotiation and peer compatibility are not visible."
+      ],
+      "urgency": "HIGH",
+      "verification_steps": [
+        "Run known-answer and negative cryptographic tests.",
+        "Verify cross-version and cross-provider interoperability.",
+        "Rescan and confirm the original finding is fixed or intentionally retained.",
+        "Review protocol traces or configuration evidence without exposing secrets."
+      ]
+    }
+  ],
+  "repository": "code",
+  "schema_version": 1,
+  "tool": {
+    "name": "PQCensus",
+    "version": "0.1.0"
+  }
+}

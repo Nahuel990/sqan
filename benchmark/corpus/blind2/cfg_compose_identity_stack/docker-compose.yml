@@ -1,0 +1,13 @@
+services:
+  identity:
+    image: ghcr.io/example/identity:3.2.0
+    env_file: .env
+    environment:
+      TOKEN_SIGNING_ALG: EdDSA
+      SESSION_CIPHER: aes-256-gcm
+    ports: ["8080:8080"]
+  audit:
+    image: ghcr.io/example/audit-log:1.4.1
+    environment:
+      AUDIT_SIGNING_KEY_TYPE: ecdsa-p384
+      AUDIT_HASH: sha384

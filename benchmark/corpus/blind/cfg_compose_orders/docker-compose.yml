@@ -1,0 +1,26 @@
+services:
+  api:
+    image: ghcr.io/example/orders-api:1.8.2
+    ports:
+      - "8080:8080"
+    environment:
+      JWT_ALG: ES384
+      PAYLOAD_ENC: A256GCM
+      SIGNING_KEY_FILE: /run/secrets/jwt_key
+    secrets:
+      - jwt_key
+    depends_on:
+      - db
+  db:
+    image: postgres:16.4
+    command: ["postgres", "-c", "ssl=on", "-c", "ssl_ecdh_curve=prime256v1", "-c", "ssl_cert_file=/certs/db.crt", "-c", "ssl_key_file=/certs/db.key"]
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+
+secrets:
+  jwt_key:
+    file: ./secrets/jwt_es384.pem
+  db_password:
+    file: ./secrets/db_password.txt

@@ -1,0 +1,10 @@
+default: &default
+  issuer: mobile-api
+  algorithm: ES256
+  ttl_seconds: 900
+
+production:
+  <<: *default
+
+development:
+  <<: *default

@@ -1,0 +1,17 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create throwaway deploy key
+        run: |
+          ssh-keygen -t rsa -b 4096 -N "" -f "$RUNNER_TEMP/deploy_key"
+          echo "DEPLOY_KEY=$RUNNER_TEMP/deploy_key" >> "$GITHUB_ENV"
+      - name: Bootstrap host
+        run: ./scripts/bootstrap.sh

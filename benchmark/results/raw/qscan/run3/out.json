@@ -1,0 +1,2737 @@
+{
+  "toolVersion": "0.12.0",
+  "root": "corpus/code",
+  "startedAt": "2026-12-05T17:37:08.202Z",
+  "finishedAt": "2026-12-05T17:37:08.425Z",
+  "filesScanned": 168,
+  "analyzedFiles": 76,
+  "diagnostics": {
+    "unreadable": 0,
+    "skippedMinified": 0
+  },
+  "inventory": {
+    "readinessScore": 1,
+    "hndlCount": 75,
+    "bySeverity": {
+      "critical": 4,
+      "high": 66,
+      "medium": 33,
+      "low": 16,
+      "info": 0
+    },
+    "byCategory": {
+      "key-exchange": 32,
+      "signature": 27,
+      "certificate": 17,
+      "kem": 20,
+      "tls": 2,
+      "dependency": 21
+    },
+    "byAlgorithm": {
+      "unknown": 36,
+      "ECDH": 12,
+      "RSA": 42,
+      "ECDSA": 12,
+      "X25519": 7,
+      "DH": 3,
+      "EdDSA": 6,
+      "DSA": 1
+    },
+    "assets": [
+      {
+        "algorithm": "RSA",
+        "kind": "kem",
+        "posture": "quantum-vulnerable",
+        "count": 42,
+        "locations": [
+          {
+            "file": "c_legacy_rsa/legacy_wrap.c",
+            "line": 17,
+            "column": 9,
+            "snippet": "if (RSA_generate_key_ex(rsa, 2048, e, NULL) != 1)"
+          },
+          {
+            "file": "c_legacy_rsa/legacy_wrap.c",
+            "line": 20,
+            "column": 11,
+            "snippet": "len = RSA_public_encrypt(sizeof(session_key), session_key, wrapped, rsa,"
+          },
+          {
+            "file": "cfg_k8s_certmanager/certificates.yaml",
+            "line": 14,
+            "column": 5,
+            "snippet": "algorithm: RSA"
+          },
+          {
+            "file": "cfg_terraform/main.tf",
+            "line": 15,
+            "column": 3,
+            "snippet": "algorithm = \"RSA\""
+          },
+          {
+            "file": "cfg_terraform/main.tf",
+            "line": 26,
+            "column": 3,
+            "snippet": "customer_master_key_spec = \"RSA_2048\""
+          }
+        ]
+      },
+      {
+        "algorithm": "ECDH",
+        "kind": "key-agreement",
+        "posture": "quantum-vulnerable",
+        "count": 12,
+        "locations": [
+          {
+            "file": "c_evp_x25519_derive/x25519_demo.c",
+            "line": 16,
+            "column": 12,
+            "snippet": "&& EVP_PKEY_derive(ctx, out, out_len) == 1)"
+          },
+          {
+            "file": "cfg_apache/ssl-vhost.conf",
+            "line": 10,
+            "column": 20,
+            "snippet": "SSLCipherSuite ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256"
+          },
+          {
+            "file": "cfg_apache/ssl-vhost.conf",
+            "line": 10,
+            "column": 48,
+            "snippet": "SSLCipherSuite ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256"
+          },
+          {
+            "file": "cfg_sshd_classic/sshd_config",
+            "line": 6,
+            "column": 33,
+            "snippet": "KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256,diffie-hellman-group16-sha512"
+          },
+          {
+            "file": "java_jca_ecdsa_sign/src/main/java/com/acme/receipts/ReceiptSigner.java",
+            "line": 16,
+            "column": 32,
+            "snippet": "KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"EC\");"
+          }
+        ]
+      },
+      {
+        "algorithm": "ECDSA",
+        "kind": "other",
+        "posture": "quantum-vulnerable",
+        "count": 12,
+        "locations": [
+          {
+            "file": "cfg_k8s_certmanager/certificates.yaml",
+            "line": 31,
+            "column": 5,
+            "snippet": "algorithm: ECDSA"
+          },
+          {
+            "file": "cfg_sshd_classic/sshd_config",
+            "line": 8,
+            "column": 38,
+            "snippet": "PubkeyAcceptedAlgorithms ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-512"
+          },
+          {
+            "file": "cfg_terraform/main.tf",
+            "line": 20,
+            "column": 3,
+            "snippet": "algorithm   = \"ECDSA\""
+          },
+          {
+            "file": "go_ecdsa_direct/receipts.go",
+            "line": 15,
+            "column": 12,
+            "snippet": "k, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)"
+          },
+          {
+            "file": "go_ecdsa_direct/receipts.go",
+            "line": 24,
+            "column": 9,
+            "snippet": "return ecdsa.SignASN1(rand.Reader, i.key, h[:])"
+          }
+        ]
+      },
+      {
+        "algorithm": "X25519",
+        "kind": "key-agreement",
+        "posture": "quantum-vulnerable",
+        "count": 7,
+        "locations": [
+          {
+            "file": "cfg_sshd_classic/sshd_config",
+            "line": 6,
+            "column": 15,
+            "snippet": "KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256,diffie-hellman-group16-sha512"
+          },
+          {
+            "file": "go_x25519_direct/kex.go",
+            "line": 12,
+            "column": 15,
+            "snippet": "priv, err := ecdh.X25519().GenerateKey(rand.Reader)"
+          },
+          {
+            "file": "go_x25519_direct/kex.go",
+            "line": 16,
+            "column": 15,
+            "snippet": "peer, err := ecdh.X25519().NewPublicKey(peerPub)"
+          },
+          {
+            "file": "rs_dalek/Cargo.toml",
+            "line": 8,
+            "column": 1,
+            "snippet": "x25519-dalek = \"=2.0.1\""
+          },
+          {
+            "file": "rs_ring_wrapper/src/main.rs",
+            "line": 14,
+            "column": 60,
+            "snippet": "let my_key = agreement::EphemeralPrivateKey::generate(&agreement::X25519, &rng).unwrap();"
+          }
+        ]
+      },
+      {
+        "algorithm": "EdDSA",
+        "kind": "other",
+        "posture": "quantum-vulnerable",
+        "count": 6,
+        "locations": [
+          {
+            "file": "cfg_sshd_classic/sshd_config",
+            "line": 8,
+            "column": 26,
+            "snippet": "PubkeyAcceptedAlgorithms ssh-ed25519,ecdsa-sha2-nistp256,rsa-sha2-512"
+          },
+          {
+            "file": "go_wrapper_ssh_ed25519/internal/sshkey/sshkey.go",
+            "line": 12,
+            "column": 18,
+            "snippet": "_, priv, err := ed25519.GenerateKey(rand.Reader)"
+          },
+          {
+            "file": "java_bc_ed25519/src/main/java/com/acme/firmware/FirmwareSigner.java",
+            "line": 14,
+            "column": 45,
+            "snippet": "Ed25519KeyPairGenerator generator = new Ed25519KeyPairGenerator();"
+          },
+          {
+            "file": "java_bc_ed25519/src/main/java/com/acme/firmware/FirmwareSigner.java",
+            "line": 20,
+            "column": 32,
+            "snippet": "Ed25519Signer signer = new Ed25519Signer();"
+          },
+          {
+            "file": "js_wrapper_ts_ed25519/src/crypto/keys.ts",
+            "line": 4,
+            "column": 10,
+            "snippet": "return generateKeyPairSync('ed25519');"
+          }
+        ]
+      },
+      {
+        "algorithm": "DH",
+        "kind": "key-agreement",
+        "posture": "quantum-vulnerable",
+        "count": 3,
+        "locations": [
+          {
+            "file": "cfg_sshd_classic/sshd_config",
+            "line": 6,
+            "column": 52,
+            "snippet": "KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256,diffie-hellman-group16-sha512"
+          },
+          {
+            "file": "java_jca_keyagreement/src/main/java/com/acme/channel/SessionKeys.java",
+            "line": 29,
+            "column": 32,
+            "snippet": "KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"DH\");"
+          },
+          {
+            "file": "java_jca_keyagreement/src/main/java/com/acme/channel/SessionKeys.java",
+            "line": 35,
+            "column": 34,
+            "snippet": "KeyAgreement agreement = KeyAgreement.getInstance(\"DH\");"
+          }
+        ]
+      },
+      {
+        "algorithm": "DSA",
+        "kind": "signature",
+        "posture": "quantum-vulnerable",
+        "count": 1,
+        "locations": [
+          {
+            "file": "java_negative_pq/src/main/java/com/acme/pq/PqChannel.java",
+            "line": 28,
+            "column": 25,
+            "snippet": "Signature sig = Signature.getInstance(\"ML-DSA\");"
+          }
+        ]
+      },
+      {
+        "algorithm": "ML-KEM",
+        "kind": "kem",
+        "posture": "quantum-safe",
+        "count": 7,
+        "locations": [
+          {
+            "file": "c_negative_mlkem/pq_wrap.c",
+            "line": 5,
+            "snippet": "ML-KEM-768"
+          },
+          {
+            "file": "c_negative_mlkem/pq_wrap.c",
+            "line": 12,
+            "snippet": "ML-KEM-768"
+          },
+          {
+            "file": "go_dead_test_rsa/store.go",
+            "line": 7,
+            "snippet": "ML-KEM-768"
+          },
+          {
+            "file": "go_neg_mlkem_aes/seal.go",
+            "line": 15,
+            "snippet": "ML-KEM-768"
+          },
+          {
+            "file": "java_negative_pq/src/main/java/com/acme/pq/PqChannel.java",
+            "line": 18,
+            "snippet": "ML-KEM-768"
+          }
+        ]
+      },
+      {
+        "algorithm": "ML-DSA",
+        "kind": "signature",
+        "posture": "quantum-safe",
+        "count": 3,
+        "locations": [
+          {
+            "file": "cfg_ci_sshkeygen/scripts/bootstrap.sh",
+            "line": 14,
+            "snippet": "ML-DSA-65"
+          },
+          {
+            "file": "cfg_nginx_pq_negative/nginx.conf",
+            "line": 12,
+            "snippet": "mldsa65"
+          },
+          {
+            "file": "cfg_nginx_pq_negative/nginx.conf",
+            "line": 13,
+            "snippet": "mldsa65"
+          }
+        ]
+      },
+      {
+        "algorithm": "X25519MLKEM768 (hybrid)",
+        "kind": "key-agreement",
+        "posture": "quantum-safe",
+        "count": 3,
+        "locations": [
+          {
+            "file": "cfg_nginx_pq_negative/nginx.conf",
+            "line": 16,
+            "snippet": "X25519MLKEM768"
+          },
+          {
+            "file": "go_config_tls_curves/main.go",
+            "line": 22,
+            "snippet": "X25519MLKEM768"
+          },
+          {
+            "file": "go_neg_hybrid_tls_client/client.go",
+            "line": 14,
+            "snippet": "X25519MLKEM768"
+          }
+        ]
+      },
+      {
+        "algorithm": "SHA-256",
+        "kind": "hash",
+        "posture": "not-quantum-relevant",
+        "count": 42,
+        "locations": [
+          {
+            "file": "c_wrapper/main.c",
+            "line": 7,
+            "snippet": "sha256"
+          },
+          {
+            "file": "cfg_apache/ssl-vhost.conf",
+            "line": 10,
+            "snippet": "SHA256"
+          },
+          {
+            "file": "cfg_haproxy/haproxy.cfg",
+            "line": 5,
+            "snippet": "SHA256"
+          },
+          {
+            "file": "cfg_openssl_cnf/openssl.cnf",
+            "line": 16,
+            "snippet": "sha256"
+          },
+          {
+            "file": "cfg_sshd_classic/sshd_config",
+            "line": 6,
+            "snippet": "sha256"
+          }
+        ]
+      },
+      {
+        "algorithm": "AES-256",
+        "kind": "symmetric",
+        "posture": "not-quantum-relevant",
+        "count": 5,
+        "locations": [
+          {
+            "file": "c_negative_mlkem/pq_wrap.c",
+            "line": 5,
+            "snippet": "AES-256"
+          },
+          {
+            "file": "cfg_apache/ssl-vhost.conf",
+            "line": 10,
+            "snippet": "AES256"
+          },
+          {
+            "file": "cfg_sshd_classic/sshd_config",
+            "line": 9,
+            "snippet": "aes256"
+          },
+          {
+            "file": "cfg_sshd_pq/sshd_config",
+            "line": 7,
+            "snippet": "aes256"
+          },
+          {
+            "file": "js_dead_unused_rsa/index.js",
+            "line": 6,
+            "snippet": "aes-256"
+          }
+        ]
+      },
+      {
+        "algorithm": "SHA-2 (384/512)",
+        "kind": "hash",
+        "posture": "not-quantum-relevant",
+        "count": 3,
+        "locations": [
+          {
+            "file": "cfg_sshd_classic/sshd_config",
+            "line": 6,
+            "snippet": "sha512"
+          },
+          {
+            "file": "cfg_sshd_pq/sshd_config",
+            "line": 5,
+            "snippet": "sha512"
+          },
+          {
+            "file": "js_neg_hash_hmac/verify.js",
+            "line": 12,
+            "snippet": "sha512"
+          }
+        ]
+      },
+      {
+        "algorithm": "AES-128",
+        "kind": "symmetric",
+        "posture": "not-quantum-relevant",
+        "count": 1,
+        "locations": [
+          {
+            "file": "cfg_apache/ssl-vhost.conf",
+            "line": 10,
+            "snippet": "AES128"
+          }
+        ]
+      },
+      {
+        "algorithm": "ChaCha20",
+        "kind": "symmetric",
+        "posture": "not-quantum-relevant",
+        "count": 1,
+        "locations": [
+          {
+            "file": "cfg_sshd_classic/sshd_config",
+            "line": 9,
+            "snippet": "chacha20"
+          }
+        ]
+      },
+      {
+        "algorithm": "SHA-3",
+        "kind": "hash",
+        "posture": "not-quantum-relevant",
+        "count": 1,
+        "locations": [
+          {
+            "file": "py_neg_rsa_strings/upload_check.py",
+            "line": 11,
+            "snippet": "sha3_256"
+          }
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "fingerprint": "6c2b0a4716be178da0c2d8bfe1bf0e85e58c862b902781e7c5419b253404ebc4",
+      "ruleId": "c-evp-keygen",
+      "title": "C/OpenSSL EVP key generation",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": true,
+      "message": "Generates an asymmetric key via the OpenSSL 3.x EVP API (the key type — RSA/EC/DH/X25519 — is set on the CTX). Treated conservatively as key-exchange-capable (harvest-now-decrypt-later).",
+      "remediation": "For key agreement: hybrid X25519MLKEM768 (ML-KEM-768). For signatures: ML-DSA-65 (FIPS 204).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "c_dead/digest.c",
+        "line": 13,
+        "column": 5,
+        "snippet": "EVP_PKEY_paramgen(ctx, &params);"
+      }
+    },
+    {
+      "fingerprint": "3bd92365a31a47ba2c5c1d75c570c2f1ff4775abbdfe10238577a2cd010d3f90",
+      "ruleId": "c-evp-keygen",
+      "title": "C/OpenSSL EVP key generation",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": true,
+      "message": "Generates an asymmetric key via the OpenSSL 3.x EVP API (the key type — RSA/EC/DH/X25519 — is set on the CTX). Treated conservatively as key-exchange-capable (harvest-now-decrypt-later).",
+      "remediation": "For key agreement: hybrid X25519MLKEM768 (ML-KEM-768). For signatures: ML-DSA-65 (FIPS 204).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "c_evp_ec_sign/ecsign.c",
+        "line": 14,
+        "column": 12,
+        "snippet": "|| EVP_PKEY_keygen(ctx, &pkey) <= 0)"
+      }
+    },
+    {
+      "fingerprint": "1e4468cce992905fcdfa46b8f9a26b3fe722ca6c320092ea6bb94c2501e8eca6",
+      "ruleId": "c-evp-sign",
+      "title": "C/OpenSSL EVP signing",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": false,
+      "message": "Classical signature via the OpenSSL EVP API (RSA/ECDSA/EdDSA) is forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "c_evp_ec_sign/ecsign.c",
+        "line": 27,
+        "column": 12,
+        "snippet": "&& EVP_DigestSignInit(md, NULL, EVP_sha256(), NULL, key) == 1"
+      }
+    },
+    {
+      "fingerprint": "fe95c7fe92be373a6810704876192764e5d31c768e158c984f30b2fbe76c0d7b",
+      "ruleId": "c-evp-sign",
+      "title": "C/OpenSSL EVP signing",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": false,
+      "message": "Classical signature via the OpenSSL EVP API (RSA/ECDSA/EdDSA) is forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "c_evp_ec_sign/ecsign.c",
+        "line": 28,
+        "column": 12,
+        "snippet": "&& EVP_DigestSign(md, sig, sig_len, msg, msg_len) == 1)"
+      }
+    },
+    {
+      "fingerprint": "3e99487f005ac536a70f67f2e66b83f7035938f4a163309bd80639e9470790c9",
+      "ruleId": "c-evp-keygen",
+      "title": "C/OpenSSL EVP key generation",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": true,
+      "message": "Generates an asymmetric key via the OpenSSL 3.x EVP API (the key type — RSA/EC/DH/X25519 — is set on the CTX). Treated conservatively as key-exchange-capable (harvest-now-decrypt-later).",
+      "remediation": "For key agreement: hybrid X25519MLKEM768 (ML-KEM-768). For signatures: ML-DSA-65 (FIPS 204).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "c_evp_rsa_keygen/keygen.c",
+        "line": 13,
+        "column": 12,
+        "snippet": "|| EVP_PKEY_keygen(ctx, &pkey) <= 0) {"
+      }
+    },
+    {
+      "fingerprint": "2f4e066b00e7622e301c2ef2498d28cefbb3f0a2be8ca727ec987c01fc068dbe",
+      "ruleId": "c-evp-keygen",
+      "title": "C/OpenSSL EVP key generation",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": true,
+      "message": "Generates an asymmetric key via the OpenSSL 3.x EVP API (the key type — RSA/EC/DH/X25519 — is set on the CTX). Treated conservatively as key-exchange-capable (harvest-now-decrypt-later).",
+      "remediation": "For key agreement: hybrid X25519MLKEM768 (ML-KEM-768). For signatures: ML-DSA-65 (FIPS 204).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "c_evp_x25519_derive/x25519_demo.c",
+        "line": 6,
+        "column": 12,
+        "snippet": "return EVP_PKEY_Q_keygen(NULL, NULL, \"X25519\");"
+      }
+    },
+    {
+      "fingerprint": "18f56bda888f4e14703f04fbac367d86813671d2639700683352b8fd8eca2e9f",
+      "ruleId": "c-evp-derive",
+      "title": "C/OpenSSL EVP key agreement",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDH",
+      "hndl": true,
+      "message": "Derives an (EC)DH shared secret via the OpenSSL EVP API — broken by Shor's algorithm (harvest-now-decrypt-later).",
+      "remediation": "hybrid X25519MLKEM768 (ML-KEM-768)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "c_evp_x25519_derive/x25519_demo.c",
+        "line": 16,
+        "column": 12,
+        "snippet": "&& EVP_PKEY_derive(ctx, out, out_len) == 1)"
+      }
+    },
+    {
+      "fingerprint": "989f2ecefe4d56d299d9da4094ed8afdae96cc20919747e4e8eebce29ca4148d",
+      "ruleId": "pem-certificate",
+      "title": "X.509 certificate (PEM)",
+      "category": "certificate",
+      "severity": "low",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": false,
+      "message": "Embedded X.509 certificate; almost certainly signed with classical RSA/ECDSA.",
+      "remediation": "Plan re-issuance with PQC-capable CAs as ML-DSA certificate profiles mature.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "c_keyfile/certs/server.crt",
+        "line": 1,
+        "column": 1,
+        "snippet": "-----BEGIN CERTIFICATE-----"
+      }
+    },
+    {
+      "fingerprint": "cd5752f10c50ab65a25e1fdee8253b96d5124f26a12ae3f00284c270808a3fa1",
+      "ruleId": "pem-pkcs8-private-key",
+      "title": "Private key (PKCS#8 PEM)",
+      "category": "certificate",
+      "severity": "critical",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": true,
+      "message": "Embedded PKCS#8 private key; likely classical RSA/EC, not quantum-safe.",
+      "remediation": "Migrate to PQC keys and remove embedded private keys from source.",
+      "cwe": "CWE-798",
+      "location": {
+        "file": "c_keyfile/certs/server.key",
+        "line": 1,
+        "column": 1
+      }
+    },
+    {
+      "fingerprint": "14db67efc5832fcce0fa0eefaedb75861da4f8f2dc3a15ca417be555b3976ea4",
+      "ruleId": "c-rsa-keygen",
+      "title": "C/OpenSSL RSA key generation",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Generates a classical RSA key pair (C/OpenSSL), which is not quantum-safe.",
+      "remediation": "ML-KEM-768 for encryption/KEM; ML-DSA-65 for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "c_legacy_rsa/legacy_wrap.c",
+        "line": 17,
+        "column": 9,
+        "snippet": "if (RSA_generate_key_ex(rsa, 2048, e, NULL) != 1)"
+      }
+    },
+    {
+      "fingerprint": "9f319ed79c995b006cc87b3d45d313360caea2f96df63630cc0c6bfa7860d16b",
+      "ruleId": "c-rsa-crypt",
+      "title": "C/OpenSSL RSA public-key encryption",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Legacy RSA public-key encryption/decryption (C/OpenSSL) is harvest-now-decrypt-later exposed.",
+      "remediation": "ML-KEM-768 for encryption/KEM; ML-DSA-65 for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "c_legacy_rsa/legacy_wrap.c",
+        "line": 20,
+        "column": 11,
+        "snippet": "len = RSA_public_encrypt(sizeof(session_key), session_key, wrapped, rsa,"
+      }
+    },
+    {
+      "fingerprint": "6f90dd86d1245910d60ff2c41c957bede05b87739799d895f16b5bda77125298",
+      "ruleId": "c-evp-keygen",
+      "title": "C/OpenSSL EVP key generation",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": true,
+      "message": "Generates an asymmetric key via the OpenSSL 3.x EVP API (the key type — RSA/EC/DH/X25519 — is set on the CTX). Treated conservatively as key-exchange-capable (harvest-now-decrypt-later).",
+      "remediation": "For key agreement: hybrid X25519MLKEM768 (ML-KEM-768). For signatures: ML-DSA-65 (FIPS 204).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "c_negative_mlkem/pq_wrap.c",
+        "line": 12,
+        "column": 25,
+        "snippet": "EVP_PKEY *kem_key = EVP_PKEY_Q_keygen(NULL, NULL, \"ML-KEM-768\");"
+      }
+    },
+    {
+      "fingerprint": "1ee76e5b539aa0bab6563502d2f6e8a631f753e2b87b2738657bdcbbdf954474",
+      "ruleId": "c-evp-keygen",
+      "title": "C/OpenSSL EVP key generation",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": true,
+      "message": "Generates an asymmetric key via the OpenSSL 3.x EVP API (the key type — RSA/EC/DH/X25519 — is set on the CTX). Treated conservatively as key-exchange-capable (harvest-now-decrypt-later).",
+      "remediation": "For key agreement: hybrid X25519MLKEM768 (ML-KEM-768). For signatures: ML-DSA-65 (FIPS 204).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "c_runtime_env/mkkey.c",
+        "line": 15,
+        "column": 58,
+        "snippet": "if (ctx == NULL || EVP_PKEY_keygen_init(ctx) <= 0 || EVP_PKEY_keygen(ctx, &pkey) <= 0) {"
+      }
+    },
+    {
+      "fingerprint": "14a4686cd5b2fb55ba37e2e041800e5a77947074e0d9b4e3d2404b21490ca1d6",
+      "ruleId": "c-evp-keygen",
+      "title": "C/OpenSSL EVP key generation",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": true,
+      "message": "Generates an asymmetric key via the OpenSSL 3.x EVP API (the key type — RSA/EC/DH/X25519 — is set on the CTX). Treated conservatively as key-exchange-capable (harvest-now-decrypt-later).",
+      "remediation": "For key agreement: hybrid X25519MLKEM768 (ML-KEM-768). For signatures: ML-DSA-65 (FIPS 204).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "c_wrapper/crypto_util.c",
+        "line": 5,
+        "column": 12,
+        "snippet": "return EVP_PKEY_Q_keygen(NULL, NULL, type, param);"
+      }
+    },
+    {
+      "fingerprint": "026e201ae1775f2b4b0d6bb3b445bda380821887b984b02e1663835c1df93abd",
+      "ruleId": "c-evp-sign",
+      "title": "C/OpenSSL EVP signing",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": false,
+      "message": "Classical signature via the OpenSSL EVP API (RSA/ECDSA/EdDSA) is forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "c_wrapper/crypto_util.c",
+        "line": 15,
+        "column": 12,
+        "snippet": "&& EVP_DigestSignInit(md, NULL, EVP_sha384(), NULL, key) == 1"
+      }
+    },
+    {
+      "fingerprint": "8ceefb466c092795d364e662434e79c93899daa8c0dbc6135317a42afda8ff0f",
+      "ruleId": "c-evp-sign",
+      "title": "C/OpenSSL EVP signing",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": false,
+      "message": "Classical signature via the OpenSSL EVP API (RSA/ECDSA/EdDSA) is forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "c_wrapper/crypto_util.c",
+        "line": 16,
+        "column": 12,
+        "snippet": "&& EVP_DigestSign(md, sig, sig_len, msg, msg_len) == 1)"
+      }
+    },
+    {
+      "fingerprint": "9763962665a02f61e17cb2138b5bef3216abe05f3e702994f7fc78faa7a2eef9",
+      "ruleId": "tls-classical-kex",
+      "title": "Classical TLS key-exchange cipher suite",
+      "category": "tls",
+      "severity": "medium",
+      "confidence": "medium",
+      "algorithm": "ECDH",
+      "hndl": true,
+      "message": "Classical TLS key-exchange suite \"ECDHE-RSA…\" (ECDH) is harvest-now-decrypt-later exposed.",
+      "remediation": "Adopt a PQC-hybrid TLS 1.3 key exchange (e.g. X25519MLKEM768) as your stack and peers support it; keep classical suites only as a transitional fallback.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "cfg_apache/ssl-vhost.conf",
+        "line": 10,
+        "column": 20,
+        "snippet": "SSLCipherSuite ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256"
+      }
+    },
+    {
+      "fingerprint": "9763962665a02f61e17cb2138b5bef3216abe05f3e702994f7fc78faa7a2eef9",
+      "ruleId": "tls-classical-kex",
+      "title": "Classical TLS key-exchange cipher suite",
+      "category": "tls",
+      "severity": "medium",
+      "confidence": "medium",
+      "algorithm": "ECDH",
+      "hndl": true,
+      "message": "Classical TLS key-exchange suite \"ECDHE-RSA…\" (ECDH) is harvest-now-decrypt-later exposed.",
+      "remediation": "Adopt a PQC-hybrid TLS 1.3 key exchange (e.g. X25519MLKEM768) as your stack and peers support it; keep classical suites only as a transitional fallback.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "cfg_apache/ssl-vhost.conf",
+        "line": 10,
+        "column": 48,
+        "snippet": "SSLCipherSuite ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256"
+      }
+    },
+    {
+      "fingerprint": "c9ccbe1f3f882ba955657f77e1ca27134236fc8ba994c26b855585e2d5ac3865",
+      "ruleId": "proxy-haproxy-tls",
+      "title": "HAProxy classical TLS termination",
+      "category": "key-exchange",
+      "severity": "medium",
+      "confidence": "medium",
+      "algorithm": "unknown",
+      "hndl": true,
+      "message": "HAProxy terminates TLS with a classical certificate + ECDHE key exchange; the recorded handshake is harvest-now-decrypt-later exposed — verify the cert key algorithm and plan a PQC-hybrid (X25519MLKEM768) TLS migration.",
+      "remediation": "Enable hybrid PQC key exchange (X25519MLKEM768) once the proxy/gRPC stack supports it; re-key certificates to PQC signatures (ML-DSA) when available.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "cfg_haproxy/haproxy.cfg",
+        "line": 15,
+        "column": 5,
+        "snippet": "bind :443 ssl crt /etc/haproxy/certs/"
+      }
+    },
+    {
+      "fingerprint": "5a9a664f1886a1857499634855082e6ad54d71427f608c55e7a956bd8c1b09df",
+      "ruleId": "k8s-certmanager-rsa",
+      "title": "cert-manager RSA key",
+      "category": "certificate",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "cert-manager mints certificates with a classical RSA key, which is not quantum-safe.",
+      "remediation": "Plan migration to PQC certificate keys (ML-DSA-65) as the CA/issuer chain adds support.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "cfg_k8s_certmanager/certificates.yaml",
+        "line": 14,
+        "column": 5,
+        "snippet": "algorithm: RSA"
+      }
+    },
+    {
+      "fingerprint": "51c0bc3b10f4604bb3922b6594449098fce64ebe4d8ad81042d3a8a6803c1fc8",
+      "ruleId": "k8s-certmanager-ecdsa",
+      "title": "cert-manager ECDSA key",
+      "category": "certificate",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "ECDSA",
+      "hndl": false,
+      "message": "cert-manager mints certificates with a classical ECDSA key, forgeable by a quantum attacker.",
+      "remediation": "Plan migration to ML-DSA-65 (FIPS 204) certificate keys.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "cfg_k8s_certmanager/certificates.yaml",
+        "line": 31,
+        "column": 5,
+        "snippet": "algorithm: ECDSA"
+      }
+    },
+    {
+      "fingerprint": "bab0ed1a8f7fea15661bde87f81c3a284e14ba01266bb35bb8d6c9167fa00ac1",
+      "ruleId": "pem-certificate",
+      "title": "X.509 certificate (PEM)",
+      "category": "certificate",
+      "severity": "low",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": false,
+      "message": "Embedded X.509 certificate; almost certainly signed with classical RSA/ECDSA.",
+      "remediation": "Plan re-issuance with PQC-capable CAs as ML-DSA certificate profiles mature.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "cfg_nginx/certs/shop-rsa.crt",
+        "line": 1,
+        "column": 1,
+        "snippet": "-----BEGIN CERTIFICATE-----"
+      }
+    },
+    {
+      "fingerprint": "733f47714ea5c042cafba927fb623345fe09632dd4f809e9485cf861aea691a3",
+      "ruleId": "proxy-nginx-tls",
+      "title": "Nginx classical TLS termination",
+      "category": "key-exchange",
+      "severity": "medium",
+      "confidence": "medium",
+      "algorithm": "unknown",
+      "hndl": true,
+      "message": "Nginx terminates TLS with a classical certificate + ECDHE key exchange; the recorded handshake is harvest-now-decrypt-later exposed — verify the cert key algorithm and plan a PQC-hybrid (X25519MLKEM768) TLS migration.",
+      "remediation": "Enable hybrid PQC key exchange (X25519MLKEM768) once the proxy/gRPC stack supports it; re-key certificates to PQC signatures (ML-DSA) when available.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "cfg_nginx/nginx.conf",
+        "line": 13,
+        "column": 9,
+        "snippet": "ssl_certificate     certs/shop-rsa.crt;"
+      }
+    },
+    {
+      "fingerprint": "60a184ce14eb0613b76d1bf8353711e81d65e9bd764b105a00b18baf0d80ce36",
+      "ruleId": "proxy-nginx-tls",
+      "title": "Nginx classical TLS termination",
+      "category": "key-exchange",
+      "severity": "medium",
+      "confidence": "medium",
+      "algorithm": "unknown",
+      "hndl": true,
+      "message": "Nginx terminates TLS with a classical certificate + ECDHE key exchange; the recorded handshake is harvest-now-decrypt-later exposed — verify the cert key algorithm and plan a PQC-hybrid (X25519MLKEM768) TLS migration.",
+      "remediation": "Enable hybrid PQC key exchange (X25519MLKEM768) once the proxy/gRPC stack supports it; re-key certificates to PQC signatures (ML-DSA) when available.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "cfg_nginx/nginx.conf",
+        "line": 14,
+        "column": 9,
+        "snippet": "ssl_certificate_key certs/shop-rsa.key;"
+      }
+    },
+    {
+      "fingerprint": "d4bb04ac0bb092b8b3da5b28de468329e48f84cd4d93d6fe45e9917699ba5263",
+      "ruleId": "pem-certificate",
+      "title": "X.509 certificate (PEM)",
+      "category": "certificate",
+      "severity": "low",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": false,
+      "message": "Embedded X.509 certificate; almost certainly signed with classical RSA/ECDSA.",
+      "remediation": "Plan re-issuance with PQC-capable CAs as ML-DSA certificate profiles mature.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "cfg_nginx_pq_negative/certs/pq-mldsa65.crt",
+        "line": 1,
+        "column": 1,
+        "snippet": "-----BEGIN CERTIFICATE-----"
+      }
+    },
+    {
+      "fingerprint": "f042e46599656a95f3c703d90c7e4c41f170238dbdf4f8585d254fd7eb6c7081",
+      "ruleId": "proxy-nginx-tls",
+      "title": "Nginx classical TLS termination",
+      "category": "key-exchange",
+      "severity": "medium",
+      "confidence": "medium",
+      "algorithm": "unknown",
+      "hndl": true,
+      "message": "Nginx terminates TLS with a classical certificate + ECDHE key exchange; the recorded handshake is harvest-now-decrypt-later exposed — verify the cert key algorithm and plan a PQC-hybrid (X25519MLKEM768) TLS migration.",
+      "remediation": "Enable hybrid PQC key exchange (X25519MLKEM768) once the proxy/gRPC stack supports it; re-key certificates to PQC signatures (ML-DSA) when available.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "cfg_nginx_pq_negative/nginx.conf",
+        "line": 12,
+        "column": 9,
+        "snippet": "ssl_certificate     certs/pq-mldsa65.crt;"
+      }
+    },
+    {
+      "fingerprint": "a9f95e95bfa7d393803b41056bf1238fdb0b457253cf17bbbca8b960483f4a9f",
+      "ruleId": "proxy-nginx-tls",
+      "title": "Nginx classical TLS termination",
+      "category": "key-exchange",
+      "severity": "medium",
+      "confidence": "medium",
+      "algorithm": "unknown",
+      "hndl": true,
+      "message": "Nginx terminates TLS with a classical certificate + ECDHE key exchange; the recorded handshake is harvest-now-decrypt-later exposed — verify the cert key algorithm and plan a PQC-hybrid (X25519MLKEM768) TLS migration.",
+      "remediation": "Enable hybrid PQC key exchange (X25519MLKEM768) once the proxy/gRPC stack supports it; re-key certificates to PQC signatures (ML-DSA) when available.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "cfg_nginx_pq_negative/nginx.conf",
+        "line": 13,
+        "column": 9,
+        "snippet": "ssl_certificate_key certs/pq-mldsa65.key;"
+      }
+    },
+    {
+      "fingerprint": "76d37d0a0400c2d0ccec2f7c32039979d2ba312e566dbe01ca5d41338fd3c4ae",
+      "ruleId": "ssh-kex-classical",
+      "title": "Classical SSH key exchange (curve25519-sha256)",
+      "category": "key-exchange",
+      "severity": "medium",
+      "confidence": "medium",
+      "algorithm": "X25519",
+      "hndl": true,
+      "message": "SSH key-exchange \"curve25519-sha256\" is classical (X25519) — harvest-now-decrypt-later exposed.",
+      "remediation": "Prefer the mlkem768x25519-sha256 KEX (ML-KEM-768 hybrid, OpenSSH 10 default); sntrup761x25519 is an acceptable interim.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "cfg_sshd_classic/sshd_config",
+        "line": 6,
+        "column": 15,
+        "snippet": "KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256,diffie-hellman-group16-sha512"
+      }
+    },
+    {
+      "fingerprint": "76d37d0a0400c2d0ccec2f7c32039979d2ba312e566dbe01ca5d41338fd3c4ae",
+      "ruleId": "ssh-kex-classical",
+      "title": "Classical SSH key exchange (ecdh-sha2-nistp256)",
+      "category": "key-exchange",
+      "severity": "medium",
+      "confidence": "medium",
+      "algorithm": "ECDH",
+      "hndl": true,
+      "message": "SSH key-exchange \"ecdh-sha2-nistp256\" is classical (ECDH) — harvest-now-decrypt-later exposed.",
+      "remediation": "Prefer the mlkem768x25519-sha256 KEX (ML-KEM-768 hybrid, OpenSSH 10 default); sntrup761x25519 is an acceptable interim.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "cfg_sshd_classic/sshd_config",
+        "line": 6,
+        "column": 33,
+        "snippet": "KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256,diffie-hellman-group16-sha512"
+      }
+    },
+    {
+      "fingerprint": "76d37d0a0400c2d0ccec2f7c32039979d2ba312e566dbe01ca5d41338fd3c4ae",
+      "ruleId": "ssh-kex-classical",
+      "title": "Classical SSH key exchange (diffie-hellman-group16-sha512)",
+      "category": "key-exchange",
+      "severity": "medium",
+      "confidence": "medium",
+      "algorithm": "DH",
+      "hndl": true,
+      "message": "SSH key-exchange \"diffie-hellman-group16-sha512\" is classical (DH) — harvest-now-decrypt-later exposed.",
+      "remediation": "Prefer the mlkem768x25519-sha256 KEX (ML-KEM-768 hybrid, OpenSSH 10 default); sntrup761x25519 is an acceptable interim.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "cfg_sshd_classic/sshd_config",
+        "line": 6,
+        "column": 52,
+        "snippet": "KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256,diffie-hellman-group16-sha512"
+      }
+    },
+    {
+      "fingerprint": "b1091ada32a70b1087b337262c4972a03375e90d183e36299f5e767b2fbfcb8d",
+      "ruleId": "ssh-public-key",
+      "title": "Classical SSH public key (ssh-ed25519)",
+      "category": "certificate",
+      "severity": "low",
+      "confidence": "medium",
+      "algorithm": "EdDSA",
+      "hndl": false,
+      "message": "SSH public key type \"ssh-ed25519\" is a classical key forgeable by a quantum attacker.",
+      "remediation": "Plan migration to PQC-capable SSH: prefer the mlkem768x25519-sha256 KEX (ML-KEM-768 hybrid, OpenSSH 10's default since Apr 2025); sntrup761x25519 is an acceptable interim. Rotate to PQC host keys as they land.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "cfg_sshd_classic/sshd_config",
+        "line": 8,
+        "column": 26
+      }
+    },
+    {
+      "fingerprint": "b1091ada32a70b1087b337262c4972a03375e90d183e36299f5e767b2fbfcb8d",
+      "ruleId": "ssh-public-key",
+      "title": "Classical SSH public key (ecdsa-sha2-nistp256)",
+      "category": "certificate",
+      "severity": "low",
+      "confidence": "medium",
+      "algorithm": "ECDSA",
+      "hndl": false,
+      "message": "SSH public key type \"ecdsa-sha2-nistp256\" is a classical key forgeable by a quantum attacker.",
+      "remediation": "Plan migration to PQC-capable SSH: prefer the mlkem768x25519-sha256 KEX (ML-KEM-768 hybrid, OpenSSH 10's default since Apr 2025); sntrup761x25519 is an acceptable interim. Rotate to PQC host keys as they land.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "cfg_sshd_classic/sshd_config",
+        "line": 8,
+        "column": 38
+      }
+    },
+    {
+      "fingerprint": "75059170be2ea5e88faa8b573ae27cc6f8a376b402dd11c6937ed833c6430820",
+      "ruleId": "tf-rsa-key",
+      "title": "Terraform RSA key",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Terraform provisions a classical RSA key, which is not quantum-safe.",
+      "remediation": "Plan migration to PQC (ML-KEM-768 for encryption, ML-DSA-65 for signatures).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "cfg_terraform/main.tf",
+        "line": 15,
+        "column": 3,
+        "snippet": "algorithm = \"RSA\""
+      }
+    },
+    {
+      "fingerprint": "cd5596b5cab59d4dbd7d641d21d17b3181dbabd103a8d704bcc8f6c748c64478",
+      "ruleId": "tf-ecdsa-key",
+      "title": "Terraform ECDSA key",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDSA",
+      "hndl": false,
+      "message": "Terraform provisions a classical ECDSA key, forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "cfg_terraform/main.tf",
+        "line": 20,
+        "column": 3,
+        "snippet": "algorithm   = \"ECDSA\""
+      }
+    },
+    {
+      "fingerprint": "4f0e69f119139e31c97b9192dc9c82358ac3cef087406bd65154b4f5f904e4e8",
+      "ruleId": "tf-kms-rsa",
+      "title": "Terraform AWS KMS RSA CMK",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Terraform provisions a classical RSA KMS customer master key (harvest-now-decrypt-later exposed for encryption CMKs).",
+      "remediation": "Plan migration to PQC as cloud KMS adds ML-KEM / ML-DSA key specs.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "cfg_terraform/main.tf",
+        "line": 26,
+        "column": 3,
+        "snippet": "customer_master_key_spec = \"RSA_2048\""
+      }
+    },
+    {
+      "fingerprint": "728211d59faed7076e4e44709ede85bba12ad476c5ea82f8eeeed015f99bd5ab",
+      "ruleId": "go-rsa-keygen",
+      "title": "Go RSA key generation",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Generates a classical RSA key pair (Go), which is not quantum-safe.",
+      "remediation": "ML-KEM-768 for encryption/KEM; ML-DSA-65 for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "go_dead_test_rsa/legacy_test.go",
+        "line": 11,
+        "column": 12,
+        "snippet": "k, err := rsa.GenerateKey(rand.Reader, 2048)"
+      }
+    },
+    {
+      "fingerprint": "fd49e6b2d056932daed246568d2b14e6e46e95d9749a48dc81547ead595f6975",
+      "ruleId": "go-rsa-encrypt",
+      "title": "Go RSA public-key encryption",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "RSA public-key encryption (Go) is broken by Shor's algorithm and exposed to harvest-now-decrypt-later.",
+      "remediation": "ML-KEM-768 for encryption/KEM; ML-DSA-65 for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "go_dead_test_rsa/legacy_test.go",
+        "line": 15,
+        "column": 13,
+        "snippet": "ct, err := rsa.EncryptOAEP(sha256.New(), rand.Reader, &k.PublicKey, []byte(\"x\"), nil)"
+      }
+    },
+    {
+      "fingerprint": "df6eb93cb8f33ccb59e5b3f3b8e0c429df66b9e4b1eb8cd555f3794f82209635",
+      "ruleId": "go-rsa-decrypt",
+      "title": "Go RSA public-key decryption",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "RSA public-key decryption (Go) recovers data protected by a classical KEM — harvest-now-decrypt-later exposed.",
+      "remediation": "ML-KEM-768 for encryption/KEM; ML-DSA-65 for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "go_dead_test_rsa/legacy_test.go",
+        "line": 19,
+        "column": 15,
+        "snippet": "if _, err := rsa.DecryptOAEP(sha256.New(), nil, k, ct, nil); err != nil {"
+      }
+    },
+    {
+      "fingerprint": "154c95b48e6e9e0a8dfb41488bf24bff34551eab6226017a1725031c1684d099",
+      "ruleId": "go-ecdsa",
+      "title": "Go ECDSA key/signature",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDSA",
+      "hndl": false,
+      "message": "Classical ECDSA (Go) is forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "go_ecdsa_direct/receipts.go",
+        "line": 15,
+        "column": 12,
+        "snippet": "k, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)"
+      }
+    },
+    {
+      "fingerprint": "c91ba008814e115bd3dc91027583b571d2497986e3a52a2021db5dac0cc37575",
+      "ruleId": "go-ecdsa",
+      "title": "Go ECDSA key/signature",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDSA",
+      "hndl": false,
+      "message": "Classical ECDSA (Go) is forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "go_ecdsa_direct/receipts.go",
+        "line": 24,
+        "column": 9,
+        "snippet": "return ecdsa.SignASN1(rand.Reader, i.key, h[:])"
+      }
+    },
+    {
+      "fingerprint": "2b01fb7ef7f0cb2065d28bb81028456348b90719a0905ef21fadeeceff4e6d79",
+      "ruleId": "go-ecdsa-verify",
+      "title": "Go ECDSA signature verification",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDSA",
+      "hndl": false,
+      "message": "Verifies classical ECDSA signatures (Go), which are forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "go_ecdsa_direct/receipts.go",
+        "line": 29,
+        "column": 9,
+        "snippet": "return ecdsa.VerifyASN1(&i.key.PublicKey, h[:], sig)"
+      }
+    },
+    {
+      "fingerprint": "93e30d11b9f4248475b727199299bcb5654f6e32540757bbdc090c63e8b5b0bb",
+      "ruleId": "pem-public-key",
+      "title": "Classical public key (PEM)",
+      "category": "certificate",
+      "severity": "low",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": false,
+      "message": "Embedded classical public key (RSA/EC/DSA); its key pair is not quantum-safe — forgeable signatures or classical key exchange.",
+      "remediation": "Re-issue with PQC keys (ML-DSA / ML-KEM) as the ecosystem adopts them.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "go_keyfile_jwt_pubkey/keys/jwt_pub.pem",
+        "line": 1,
+        "column": 1,
+        "snippet": "-----BEGIN PUBLIC KEY-----"
+      }
+    },
+    {
+      "fingerprint": "4402165ff000eb0779635caf75a5eb0ac5bc55d31fe9607226aa9154e9b12fc6",
+      "ruleId": "go-rsa-keygen",
+      "title": "Go RSA key generation",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Generates a classical RSA key pair (Go), which is not quantum-safe.",
+      "remediation": "ML-KEM-768 for encryption/KEM; ML-DSA-65 for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "go_rsa_sign_direct/main.go",
+        "line": 14,
+        "column": 14,
+        "snippet": "key, err := rsa.GenerateKey(rand.Reader, 3072)"
+      }
+    },
+    {
+      "fingerprint": "d07576eddabf49b1d927d7a9bbde0d77011745e7d6978121674e9946e1773e9e",
+      "ruleId": "go-rsa-sign",
+      "title": "Go RSA signature",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": false,
+      "message": "Classical RSA signing (Go) is forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "go_rsa_sign_direct/main.go",
+        "line": 23,
+        "column": 14,
+        "snippet": "sig, err := rsa.SignPSS(rand.Reader, key, crypto.SHA256, digest[:], nil)"
+      }
+    },
+    {
+      "fingerprint": "5d744ed250b03876ccbf2a73f083306abecc8c031c6a1eb3d0da37e7a0b42748",
+      "ruleId": "go-jwt-signingmethod",
+      "title": "Go identifier-form JWT signing method",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": false,
+      "message": "A classical JWT signature algorithm (Go golang-jwt, identifier form) is used, forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204); track IETF PQC JOSE/COSE algorithms",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "go_wrapper_jwt_rs256/auth/token.go",
+        "line": 19,
+        "column": 31,
+        "snippet": "return jwt.NewWithClaims(jwt.SigningMethodRS256, claims).SignedString(m.Key)"
+      }
+    },
+    {
+      "fingerprint": "107085b5cc0f64d997be8beb3c89269627f9a1498a2cbb541bf25a423298f65c",
+      "ruleId": "dep-vulnerable",
+      "title": "Quantum-vulnerable dependency: github.com/golang-jwt/jwt/v5",
+      "category": "dependency",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": false,
+      "message": "github.com/golang-jwt/jwt/v5 — golang-jwt — classical RS*/PS*/ES* JWT algorithms.",
+      "remediation": "ML-KEM-768 (FIPS 203, hybrid X25519MLKEM768) for key exchange/encryption; ML-DSA-65 (FIPS 204) for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "go_wrapper_jwt_rs256/go.mod",
+        "line": 5,
+        "column": 9,
+        "snippet": "require github.com/golang-jwt/jwt/v5 v5.2.1"
+      }
+    },
+    {
+      "fingerprint": "a5cccab1ef75259315d64de65f55eabb440110dbf9b78fa864347aad948906bc",
+      "ruleId": "go-x509-parse",
+      "title": "Go x509 classical key/certificate handling",
+      "category": "certificate",
+      "severity": "medium",
+      "confidence": "medium",
+      "algorithm": "unknown",
+      "hndl": false,
+      "message": "This code parses/marshals classical asymmetric key or X.509 certificate material (x509.*), a quantum forgery/harvest surface.",
+      "remediation": "Inventory the key/cert types handled here; plan PQC (ML-DSA) certificate + key migration.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "go_wrapper_jwt_rs256/main.go",
+        "line": 18,
+        "column": 14,
+        "snippet": "key, err := x509.ParsePKCS1PrivateKey(block.Bytes)"
+      }
+    },
+    {
+      "fingerprint": "ec85c37f66bd79e54a9b1b8b838ee58456c624f060e69f89929dd68794392d2f",
+      "ruleId": "dep-vulnerable",
+      "title": "Quantum-vulnerable dependency: golang.org/x/crypto",
+      "category": "dependency",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "golang.org/x/crypto — SSH, OpenPGP, and classical curve helpers on top of the Go stdlib.",
+      "remediation": "ML-KEM-768 (FIPS 203, hybrid X25519MLKEM768) for key exchange/encryption; ML-DSA-65 (FIPS 204) for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "go_wrapper_ssh_ed25519/go.mod",
+        "line": 5,
+        "column": 9,
+        "snippet": "require golang.org/x/crypto v0.31.0"
+      }
+    },
+    {
+      "fingerprint": "6ee0d9bac7b7218fd40ddce6a82cf83814c9ddaa93d6de547ae21221c0b9aee9",
+      "ruleId": "go-ed25519",
+      "title": "Go Ed25519 signature",
+      "category": "signature",
+      "severity": "low",
+      "confidence": "high",
+      "algorithm": "EdDSA",
+      "hndl": false,
+      "message": "Ed25519 (Go) is a modern but still classical signature scheme.",
+      "remediation": "ML-DSA-65 (FIPS 204)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "go_wrapper_ssh_ed25519/internal/sshkey/sshkey.go",
+        "line": 12,
+        "column": 18,
+        "snippet": "_, priv, err := ed25519.GenerateKey(rand.Reader)"
+      }
+    },
+    {
+      "fingerprint": "b5473a6e94ca51afa2c8a9a1edccf8b5be47c162e304ac6236f9b28a4f568393",
+      "ruleId": "go-x25519",
+      "title": "Go X25519 key exchange",
+      "category": "key-exchange",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "X25519",
+      "hndl": true,
+      "message": "X25519 (Go crypto/ecdh) is modern but still classical key agreement — harvest-now-decrypt-later.",
+      "remediation": "hybrid X25519MLKEM768 (ML-KEM-768)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "go_x25519_direct/kex.go",
+        "line": 12,
+        "column": 15,
+        "snippet": "priv, err := ecdh.X25519().GenerateKey(rand.Reader)"
+      }
+    },
+    {
+      "fingerprint": "0f2600364b924a08240cad04ca47f7939d787326a2c8e396532b038fe65d79df",
+      "ruleId": "go-x25519",
+      "title": "Go X25519 key exchange",
+      "category": "key-exchange",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "X25519",
+      "hndl": true,
+      "message": "X25519 (Go crypto/ecdh) is modern but still classical key agreement — harvest-now-decrypt-later.",
+      "remediation": "hybrid X25519MLKEM768 (ML-KEM-768)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "go_x25519_direct/kex.go",
+        "line": 16,
+        "column": 15,
+        "snippet": "peer, err := ecdh.X25519().NewPublicKey(peerPub)"
+      }
+    },
+    {
+      "fingerprint": "3e6ad83b165f213054992ba066e4adf363e519365f85d4075e358620cbc6d3b1",
+      "ruleId": "dep-vulnerable",
+      "title": "Quantum-vulnerable dependency: bcprov-jdk18on",
+      "category": "dependency",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "bcprov-jdk18on — BouncyCastle provider — full classical RSA/ECDSA/ECDH/DSA suite.",
+      "remediation": "ML-KEM-768 (FIPS 203, hybrid X25519MLKEM768) for key exchange/encryption; ML-DSA-65 (FIPS 204) for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "java_bc_ed25519/pom.xml",
+        "line": 19,
+        "column": 25,
+        "snippet": "<artifactId>bcprov-jdk18on</artifactId>"
+      }
+    },
+    {
+      "fingerprint": "f4e8625ee56cb20f8e535030d049ef9a5b6d6f83121e4f0dadc2de0158e432e5",
+      "ruleId": "java-eddsa",
+      "title": "Java Ed25519/Ed448 signature",
+      "category": "signature",
+      "severity": "low",
+      "confidence": "high",
+      "algorithm": "EdDSA",
+      "hndl": false,
+      "message": "Ed25519/Ed448 (Java/JCA) is a modern but still classical signature scheme.",
+      "remediation": "ML-DSA-65 (FIPS 204)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "java_bc_ed25519/src/main/java/com/acme/firmware/FirmwareSigner.java",
+        "line": 14,
+        "column": 45,
+        "snippet": "Ed25519KeyPairGenerator generator = new Ed25519KeyPairGenerator();"
+      }
+    },
+    {
+      "fingerprint": "483767887ea4e8c429c1e090f93b7ac41de33233ce74a8c7847b3b551e2667c7",
+      "ruleId": "java-eddsa",
+      "title": "Java Ed25519/Ed448 signature",
+      "category": "signature",
+      "severity": "low",
+      "confidence": "high",
+      "algorithm": "EdDSA",
+      "hndl": false,
+      "message": "Ed25519/Ed448 (Java/JCA) is a modern but still classical signature scheme.",
+      "remediation": "ML-DSA-65 (FIPS 204)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "java_bc_ed25519/src/main/java/com/acme/firmware/FirmwareSigner.java",
+        "line": 20,
+        "column": 32,
+        "snippet": "Ed25519Signer signer = new Ed25519Signer();"
+      }
+    },
+    {
+      "fingerprint": "ec02eea4eb6c6e79e9413d27ff5057d40f1b83a3758b7451873ea1307cf57291",
+      "ruleId": "java-rsa",
+      "title": "Java RSA key/encryption",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Classical RSA (Java/JCA) is not quantum-safe and RSA encryption is HNDL-exposed.",
+      "remediation": "ML-KEM-768 for encryption/KEM; ML-DSA-65 for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "java_dead/src/test/java/com/acme/ledger/EntryHasherTest.java",
+        "line": 15,
+        "column": 32,
+        "snippet": "KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"RSA\");"
+      }
+    },
+    {
+      "fingerprint": "f41166d14410b8522b415e03c4c161375b2b49e8cb8c5b1d69299405a6a160e8",
+      "ruleId": "java-rsa-sign",
+      "title": "Java RSA signature",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": false,
+      "message": "Classical RSA signing (Java/JCA) is forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "java_dead/src/test/java/com/acme/ledger/EntryHasherTest.java",
+        "line": 22,
+        "column": 25,
+        "snippet": "Signature sig = Signature.getInstance(\"SHA256withRSA\");"
+      }
+    },
+    {
+      "fingerprint": "a43eb33b664e0e0de9220a28429d36d17a6390be9b0a83b50715c0ce734fb4f7",
+      "ruleId": "java-ec-keygen",
+      "title": "Java EC key generation",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDH",
+      "hndl": true,
+      "message": "Generates a classical EC key pair (Java/JCA). EC keys feed BOTH ECDSA signatures and ECDH key agreement; the ECDH path is harvest-now-decrypt-later exposed.",
+      "remediation": "For key agreement: hybrid X25519MLKEM768 (ML-KEM-768). For signatures: ML-DSA-65 (FIPS 204).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "java_jca_ecdsa_sign/src/main/java/com/acme/receipts/ReceiptSigner.java",
+        "line": 16,
+        "column": 32,
+        "snippet": "KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"EC\");"
+      }
+    },
+    {
+      "fingerprint": "2e3c0c0e7881680c416eec10ed0ef68219834823f3c6d9a0e993e919f56b72d1",
+      "ruleId": "java-ecdsa-sign",
+      "title": "Java ECDSA signature",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDSA",
+      "hndl": false,
+      "message": "Classical ECDSA signing (Java/JCA) is forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "java_jca_ecdsa_sign/src/main/java/com/acme/receipts/ReceiptSigner.java",
+        "line": 24,
+        "column": 28,
+        "snippet": "Signature signer = Signature.getInstance(\"SHA256withECDSA\");"
+      }
+    },
+    {
+      "fingerprint": "ab9b1d1bee989330dd1c260e89ef773ccb5453b719f966a470758f71f829a08f",
+      "ruleId": "java-ec-keygen",
+      "title": "Java EC key generation",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDH",
+      "hndl": true,
+      "message": "Generates a classical EC key pair (Java/JCA). EC keys feed BOTH ECDSA signatures and ECDH key agreement; the ECDH path is harvest-now-decrypt-later exposed.",
+      "remediation": "For key agreement: hybrid X25519MLKEM768 (ML-KEM-768). For signatures: ML-DSA-65 (FIPS 204).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "java_jca_keyagreement/src/main/java/com/acme/channel/SessionKeys.java",
+        "line": 16,
+        "column": 32,
+        "snippet": "KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"EC\");"
+      }
+    },
+    {
+      "fingerprint": "4d29d58146dda3b3385027305711b47986f31be26ba1c3d4f415db0555bc23cb",
+      "ruleId": "java-ecdh",
+      "title": "Java ECDH key agreement",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDH",
+      "hndl": true,
+      "message": "Elliptic-curve Diffie-Hellman (Java/JCA) is broken by Shor's algorithm (harvest-now-decrypt-later).",
+      "remediation": "hybrid X25519MLKEM768 (ML-KEM-768)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "java_jca_keyagreement/src/main/java/com/acme/channel/SessionKeys.java",
+        "line": 22,
+        "column": 34,
+        "snippet": "KeyAgreement agreement = KeyAgreement.getInstance(\"ECDH\");"
+      }
+    },
+    {
+      "fingerprint": "113b0844efe273cc2bf05bbe1b7789da1cb44fa5fe6f1d47a32dcfd6a61bfb40",
+      "ruleId": "java-dh",
+      "title": "Java Diffie-Hellman key exchange",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "DH",
+      "hndl": true,
+      "message": "Finite-field Diffie-Hellman (Java/JCA) is broken by Shor's algorithm (harvest-now-decrypt-later).",
+      "remediation": "hybrid X25519MLKEM768 (ML-KEM-768)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "java_jca_keyagreement/src/main/java/com/acme/channel/SessionKeys.java",
+        "line": 29,
+        "column": 32,
+        "snippet": "KeyPairGenerator kpg = KeyPairGenerator.getInstance(\"DH\");"
+      }
+    },
+    {
+      "fingerprint": "1c670e4e5acb1bde71d0e38910c5f6bfbc06d36aaf5cbb8f71d714be2401a1dd",
+      "ruleId": "java-dh",
+      "title": "Java Diffie-Hellman key exchange",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "DH",
+      "hndl": true,
+      "message": "Finite-field Diffie-Hellman (Java/JCA) is broken by Shor's algorithm (harvest-now-decrypt-later).",
+      "remediation": "hybrid X25519MLKEM768 (ML-KEM-768)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "java_jca_keyagreement/src/main/java/com/acme/channel/SessionKeys.java",
+        "line": 35,
+        "column": 34,
+        "snippet": "KeyAgreement agreement = KeyAgreement.getInstance(\"DH\");"
+      }
+    },
+    {
+      "fingerprint": "9e5d65ab3ad3c6592cda104c73232c20f91cec72010eeca4e5f3411041ae9c8b",
+      "ruleId": "java-rsa",
+      "title": "Java RSA key/encryption",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Classical RSA (Java/JCA) is not quantum-safe and RSA encryption is HNDL-exposed.",
+      "remediation": "ML-KEM-768 for encryption/KEM; ML-DSA-65 for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "java_jca_rsa_keygen/src/main/java/com/acme/keys/KeyService.java",
+        "line": 12,
+        "column": 38,
+        "snippet": "KeyPairGenerator generator = KeyPairGenerator.getInstance(\"RSA\");"
+      }
+    },
+    {
+      "fingerprint": "602bb158af92445645fd983c5841a6b1b7a64f23bba2ce9cdf07524468fc149b",
+      "ruleId": "java-rsa",
+      "title": "Java RSA key/encryption",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Classical RSA (Java/JCA) is not quantum-safe and RSA encryption is HNDL-exposed.",
+      "remediation": "ML-KEM-768 for encryption/KEM; ML-DSA-65 for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "java_jca_rsa_oaep/src/main/java/com/acme/vault/KeyWrapper.java",
+        "line": 24,
+        "column": 25,
+        "snippet": "Cipher cipher = Cipher.getInstance(\"RSA/ECB/OAEPWithSHA-256AndMGF1Padding\");"
+      }
+    },
+    {
+      "fingerprint": "68702dee9e1458cca14fbcb7ac4d315b50eb74e811de73c80f10dd9aadd013f2",
+      "ruleId": "dep-vulnerable",
+      "title": "Quantum-vulnerable dependency: jjwt-api",
+      "category": "dependency",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": false,
+      "message": "jjwt-api — JJWT (io.jsonwebtoken) — classical RS*/ES* JWT signing.",
+      "remediation": "ML-KEM-768 (FIPS 203, hybrid X25519MLKEM768) for key exchange/encryption; ML-DSA-65 (FIPS 204) for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "java_jwt_jjwt/pom.xml",
+        "line": 19,
+        "column": 25,
+        "snippet": "<artifactId>jjwt-api</artifactId>"
+      }
+    },
+    {
+      "fingerprint": "447823d24723e78812516f6a147bc4ae02a6b56d1909eb103e97acf68d6c02bc",
+      "ruleId": "pem-pkcs8-private-key",
+      "title": "Private key (PKCS#8 PEM)",
+      "category": "certificate",
+      "severity": "critical",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": true,
+      "message": "Embedded PKCS#8 private key; likely classical RSA/EC, not quantum-safe.",
+      "remediation": "Migrate to PQC keys and remove embedded private keys from source.",
+      "cwe": "CWE-798",
+      "location": {
+        "file": "java_keyfile/src/main/resources/keys/webhook-signing-rsa.key",
+        "line": 1,
+        "column": 1
+      }
+    },
+    {
+      "fingerprint": "2735840cc8e2ff770a7b69056562508978308e77e4911262dcc188fc33495665",
+      "ruleId": "pem-certificate",
+      "title": "X.509 certificate (PEM)",
+      "category": "certificate",
+      "severity": "low",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": false,
+      "message": "Embedded X.509 certificate; almost certainly signed with classical RSA/ECDSA.",
+      "remediation": "Plan re-issuance with PQC-capable CAs as ML-DSA certificate profiles mature.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "java_keyfile/src/main/resources/tls/server-ec.crt",
+        "line": 1,
+        "column": 1,
+        "snippet": "-----BEGIN CERTIFICATE-----"
+      }
+    },
+    {
+      "fingerprint": "1df037e78ad3304bbe04a7402491a62a9fa9c7a099292d30fbbe28475e21c338",
+      "ruleId": "pem-pkcs8-private-key",
+      "title": "Private key (PKCS#8 PEM)",
+      "category": "certificate",
+      "severity": "critical",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": true,
+      "message": "Embedded PKCS#8 private key; likely classical RSA/EC, not quantum-safe.",
+      "remediation": "Migrate to PQC keys and remove embedded private keys from source.",
+      "cwe": "CWE-798",
+      "location": {
+        "file": "java_keyfile/src/main/resources/tls/server-ec.key",
+        "line": 1,
+        "column": 1
+      }
+    },
+    {
+      "fingerprint": "862caf610c4b7bd0ec4169b7964ddc8ba110076a335b55b3e0b0aa36fc8792a1",
+      "ruleId": "java-dsa",
+      "title": "Java DSA key/signature",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "DSA",
+      "hndl": false,
+      "message": "Classical DSA (Java/JCA) is deprecated and forgeable by a quantum attacker.",
+      "remediation": "Rotate off DSA and migrate to ML-DSA-65 (FIPS 204).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "java_negative_pq/src/main/java/com/acme/pq/PqChannel.java",
+        "line": 28,
+        "column": 25,
+        "snippet": "Signature sig = Signature.getInstance(\"ML-DSA\");"
+      }
+    },
+    {
+      "fingerprint": "167658140f1b4d6b88975d2d3085ddd408e67c80a1d7de753e1126e8310a6c5e",
+      "ruleId": "node-crypto-keygen",
+      "title": "RSA key generation",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Generates a classical RSA key pair, which is not quantum-safe.",
+      "remediation": "ML-KEM-768 for encryption/KEM; ML-DSA-65 for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "js_dead_unused_rsa/index.js",
+        "line": 13,
+        "column": 17,
+        "snippet": "return crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });"
+      }
+    },
+    {
+      "fingerprint": "5cb78f202ec9775b879524690cf490ff7f8114c340493ae9fbdb3156424a9cca",
+      "ruleId": "node-crypto-keygen",
+      "title": "EC (ECDSA/ECDH) key generation",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDH",
+      "hndl": true,
+      "message": "Generates a classical EC key pair. EC keys feed BOTH ECDSA signatures and ECDH key agreement; the ECDH path is harvest-now-decrypt-later exposed.",
+      "remediation": "For key agreement: hybrid X25519MLKEM768 (ML-KEM-768). For signatures: ML-DSA-65 (FIPS 204).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "js_dead_unused_rsa/test/legacy.test.js",
+        "line": 7,
+        "column": 44,
+        "snippet": "const { privateKey, publicKey } = crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' });"
+      }
+    },
+    {
+      "fingerprint": "a98e1c069cf12701e4af0441bd77ec33aa5579616ba42f9b34db91970685b760",
+      "ruleId": "node-crypto-sign-oneshot",
+      "title": "Classical one-shot signature (crypto.sign/verify)",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "medium",
+      "algorithm": "unknown",
+      "hndl": false,
+      "message": "Uses the one-shot crypto.sign/crypto.verify API, typically RSA/ECDSA/EdDSA — forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "js_dead_unused_rsa/test/legacy.test.js",
+        "line": 8,
+        "column": 15,
+        "snippet": "const sig = crypto.sign('sha256', Buffer.from('note'), privateKey);"
+      }
+    },
+    {
+      "fingerprint": "d319fa675f03441bc15c91b8773497e90cf86dfd72aa4d5fb1d6f1dfc35f9caf",
+      "ruleId": "node-crypto-sign-oneshot",
+      "title": "Classical one-shot signature (crypto.sign/verify)",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "medium",
+      "algorithm": "unknown",
+      "hndl": false,
+      "message": "Uses the one-shot crypto.sign/crypto.verify API, typically RSA/ECDSA/EdDSA — forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "js_dead_unused_rsa/test/legacy.test.js",
+        "line": 9,
+        "column": 13,
+        "snippet": "assert.ok(crypto.verify('sha256', Buffer.from('note'), publicKey, sig));"
+      }
+    },
+    {
+      "fingerprint": "722f8af4b78f4be21cbf781e3ca369091498a9df215227cdb8ab86f38150171a",
+      "ruleId": "node-crypto-ecdh",
+      "title": "ECDH key exchange",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDH",
+      "hndl": true,
+      "message": "Elliptic-curve Diffie-Hellman is broken by Shor's algorithm (harvest-now-decrypt-later).",
+      "remediation": "hybrid X25519MLKEM768 (ML-KEM-768)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "js_ecdh_direct/handshake.js",
+        "line": 6,
+        "column": 24,
+        "snippet": "this.ecdh = crypto.createECDH('prime256v1');"
+      }
+    },
+    {
+      "fingerprint": "7a16c0c9b468c6b72792fae55be5ce83140738478205659bf39ba9c8295985a7",
+      "ruleId": "dep-vulnerable",
+      "title": "Quantum-vulnerable dependency: node-forge",
+      "category": "dependency",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "node-forge — Pure-JS implementation of RSA, RSA-OAEP, and X.509 PKI.",
+      "remediation": "ML-KEM-768 (FIPS 203, hybrid X25519MLKEM768) for key exchange/encryption; ML-DSA-65 (FIPS 204) for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "js_forge_rsa_encrypt/package.json",
+        "line": 7,
+        "column": 5,
+        "snippet": "\"node-forge\": \"1.3.1\""
+      }
+    },
+    {
+      "fingerprint": "5e217722d0b8533833d628b73b19846275674f59d7a7c6c696b5bda38bc30c0f",
+      "ruleId": "jose-rsa-oaep",
+      "title": "JOSE RSA key transport RSA-OAEP",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "medium",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "JOSE \"RSA-OAEP\" is classical RSA key transport — harvest-now-decrypt-later exposed.",
+      "remediation": "Track IETF PQC JOSE/COSE; adopt hybrid X25519MLKEM768 KEM-based encryption.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "js_forge_rsa_encrypt/tokenize.js",
+        "line": 8,
+        "column": 47,
+        "snippet": "const encrypted = processorKey.encrypt(pan, 'RSA-OAEP', { md: forge.md.sha256.create() });"
+      }
+    },
+    {
+      "fingerprint": "3b1bb36c7109f411f6115271fce1dff5826ee5a76e61af3b22bd301aeaf571e2",
+      "ruleId": "pem-certificate",
+      "title": "X.509 certificate (PEM)",
+      "category": "certificate",
+      "severity": "low",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": false,
+      "message": "Embedded X.509 certificate; almost certainly signed with classical RSA/ECDSA.",
+      "remediation": "Plan re-issuance with PQC-capable CAs as ML-DSA certificate profiles mature.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "js_keyfile_ec_cert/certs/server.crt",
+        "line": 1,
+        "column": 1,
+        "snippet": "-----BEGIN CERTIFICATE-----"
+      }
+    },
+    {
+      "fingerprint": "b252c7df26a2f94c2b3fe00bc43a1c93c10acf2de03f2524de53849a16f2096d",
+      "ruleId": "node-crypto-keygen",
+      "title": "RSA key generation",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Generates a classical RSA key pair, which is not quantum-safe.",
+      "remediation": "ML-KEM-768 for encryption/KEM; ML-DSA-65 for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "js_rsa_sign_direct/issue.js",
+        "line": 6,
+        "column": 44,
+        "snippet": "const { privateKey, publicKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 3072 });"
+      }
+    },
+    {
+      "fingerprint": "4936a9d6b58757f7231ad131ef9c8c78a1653b5958ad9b7be18eaa8a0973c7bb",
+      "ruleId": "node-crypto-sign-oneshot",
+      "title": "Classical one-shot signature (crypto.sign/verify)",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "medium",
+      "algorithm": "unknown",
+      "hndl": false,
+      "message": "Uses the one-shot crypto.sign/crypto.verify API, typically RSA/ECDSA/EdDSA — forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "js_rsa_sign_direct/issue.js",
+        "line": 13,
+        "column": 21,
+        "snippet": "const signature = crypto.sign('sha256', body, privateKey);"
+      }
+    },
+    {
+      "fingerprint": "71acf12554df8223e7f8b9d3db8dbb0637d9c10808e150a2dedfc3cdb12ab2b4",
+      "ruleId": "jwt-classical-alg",
+      "title": "JWT/JOSE algorithm ES256",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "medium",
+      "algorithm": "ECDSA",
+      "hndl": false,
+      "message": "JWT/JOSE algorithm \"ES256\" is a classical signature, forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204); track IETF PQC JOSE/COSE algorithms",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "js_wrapper_jwt_es256/lib/tokens.js",
+        "line": 8,
+        "column": 86,
+        "snippet": "return jwt.sign({ sub: userId, scope: scopes.join(' ') }, signingKey, { algorithm: 'ES256', expiresIn: '15m' });"
+      }
+    },
+    {
+      "fingerprint": "bc8fdfeedf37dd9ddb2e1102680f1b5bcd57f705e5820e9b761e3ce518301cce",
+      "ruleId": "dep-vulnerable",
+      "title": "Quantum-vulnerable dependency: jsonwebtoken",
+      "category": "dependency",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": false,
+      "message": "jsonwebtoken — JWTs commonly signed with RS256/ES256 (classical RSA/ECDSA).",
+      "remediation": "ML-KEM-768 (FIPS 203, hybrid X25519MLKEM768) for key exchange/encryption; ML-DSA-65 (FIPS 204) for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "js_wrapper_jwt_es256/package.json",
+        "line": 7,
+        "column": 5,
+        "snippet": "\"jsonwebtoken\": \"9.0.2\""
+      }
+    },
+    {
+      "fingerprint": "116835f10af3999b36ce8e22b6ac07227e95ac0889c9b7a08f7040192ee41364",
+      "ruleId": "node-crypto-keygen",
+      "title": "Ed25519 key generation",
+      "category": "signature",
+      "severity": "low",
+      "confidence": "high",
+      "algorithm": "EdDSA",
+      "hndl": false,
+      "message": "Generates a classical Ed25519 key pair, which is not quantum-safe.",
+      "remediation": "ML-DSA-65 (FIPS 204)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "js_wrapper_ts_ed25519/src/crypto/keys.ts",
+        "line": 4,
+        "column": 10,
+        "snippet": "return generateKeyPairSync('ed25519');"
+      }
+    },
+    {
+      "fingerprint": "66e8e71b633dcb05a9ed711c2069ebb6958dec7633fbfffdc761a679befe899b",
+      "ruleId": "node-crypto-sign-oneshot",
+      "title": "Classical one-shot signature (crypto.sign/verify)",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "medium",
+      "algorithm": "unknown",
+      "hndl": false,
+      "message": "Uses the one-shot crypto.sign/crypto.verify API, typically RSA/ECDSA/EdDSA — forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "js_wrapper_ts_ed25519/src/crypto/keys.ts",
+        "line": 8,
+        "column": 10,
+        "snippet": "return sign(null, Buffer.from(entry), privateKey).toString('base64');"
+      }
+    },
+    {
+      "fingerprint": "840b93349c526b6b7f7a6f852d6b0df38becb66189a746e8bc5c87d4abe2f51c",
+      "ruleId": "dep-vulnerable",
+      "title": "Quantum-vulnerable dependency: pyjwt",
+      "category": "dependency",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": false,
+      "message": "pyjwt — JWT signing with classical RS*/ES* algorithms.",
+      "remediation": "ML-KEM-768 (FIPS 203, hybrid X25519MLKEM768) for key exchange/encryption; ML-DSA-65 (FIPS 204) for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "py_config_jwt_alg/requirements.txt",
+        "line": 1,
+        "column": 1,
+        "snippet": "PyJWT[crypto]==2.10.1"
+      }
+    },
+    {
+      "fingerprint": "318f48a3868383af90d3799214f95c93d7614c3d83eabf6ed87a62070df92549",
+      "ruleId": "dep-vulnerable",
+      "title": "Quantum-vulnerable dependency: cryptography",
+      "category": "dependency",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "cryptography — General crypto library exposing classical RSA/EC/DH/DSA (also symmetric/PQC).",
+      "remediation": "ML-KEM-768 (FIPS 203, hybrid X25519MLKEM768) for key exchange/encryption; ML-DSA-65 (FIPS 204) for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "py_dead_legacy_rsa/requirements.txt",
+        "line": 1,
+        "column": 1,
+        "snippet": "cryptography==44.0.0"
+      }
+    },
+    {
+      "fingerprint": "6128715f43ad38229f7beb7cdf4601d47b52970ea4e8b82f010b2c2015ebb7e9",
+      "ruleId": "python-rsa-keygen",
+      "title": "Python RSA key generation",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Generates a classical RSA key pair (Python), which is not quantum-safe.",
+      "remediation": "ML-KEM-768 for encryption/KEM; ML-DSA-65 for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "py_dead_legacy_rsa/tests/test_legacy_compat.py",
+        "line": 6,
+        "column": 11,
+        "snippet": "key = rsa.generate_private_key(public_exponent=65537, key_size=2048)"
+      }
+    },
+    {
+      "fingerprint": "ec31f593585c9404a7b0ded624fb8e75f31a7e21888d1bde000239f1ff015cd6",
+      "ruleId": "python-rsa-encrypt",
+      "title": "Python RSA public-key encryption",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "RSA public-key encryption (OAEP) is broken by Shor's algorithm and exposed to harvest-now-decrypt-later.",
+      "remediation": "ML-KEM-768 for encryption/KEM; ML-DSA-65 for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "py_dead_legacy_rsa/tests/test_legacy_compat.py",
+        "line": 7,
+        "column": 12,
+        "snippet": "oaep = padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None)"
+      }
+    },
+    {
+      "fingerprint": "c8b14dc98e700609e907b6870610cff1dfb97a907f75f91e6c9b8a4fe040367a",
+      "ruleId": "python-ec-keygen",
+      "title": "Python EC key generation",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDH",
+      "hndl": true,
+      "message": "Generates a classical EC key pair (Python). EC keys feed BOTH ECDSA signatures and ECDH key agreement; the ECDH path is harvest-now-decrypt-later exposed.",
+      "remediation": "For key agreement: hybrid X25519MLKEM768 (ML-KEM-768). For signatures: ML-DSA-65 (FIPS 204).",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "py_ecdh_direct/pairing.py",
+        "line": 9,
+        "column": 22,
+        "snippet": "self._priv = ec.generate_private_key(ec.SECP256R1())"
+      }
+    },
+    {
+      "fingerprint": "9bf2d07987757d134dcf2c2905048d5e5a6e82059ec7db0b0c7332a7e873cc82",
+      "ruleId": "python-ecdh",
+      "title": "Python ECDH key agreement",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDH",
+      "hndl": true,
+      "message": "Elliptic-curve Diffie-Hellman key agreement (Python) is broken by Shor's algorithm (harvest-now-decrypt-later).",
+      "remediation": "hybrid X25519MLKEM768 (ML-KEM-768)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "py_ecdh_direct/pairing.py",
+        "line": 19,
+        "column": 38,
+        "snippet": "shared = self._priv.exchange(ec.ECDH(), peer)"
+      }
+    },
+    {
+      "fingerprint": "15982f4247aaae04334940ae9afdc9827d6db63df844344b54a3f269a0c6b717",
+      "ruleId": "dep-vulnerable",
+      "title": "Quantum-vulnerable dependency: cryptography",
+      "category": "dependency",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "cryptography — General crypto library exposing classical RSA/EC/DH/DSA (also symmetric/PQC).",
+      "remediation": "ML-KEM-768 (FIPS 203, hybrid X25519MLKEM768) for key exchange/encryption; ML-DSA-65 (FIPS 204) for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "py_ecdh_direct/requirements.txt",
+        "line": 1,
+        "column": 1,
+        "snippet": "cryptography==44.0.0"
+      }
+    },
+    {
+      "fingerprint": "b9de2ac60dfa9b9e9c1b82962d803cbd7773f1515d22c13890f762031e89b793",
+      "ruleId": "pem-public-key",
+      "title": "Classical public key (PEM)",
+      "category": "certificate",
+      "severity": "low",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": false,
+      "message": "Embedded classical public key (RSA/EC/DSA); its key pair is not quantum-safe — forgeable signatures or classical key exchange.",
+      "remediation": "Re-issue with PQC keys (ML-DSA / ML-KEM) as the ecosystem adopts them.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "py_keyfile_partner_pubkey/keys/partner_pub.pem",
+        "line": 1,
+        "column": 1,
+        "snippet": "-----BEGIN PUBLIC KEY-----"
+      }
+    },
+    {
+      "fingerprint": "ab43b8e92eead78665213c29dd3042f71c7a4e7c4c771e8dd79d07ee8489b8d8",
+      "ruleId": "dep-vulnerable",
+      "title": "Quantum-vulnerable dependency: cryptography",
+      "category": "dependency",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "cryptography — General crypto library exposing classical RSA/EC/DH/DSA (also symmetric/PQC).",
+      "remediation": "ML-KEM-768 (FIPS 203, hybrid X25519MLKEM768) for key exchange/encryption; ML-DSA-65 (FIPS 204) for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "py_neg_aes_hmac/requirements.txt",
+        "line": 1,
+        "column": 1,
+        "snippet": "cryptography==44.0.0"
+      }
+    },
+    {
+      "fingerprint": "cce4737318b4b64af7643c7d896676dd9e62acb222f27123afdbd560ae0c9a80",
+      "ruleId": "dep-vulnerable",
+      "title": "Quantum-vulnerable dependency: cryptography",
+      "category": "dependency",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "cryptography — General crypto library exposing classical RSA/EC/DH/DSA (also symmetric/PQC).",
+      "remediation": "ML-KEM-768 (FIPS 203, hybrid X25519MLKEM768) for key exchange/encryption; ML-DSA-65 (FIPS 204) for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "py_neg_rsa_strings/requirements.txt",
+        "line": 1,
+        "column": 1,
+        "snippet": "cryptography==44.0.0"
+      }
+    },
+    {
+      "fingerprint": "e97b8d4af5d5e06799a8de6fc3b328ef9dfa59f76589c4b9476c1ca648d14071",
+      "ruleId": "dep-vulnerable",
+      "title": "Quantum-vulnerable dependency: pycryptodome",
+      "category": "dependency",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "pycryptodome — RSA / ECC / DSA public-key crypto for Python.",
+      "remediation": "ML-KEM-768 (FIPS 203, hybrid X25519MLKEM768) for key exchange/encryption; ML-DSA-65 (FIPS 204) for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "py_rsa_oaep_pycryptodome/requirements.txt",
+        "line": 1,
+        "column": 1,
+        "snippet": "pycryptodome==3.21.0"
+      }
+    },
+    {
+      "fingerprint": "ef3a4257583fc53c8a18556f59f797308e22c4a0bcfc84cb408c2bf12d7f046f",
+      "ruleId": "python-rsa-encrypt",
+      "title": "Python RSA public-key encryption",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "RSA public-key encryption (OAEP) is broken by Shor's algorithm and exposed to harvest-now-decrypt-later.",
+      "remediation": "ML-KEM-768 for encryption/KEM; ML-DSA-65 for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "py_rsa_oaep_pycryptodome/vault_client.py",
+        "line": 14,
+        "column": 15,
+        "snippet": "wrapped = PKCS1_OAEP.new(vault_key, hashAlgo=SHA256).encrypt(data_key)"
+      }
+    },
+    {
+      "fingerprint": "1930f9c30171c5835437aac38146b81fb6c5e2258eab7f39ee44d7c78cefc557",
+      "ruleId": "python-rsa-keygen",
+      "title": "Python RSA key generation",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Generates a classical RSA key pair (Python), which is not quantum-safe.",
+      "remediation": "ML-KEM-768 for encryption/KEM; ML-DSA-65 for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "py_rsa_sign_direct/release_signer.py",
+        "line": 10,
+        "column": 11,
+        "snippet": "key = rsa.generate_private_key(public_exponent=65537, key_size=3072)"
+      }
+    },
+    {
+      "fingerprint": "d7f92b793fd27513cbc6f794ea7811b55b975ed580273d9babd55c9620bbcc3f",
+      "ruleId": "dep-vulnerable",
+      "title": "Quantum-vulnerable dependency: cryptography",
+      "category": "dependency",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "cryptography — General crypto library exposing classical RSA/EC/DH/DSA (also symmetric/PQC).",
+      "remediation": "ML-KEM-768 (FIPS 203, hybrid X25519MLKEM768) for key exchange/encryption; ML-DSA-65 (FIPS 204) for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "py_rsa_sign_direct/requirements.txt",
+        "line": 1,
+        "column": 1,
+        "snippet": "cryptography==44.0.0"
+      }
+    },
+    {
+      "fingerprint": "4108d7aba8f61f076d60de188a6eebf6f1b9948141d83576886bb8a3c74363e7",
+      "ruleId": "dep-vulnerable",
+      "title": "Quantum-vulnerable dependency: cryptography",
+      "category": "dependency",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "cryptography — General crypto library exposing classical RSA/EC/DH/DSA (also symmetric/PQC).",
+      "remediation": "ML-KEM-768 (FIPS 203, hybrid X25519MLKEM768) for key exchange/encryption; ML-DSA-65 (FIPS 204) for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "py_wrapper_ed25519_signer/requirements.txt",
+        "line": 1,
+        "column": 1,
+        "snippet": "cryptography==44.0.0"
+      }
+    },
+    {
+      "fingerprint": "d29d5a184d4bac48e6820a00e380904717ad8218fd690bf4e6ba09ba7da1829c",
+      "ruleId": "python-rsa-keygen",
+      "title": "Python RSA key generation",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Generates a classical RSA key pair (Python), which is not quantum-safe.",
+      "remediation": "ML-KEM-768 for encryption/KEM; ML-DSA-65 for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "py_wrapper_paramiko_keys/infra/sshkeys.py",
+        "line": 8,
+        "column": 11,
+        "snippet": "key = paramiko.RSAKey.generate(bits=3072)"
+      }
+    },
+    {
+      "fingerprint": "a4613fe568be56763e421c5757a6ed20ed1b71cf52d7ee232050e23cebb8c7e4",
+      "ruleId": "dep-vulnerable",
+      "title": "Quantum-vulnerable dependency: paramiko",
+      "category": "dependency",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "paramiko — SSH client/server with classical RSA/ECDSA/Ed25519/DSA host + user keys.",
+      "remediation": "ML-KEM-768 (FIPS 203, hybrid X25519MLKEM768) for key exchange/encryption; ML-DSA-65 (FIPS 204) for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "py_wrapper_paramiko_keys/requirements.txt",
+        "line": 1,
+        "column": 1,
+        "snippet": "paramiko==3.5.0"
+      }
+    },
+    {
+      "fingerprint": "78a3757d39fbc2e0d1c7cc43e495eb1fb12d58581ce01ae24f46ec7cbca4edec",
+      "ruleId": "dep-vulnerable",
+      "title": "Quantum-vulnerable dependency: ed25519-dalek",
+      "category": "dependency",
+      "severity": "low",
+      "confidence": "high",
+      "algorithm": "EdDSA",
+      "hndl": false,
+      "message": "ed25519-dalek — Ed25519 signatures (modern but classical).",
+      "remediation": "ML-DSA-65 (FIPS 204) for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "rs_dalek/Cargo.toml",
+        "line": 7,
+        "column": 1,
+        "snippet": "ed25519-dalek = { version = \"=2.1.1\", features = [\"rand_core\"] }"
+      }
+    },
+    {
+      "fingerprint": "ab1c821e6e5f149140f6604f54fe06a329eefce02ca5ac4934e2453472f6cf01",
+      "ruleId": "dep-vulnerable",
+      "title": "Quantum-vulnerable dependency: x25519-dalek",
+      "category": "dependency",
+      "severity": "low",
+      "confidence": "high",
+      "algorithm": "X25519",
+      "hndl": true,
+      "message": "x25519-dalek — X25519 key agreement (modern but classical).",
+      "remediation": "ML-KEM-768 (FIPS 203, hybrid X25519MLKEM768) for key exchange/encryption",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "rs_dalek/Cargo.toml",
+        "line": 8,
+        "column": 1,
+        "snippet": "x25519-dalek = \"=2.0.1\""
+      }
+    },
+    {
+      "fingerprint": "73cbbe828e81c71d45ba63275fd8232689fb3284430791348e1ad9b47d84b981",
+      "ruleId": "rust-signingkey-bare",
+      "title": "Rust signature key (unqualified)",
+      "category": "signature",
+      "severity": "medium",
+      "confidence": "medium",
+      "algorithm": "unknown",
+      "hndl": false,
+      "message": "Classical signature key from an unqualified `SigningKey` (ed25519-dalek Ed25519 / k256 ECDSA) — forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "rs_dalek/src/main.rs",
+        "line": 11,
+        "column": 25,
+        "snippet": "Identity { key: SigningKey::generate(&mut OsRng) }"
+      }
+    },
+    {
+      "fingerprint": "251f044abdd429ea3c29f10074c20b9ca1d581648783fd53dad3e04c9918323d",
+      "ruleId": "dep-vulnerable",
+      "title": "Quantum-vulnerable dependency: p256",
+      "category": "dependency",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDSA",
+      "hndl": true,
+      "message": "p256 — NIST P-256 ECDSA signatures and ECDH key agreement.",
+      "remediation": "ML-KEM-768 (FIPS 203, hybrid X25519MLKEM768) for key exchange/encryption; ML-DSA-65 (FIPS 204) for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "rs_dead/Cargo.toml",
+        "line": 10,
+        "column": 1,
+        "snippet": "p256 = { version = \"=0.13.2\", features = [\"ecdsa\"] }"
+      }
+    },
+    {
+      "fingerprint": "6472c3f88321446b1323cddc66469edb3c2148c71f8d24e63e37448b8ab17b64",
+      "ruleId": "rust-signingkey-bare",
+      "title": "Rust signature key (unqualified)",
+      "category": "signature",
+      "severity": "medium",
+      "confidence": "medium",
+      "algorithm": "unknown",
+      "hndl": false,
+      "message": "Classical signature key from an unqualified `SigningKey` (ed25519-dalek Ed25519 / k256 ECDSA) — forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "rs_dead/src/lib.rs",
+        "line": 24,
+        "column": 19,
+        "snippet": "let key = SigningKey::random(&mut OsRng);"
+      }
+    },
+    {
+      "fingerprint": "44567a47d94579e603147d933fda9671d5a52d5e6633bef8bfb7b779f109642e",
+      "ruleId": "pem-certificate",
+      "title": "X.509 certificate (PEM)",
+      "category": "certificate",
+      "severity": "low",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": false,
+      "message": "Embedded X.509 certificate; almost certainly signed with classical RSA/ECDSA.",
+      "remediation": "Plan re-issuance with PQC-capable CAs as ML-DSA certificate profiles mature.",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "rs_keyfile/keys/ca_rsa.crt",
+        "line": 1,
+        "column": 1,
+        "snippet": "-----BEGIN CERTIFICATE-----"
+      }
+    },
+    {
+      "fingerprint": "c554a5c9eec1a34c6f60a2cb0578acf1e1cdf31446cbf1eb32bb5f947ef0a18b",
+      "ruleId": "pem-pkcs8-private-key",
+      "title": "Private key (PKCS#8 PEM)",
+      "category": "certificate",
+      "severity": "critical",
+      "confidence": "high",
+      "algorithm": "unknown",
+      "hndl": true,
+      "message": "Embedded PKCS#8 private key; likely classical RSA/EC, not quantum-safe.",
+      "remediation": "Migrate to PQC keys and remove embedded private keys from source.",
+      "cwe": "CWE-798",
+      "location": {
+        "file": "rs_keyfile/keys/client_ed25519.pem",
+        "line": 1,
+        "column": 1
+      }
+    },
+    {
+      "fingerprint": "ee34fdccc16ae71347de57722b9bade48434e7e88318b001c1a8c09f6ec68de6",
+      "ruleId": "dep-vulnerable",
+      "title": "Quantum-vulnerable dependency: p256",
+      "category": "dependency",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDSA",
+      "hndl": true,
+      "message": "p256 — NIST P-256 ECDSA signatures and ECDH key agreement.",
+      "remediation": "ML-KEM-768 (FIPS 203, hybrid X25519MLKEM768) for key exchange/encryption; ML-DSA-65 (FIPS 204) for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "rs_p256/Cargo.toml",
+        "line": 7,
+        "column": 1,
+        "snippet": "p256 = { version = \"=0.13.2\", features = [\"ecdsa\", \"ecdh\"] }"
+      }
+    },
+    {
+      "fingerprint": "9a0fd5626794ba2c1f40ef2520f2651ac0eb753076876a716ccf626a041f6f53",
+      "ruleId": "rust-ecdh",
+      "title": "Rust ECDH key agreement",
+      "category": "key-exchange",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDH",
+      "hndl": true,
+      "message": "Elliptic-curve Diffie-Hellman (Rust) is broken by Shor's algorithm (harvest-now-decrypt-later).",
+      "remediation": "hybrid X25519MLKEM768 (ML-KEM-768)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "rs_p256/src/main.rs",
+        "line": 1,
+        "column": 11,
+        "snippet": "use p256::ecdh::EphemeralSecret;"
+      }
+    },
+    {
+      "fingerprint": "e1d81c0dafd2946e524bb0092c47905d3afdddc753948e1814cfb402860ffe74",
+      "ruleId": "rust-signingkey-bare",
+      "title": "Rust signature key (unqualified)",
+      "category": "signature",
+      "severity": "medium",
+      "confidence": "medium",
+      "algorithm": "unknown",
+      "hndl": false,
+      "message": "Classical signature key from an unqualified `SigningKey` (ed25519-dalek Ed25519 / k256 ECDSA) — forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "rs_p256/src/main.rs",
+        "line": 8,
+        "column": 23,
+        "snippet": "let signing_key = SigningKey::random(&mut OsRng);"
+      }
+    },
+    {
+      "fingerprint": "740e1ec2f5fab6162234d325812a622802d5c473dd1c97151a2b8b4d635ce8bb",
+      "ruleId": "dep-vulnerable",
+      "title": "Quantum-vulnerable dependency: ring",
+      "category": "dependency",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "ring — RSA / ECDSA / Ed25519 / ECDH primitives.",
+      "remediation": "ML-KEM-768 (FIPS 203, hybrid X25519MLKEM768) for key exchange/encryption; ML-DSA-65 (FIPS 204) for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "rs_ring_wrapper/Cargo.toml",
+        "line": 7,
+        "column": 1,
+        "snippet": "ring = \"=0.17.8\""
+      }
+    },
+    {
+      "fingerprint": "8766d14c8a16e483a2a90058d01c9f1a2363b7880c202ef9284341b738d83589",
+      "ruleId": "rust-ring-x25519",
+      "title": "Rust ring X25519 key agreement",
+      "category": "key-exchange",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "X25519",
+      "hndl": true,
+      "message": "X25519 key agreement via ring (Rust) is modern but still classical — harvest-now-decrypt-later.",
+      "remediation": "hybrid X25519MLKEM768 (ML-KEM-768)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "rs_ring_wrapper/src/main.rs",
+        "line": 14,
+        "column": 60,
+        "snippet": "let my_key = agreement::EphemeralPrivateKey::generate(&agreement::X25519, &rng).unwrap();"
+      }
+    },
+    {
+      "fingerprint": "818c97d2777717682167f327fdae7f153ae2444ee2e285e4d8744dd4419a9ac5",
+      "ruleId": "rust-ring-x25519",
+      "title": "Rust ring X25519 key agreement",
+      "category": "key-exchange",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "X25519",
+      "hndl": true,
+      "message": "X25519 key agreement via ring (Rust) is modern but still classical — harvest-now-decrypt-later.",
+      "remediation": "hybrid X25519MLKEM768 (ML-KEM-768)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "rs_ring_wrapper/src/main.rs",
+        "line": 15,
+        "column": 62,
+        "snippet": "let peer_key = agreement::EphemeralPrivateKey::generate(&agreement::X25519, &rng).unwrap();"
+      }
+    },
+    {
+      "fingerprint": "7be3716c52dbbe7fdf9efdbbfe9e28f1c462cc1ac212de53ff1381c161093764",
+      "ruleId": "rust-ring-x25519",
+      "title": "Rust ring X25519 key agreement",
+      "category": "key-exchange",
+      "severity": "medium",
+      "confidence": "high",
+      "algorithm": "X25519",
+      "hndl": true,
+      "message": "X25519 key agreement via ring (Rust) is modern but still classical — harvest-now-decrypt-later.",
+      "remediation": "hybrid X25519MLKEM768 (ML-KEM-768)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "rs_ring_wrapper/src/main.rs",
+        "line": 16,
+        "column": 58,
+        "snippet": "let peer_public = agreement::UnparsedPublicKey::new(&agreement::X25519, peer_key.compute_public_key().unwrap());"
+      }
+    },
+    {
+      "fingerprint": "c90b01a467a1dd2df54d2f2b70b813e9fa758ff3750a14201cfe72acf2770cd1",
+      "ruleId": "rust-ecdsa",
+      "title": "Rust ECDSA signature",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDSA",
+      "hndl": false,
+      "message": "Classical ECDSA signing (Rust) is forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "rs_ring_wrapper/src/signer.rs",
+        "line": 12,
+        "column": 21,
+        "snippet": "let pkcs8 = EcdsaKeyPair::generate_pkcs8(alg, &rng).expect(\"key generation failed\");"
+      }
+    },
+    {
+      "fingerprint": "d0cec548e9abc2fbee7e3e9b506d9fc18a4cc44e1078e55f24e22f496ad09978",
+      "ruleId": "rust-ecdsa",
+      "title": "Rust ECDSA signature",
+      "category": "signature",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "ECDSA",
+      "hndl": false,
+      "message": "Classical ECDSA signing (Rust) is forgeable by a quantum attacker.",
+      "remediation": "ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205)",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "rs_ring_wrapper/src/signer.rs",
+        "line": 13,
+        "column": 19,
+        "snippet": "let key = EcdsaKeyPair::from_pkcs8(alg, pkcs8.as_ref(), &rng).expect(\"bad pkcs8\");"
+      }
+    },
+    {
+      "fingerprint": "661db95269a92ef85b702363867cb3431dc8056c4fbc79857e4052537852c9c7",
+      "ruleId": "dep-vulnerable",
+      "title": "Quantum-vulnerable dependency: rsa",
+      "category": "dependency",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "rsa — Pure-Rust RSA encryption and signing.",
+      "remediation": "ML-KEM-768 (FIPS 203, hybrid X25519MLKEM768) for key exchange/encryption; ML-DSA-65 (FIPS 204) for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "rs_rsa_direct/Cargo.toml",
+        "line": 7,
+        "column": 1,
+        "snippet": "rsa = \"=0.9.6\""
+      }
+    },
+    {
+      "fingerprint": "3740cc096203fc5fab9d3833e1eacab5aac7cc2be7c28ceca6727d8983a214ec",
+      "ruleId": "rust-rsa",
+      "title": "Rust RSA key/usage",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Classical RSA (Rust) is not quantum-safe and RSA encryption is HNDL-exposed.",
+      "remediation": "ML-KEM-768 for encryption/KEM; ML-DSA-65 for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "rs_rsa_direct/src/main.rs",
+        "line": 6,
+        "column": 23,
+        "snippet": "let private_key = RsaPrivateKey::new(&mut rng, 2048).expect(\"key generation failed\");"
+      }
+    },
+    {
+      "fingerprint": "38257307543e3b84517b7b0f0606a135eb25ed7a247651dcad359168e0c3e7b1",
+      "ruleId": "rust-rsa",
+      "title": "Rust RSA key/usage",
+      "category": "kem",
+      "severity": "high",
+      "confidence": "high",
+      "algorithm": "RSA",
+      "hndl": true,
+      "message": "Classical RSA (Rust) is not quantum-safe and RSA encryption is HNDL-exposed.",
+      "remediation": "ML-KEM-768 for encryption/KEM; ML-DSA-65 for signatures",
+      "cwe": "CWE-327",
+      "location": {
+        "file": "rs_rsa_direct/src/main.rs",
+        "line": 7,
+        "column": 22,
+        "snippet": "let public_key = RsaPublicKey::from(&private_key);"
+      }
+    }
+  ]
+}

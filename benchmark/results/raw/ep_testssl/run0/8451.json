@@ -1,0 +1,21 @@
+{
+          "clientProblem1" : [
+                            {
+                                "id"           : "engine_problem",
+                                "severity"     : "WARN",
+                                "finding"      : "No engine or GOST support via engine with your /usr/bin/openssl"
+                           }
+          ],
+          "Invocation"  : "testssl.sh --quiet --fs -S --jsonfile-pretty /out/8451.json host.docker.internal:8451",
+          "at"          : "540c58cbf4f7:/usr/bin/openssl",
+          "version"     : "3.2.5 ",
+          "openssl"     : "OpenSSL 3.5.9 from Wed Sep 30 07:09:33 2026",
+          "startTime"   : "1796563962",
+          "scanResult"  : [
+                            {
+                                "id"           : "optimal_proto",
+                                "severity"     : "WARN",
+                                "finding"      : "192.168.65.254:8451 doesn't seem to be a TLS/SSL enabled server."
+                           }          ],
+                    "scanTime"  : "Scan interrupted"
+}

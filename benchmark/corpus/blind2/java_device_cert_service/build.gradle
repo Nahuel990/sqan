@@ -1,0 +1,12 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+repositories { mavenCentral() }
+
+dependencies {
+    implementation 'org.bouncycastle:bcpkix-jdk18on:1.79'
+}
+
+application { mainClass = 'com.example.devices.Main' }

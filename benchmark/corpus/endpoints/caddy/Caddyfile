@@ -1,0 +1,8 @@
+{
+	auto_https off
+	admin off
+}
+https://:8451 {
+	tls /keys/ecdsa.crt /keys/ecdsa.key
+	respond "caddy-default" 200
+}

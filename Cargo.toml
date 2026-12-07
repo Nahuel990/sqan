@@ -1,0 +1,32 @@
+[package]
+name = "sqan"
+version = "0.4.2"
+edition = "2021"
+rust-version = "1.100"
+license-file = "LICENSE.md"
+description = "Post-quantum cryptographic discovery and assessment: finds RSA, DSA, DH, ECDH/ECDSA and EdDSA/X25519 in source code, configs, key files and infrastructure-as-code"
+repository = "https://github.com/Nahuel990/sqan"
+readme = "README.md"
+exclude = ["benchmark/", "assets/", ".github/"]
+keywords = ["post-quantum", "cryptography", "security", "sarif", "cbom"]
+categories = ["command-line-utilities", "cryptography", "development-tools"]
+publish = false
+
+[[bin]]
+name = "sqan"
+path = "src/main.rs"
+
+[lib]
+name = "sqan"
+path = "src/lib.rs"
+
+[dependencies]
+regex = { version = "1", default-features = false, features = ["std", "perf", "unicode-case"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "unwind"

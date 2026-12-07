@@ -1,0 +1,15 @@
+{{- if .Values.tls.enabled }}
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ include "web.fullname" . }}
+  labels:
+    {{- include "web.labels" . | nindent 4 }}
+spec:
+  secretName: web-tls
+  privateKey:
+    algorithm: {{ .Values.tls.algorithm }}
+    size: {{ .Values.tls.size }}
+  issuerRef:
+    name: letsencrypt
+{{- end }}

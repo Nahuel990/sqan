@@ -1,0 +1,8 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: internal
+spec:
+  secretName: internal-tls
+  privateKey:
+    algorithm: {{ .Values.internal.algorithm | default "ECDSA" | quote }}

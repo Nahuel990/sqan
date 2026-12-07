@@ -1,0 +1,122 @@
+{
+  "application": {
+    "name": "blind_iac",
+    "type": "application"
+  },
+  "components": [
+    {
+      "algorithm": "RSA",
+      "confidence": "MEDIUM",
+      "name": "RSA unknown",
+      "provenance": [
+        "QG-64e2fc5cc6afd7c031dd",
+        "structured-config"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "24_k8s_cert_manager/certificates.yaml",
+        "span": {
+          "end_column": 18,
+          "end_line": 45,
+          "start_column": 0,
+          "start_line": 45
+        }
+      },
+      "type": "protocol-configuration"
+    },
+    {
+      "algorithm": "ECDSA",
+      "confidence": "MEDIUM",
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-a865c7a0bd45d01c8c4f",
+        "structured-config"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "24_k8s_cert_manager/certificates.yaml",
+        "span": {
+          "end_column": 20,
+          "end_line": 14,
+          "start_column": 0,
+          "start_line": 14
+        }
+      },
+      "type": "signing-workflow"
+    },
+    {
+      "algorithm": "ECDSA",
+      "confidence": "MEDIUM",
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-594f7c13ea6aed598311",
+        "structured-config"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "26_helm_status_page/values.yaml",
+        "span": {
+          "end_column": 18,
+          "end_line": 3,
+          "start_column": 0,
+          "start_line": 3
+        }
+      },
+      "type": "signing-workflow"
+    },
+    {
+      "algorithm": "ECDSA",
+      "confidence": "LOW",
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-9b041bd9df289505a6b8",
+        "experimental-text"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "40_pulumi_ts_aws/index.ts",
+        "span": {
+          "end_column": 21,
+          "end_line": 20,
+          "start_column": 16,
+          "start_line": 20
+        }
+      },
+      "type": "signing-workflow"
+    },
+    {
+      "algorithm": "EdDSA",
+      "confidence": "MEDIUM",
+      "name": "EdDSA signature",
+      "provenance": [
+        "QG-9bcb7c951ed99dbcadc5",
+        "structured-config"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "24_k8s_cert_manager/certificates.yaml",
+        "span": {
+          "end_column": 22,
+          "end_line": 30,
+          "start_column": 0,
+          "start_line": 30
+        }
+      },
+      "type": "signing-workflow"
+    }
+  ],
+  "content_sha256": "9350d831e91e717033b340a9571901c9c827a4f0635100f153ae7e238d00f917",
+  "cyclonedx_compatibility": "not-claimed",
+  "dependencies": [],
+  "format": "QuantumGuard-CBOM",
+  "producer": {
+    "name": "PQCensus",
+    "version": "0.1.0"
+  },
+  "schema_version": 1
+}

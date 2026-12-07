@@ -1,0 +1,6 @@
+Port 22
+HostKey /keys/ssh_host_ed25519_key
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+KexAlgorithms curve25519-sha256

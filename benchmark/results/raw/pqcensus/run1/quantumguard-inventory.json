@@ -1,0 +1,2283 @@
+{
+  "assets": [
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-31886558d095244b44c7",
+      "asset_type": "algorithm-use",
+      "confidence": "LOW",
+      "dependency": "cryptography",
+      "name": "ECDSA unknown",
+      "provenance": [
+        "QG-c1c4aa66a0bb69ee6b05",
+        "python-ast"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "py_ecdh_direct/pairing.py",
+        "span": {
+          "end_column": 74,
+          "end_line": 18,
+          "start_column": 60,
+          "start_line": 18
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-6ab923f1946453bf02e7",
+      "asset_type": "algorithm-use",
+      "confidence": "LOW",
+      "dependency": "cryptography",
+      "name": "ECDSA unknown",
+      "provenance": [
+        "QG-83eb460fadfe5139985d",
+        "python-ast"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "py_ecdh_direct/pairing.py",
+        "span": {
+          "end_column": 59,
+          "end_line": 9,
+          "start_column": 45,
+          "start_line": 9
+        }
+      }
+    },
+    {
+      "algorithm": "HMAC",
+      "asset_id": "QGA-ea5faa9db77b7e7cb6b2",
+      "asset_type": "algorithm-use",
+      "confidence": "HIGH",
+      "dependency": null,
+      "name": "HMAC mac",
+      "provenance": [
+        "QG-a04e2e71b4f5cbf722ec",
+        "python-ast"
+      ],
+      "purpose": "MAC",
+      "quantum_status": "not-shor-target",
+      "source": {
+        "path": "py_neg_aes_hmac/session_cookie.py",
+        "span": {
+          "end_column": 55,
+          "end_line": 15,
+          "start_column": 10,
+          "start_line": 15
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-0e52c5506aaad7f4b25e",
+      "asset_type": "algorithm-use",
+      "confidence": "HIGH",
+      "dependency": "pycryptodome",
+      "name": "RSA encryption",
+      "provenance": [
+        "QG-8ea090908ebb0b3e6812",
+        "python-ast"
+      ],
+      "purpose": "ENCRYPTION",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "py_rsa_oaep_pycryptodome/vault_client.py",
+        "span": {
+          "end_column": 56,
+          "end_line": 14,
+          "start_column": 14,
+          "start_line": 14
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-dc770349b726395ba292",
+      "asset_type": "algorithm-use",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "RSA encryption",
+      "provenance": [
+        "QG-451508b17b1ec63bc999",
+        "python-ast"
+      ],
+      "purpose": "ENCRYPTION",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "py_dead_legacy_rsa/tests/test_legacy_compat.py",
+        "span": {
+          "end_column": 97,
+          "end_line": 7,
+          "start_column": 11,
+          "start_line": 7
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-0d845101d420f32e4b01",
+      "asset_type": "algorithm-use",
+      "confidence": "MEDIUM",
+      "dependency": "cryptography",
+      "name": "RSA unknown",
+      "provenance": [
+        "QG-63bc9a1b75ed5a0c0cd0",
+        "python-ast"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "py_dead_legacy_rsa/tests/test_legacy_compat.py",
+        "span": {
+          "end_column": 72,
+          "end_line": 6,
+          "start_column": 10,
+          "start_line": 6
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-153d89c0595b1577060e",
+      "asset_type": "algorithm-use",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "RSA unknown",
+      "provenance": [
+        "QG-3d03b9dbe3e517808fec",
+        "experimental-text"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "java_jwt_jjwt/src/main/java/com/acme/auth/JwtIssuer.java",
+        "span": {
+          "end_column": 62,
+          "end_line": 19,
+          "start_column": 57,
+          "start_line": 19
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-265f76c18fa23cfead09",
+      "asset_type": "algorithm-use",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "RSA unknown",
+      "provenance": [
+        "QG-ca4882ba647e568933d0",
+        "experimental-text"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "c_legacy_rsa/legacy_wrap.c",
+        "span": {
+          "end_column": 22,
+          "end_line": 4,
+          "start_column": 18,
+          "start_line": 4
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-345fd5181867ac5b64dd",
+      "asset_type": "algorithm-use",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "RSA unknown",
+      "provenance": [
+        "QG-a7a7859dea26bcbaea83",
+        "experimental-text"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_dead_test_rsa/legacy_test.go",
+        "span": {
+          "end_column": 18,
+          "end_line": 19,
+          "start_column": 14,
+          "start_line": 19
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-4a7a95cffc25b3096cbf",
+      "asset_type": "algorithm-use",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "RSA unknown",
+      "provenance": [
+        "QG-6aadcd0f0ae7d1d6b757",
+        "experimental-text"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_wrapper_jwt_rs256/auth/token.go",
+        "span": {
+          "end_column": 10,
+          "end_line": 11,
+          "start_column": 6,
+          "start_line": 11
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-4e1818e96a3930704fde",
+      "asset_type": "algorithm-use",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "RSA unknown",
+      "provenance": [
+        "QG-e6b195ec75dc20b34cd4",
+        "experimental-text"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "java_jwt_jjwt/src/main/java/com/acme/auth/JwtIssuer.java",
+        "span": {
+          "end_column": 50,
+          "end_line": 11,
+          "start_column": 45,
+          "start_line": 11
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-5e12b1d5759ff3bef65c",
+      "asset_type": "algorithm-use",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "RSA unknown",
+      "provenance": [
+        "QG-3b77146969d479e01fef",
+        "experimental-text"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_rsa_sign_direct/main.go",
+        "span": {
+          "end_column": 17,
+          "end_line": 14,
+          "start_column": 13,
+          "start_line": 14
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-63ea9feec271b69d4fee",
+      "asset_type": "algorithm-use",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "RSA unknown",
+      "provenance": [
+        "QG-7fdf3ec779e038af266c",
+        "experimental-text"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "c_evp_rsa_keygen/keygen.c",
+        "span": {
+          "end_column": 22,
+          "end_line": 4,
+          "start_column": 18,
+          "start_line": 4
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-6ce17e40d9f49f65e90d",
+      "asset_type": "algorithm-use",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "RSA unknown",
+      "provenance": [
+        "QG-ecc0c5f6f9af8b420bce",
+        "experimental-text"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_dead_test_rsa/legacy_test.go",
+        "span": {
+          "end_column": 15,
+          "end_line": 11,
+          "start_column": 11,
+          "start_line": 11
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-8dfb03f81900a878e393",
+      "asset_type": "algorithm-use",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "RSA unknown",
+      "provenance": [
+        "QG-af29b2fe0aed3a07740c",
+        "experimental-text"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_dead_test_rsa/legacy_test.go",
+        "span": {
+          "end_column": 16,
+          "end_line": 15,
+          "start_column": 12,
+          "start_line": 15
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-970f129f2a6e1720d536",
+      "asset_type": "algorithm-use",
+      "confidence": "MEDIUM",
+      "dependency": "cryptography",
+      "name": "RSA unknown",
+      "provenance": [
+        "QG-7e796e6d79538b61406f",
+        "python-ast"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "py_rsa_sign_direct/release_signer.py",
+        "span": {
+          "end_column": 72,
+          "end_line": 10,
+          "start_column": 10,
+          "start_line": 10
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-d9f7aeac7c3ebc8d84f0",
+      "asset_type": "algorithm-use",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "RSA unknown",
+      "provenance": [
+        "QG-d8f507528cb7973138fe",
+        "experimental-text"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_rsa_sign_direct/main.go",
+        "span": {
+          "end_column": 17,
+          "end_line": 23,
+          "start_column": 13,
+          "start_line": 23
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-e226847a9a7d1a0455f6",
+      "asset_type": "algorithm-use",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "RSA unknown",
+      "provenance": [
+        "QG-7c7f1a921ca25ac974bb",
+        "experimental-text"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "java_jca_rsa_oaep/src/main/java/com/acme/vault/KeyWrapper.java",
+        "span": {
+          "end_column": 48,
+          "end_line": 24,
+          "start_column": 44,
+          "start_line": 24
+        }
+      }
+    },
+    {
+      "algorithm": "SHA-2/SHA-3",
+      "asset_id": "QGA-3482855e97ee06e419c4",
+      "asset_type": "algorithm-use",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "SHA-2/SHA-3 hashing",
+      "provenance": [
+        "QG-185229922214e0f9ea65",
+        "python-ast"
+      ],
+      "purpose": "HASHING",
+      "quantum_status": "not-shor-target",
+      "source": {
+        "path": "py_rsa_sign_direct/release_signer.py",
+        "span": {
+          "end_column": 54,
+          "end_line": 23,
+          "start_column": 39,
+          "start_line": 23
+        }
+      }
+    },
+    {
+      "algorithm": "SHA-2/SHA-3",
+      "asset_id": "QGA-9b9b4d8031062db046e8",
+      "asset_type": "algorithm-use",
+      "confidence": "HIGH",
+      "dependency": null,
+      "name": "SHA-2/SHA-3 hashing",
+      "provenance": [
+        "QG-0cebdfb6d870db9fec76",
+        "python-ast"
+      ],
+      "purpose": "HASHING",
+      "quantum_status": "not-shor-target",
+      "source": {
+        "path": "py_neg_aes_hmac/session_cookie.py",
+        "span": {
+          "end_column": 71,
+          "end_line": 8,
+          "start_column": 10,
+          "start_line": 8
+        }
+      }
+    },
+    {
+      "algorithm": "SHA-2/SHA-3",
+      "asset_id": "QGA-a46170542a9c91003a2c",
+      "asset_type": "algorithm-use",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "SHA-2/SHA-3 hashing",
+      "provenance": [
+        "QG-01f4d8934845bed389b0",
+        "python-ast"
+      ],
+      "purpose": "HASHING",
+      "quantum_status": "not-shor-target",
+      "source": {
+        "path": "py_dead_legacy_rsa/tests/test_legacy_compat.py",
+        "span": {
+          "end_column": 84,
+          "end_line": 7,
+          "start_column": 69,
+          "start_line": 7
+        }
+      }
+    },
+    {
+      "algorithm": "SHA-2/SHA-3",
+      "asset_id": "QGA-baa8b57e8e8b754c0e77",
+      "asset_type": "algorithm-use",
+      "confidence": "HIGH",
+      "dependency": null,
+      "name": "SHA-2/SHA-3 hashing",
+      "provenance": [
+        "QG-5fb5bd772bbfe3ab391e",
+        "python-ast"
+      ],
+      "purpose": "HASHING",
+      "quantum_status": "not-shor-target",
+      "source": {
+        "path": "py_neg_aes_hmac/session_cookie.py",
+        "span": {
+          "end_column": 71,
+          "end_line": 9,
+          "start_column": 10,
+          "start_line": 9
+        }
+      }
+    },
+    {
+      "algorithm": "SHA-2/SHA-3",
+      "asset_id": "QGA-bd70d075a174e9658a63",
+      "asset_type": "algorithm-use",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "SHA-2/SHA-3 hashing",
+      "provenance": [
+        "QG-7bca87fb186d5ba1e7de",
+        "python-ast"
+      ],
+      "purpose": "HASHING",
+      "quantum_status": "not-shor-target",
+      "source": {
+        "path": "py_ecdh_direct/pairing.py",
+        "span": {
+          "end_column": 45,
+          "end_line": 20,
+          "start_column": 30,
+          "start_line": 20
+        }
+      }
+    },
+    {
+      "algorithm": "SHA-2/SHA-3",
+      "asset_id": "QGA-e676742c19630974a27c",
+      "asset_type": "algorithm-use",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "SHA-2/SHA-3 hashing",
+      "provenance": [
+        "QG-1f99b3741a5a0e4548da",
+        "python-ast"
+      ],
+      "purpose": "HASHING",
+      "quantum_status": "not-shor-target",
+      "source": {
+        "path": "py_rsa_sign_direct/release_signer.py",
+        "span": {
+          "end_column": 46,
+          "end_line": 24,
+          "start_column": 31,
+          "start_line": 24
+        }
+      }
+    },
+    {
+      "algorithm": "SHA-2/SHA-3",
+      "asset_id": "QGA-00cd2fdd5069c4f771b5",
+      "asset_type": "algorithm-use",
+      "confidence": "MEDIUM",
+      "dependency": "cryptography",
+      "name": "SHA-2/SHA-3 kdf",
+      "provenance": [
+        "QG-e520d5684e958a0c2d42",
+        "python-ast"
+      ],
+      "purpose": "KDF",
+      "quantum_status": "not-shor-target",
+      "source": {
+        "path": "py_ecdh_direct/pairing.py",
+        "span": {
+          "end_column": 88,
+          "end_line": 20,
+          "start_column": 15,
+          "start_line": 20
+        }
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-b09eaf2b1a69d0d3f0bc",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "OpenSSL",
+      "name": "OpenSSL",
+      "provenance": [
+        "dependency:c_legacy_rsa/CMakeLists.txt"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "c_legacy_rsa/CMakeLists.txt"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-ddbd4a7c2d1b9fbf43e0",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "OpenSSL",
+      "name": "OpenSSL",
+      "provenance": [
+        "dependency:c_evp_ec_sign/CMakeLists.txt"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "c_evp_ec_sign/CMakeLists.txt"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-e75305812cee41678cf8",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "PyJWT",
+      "name": "PyJWT",
+      "provenance": [
+        "dependency:py_config_jwt_alg/requirements.txt"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "py_config_jwt_alg/requirements.txt"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-2b67e298924df56244e7",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "cryptography",
+      "provenance": [
+        "dependency:py_neg_rsa_strings/requirements.txt"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "py_neg_rsa_strings/requirements.txt"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-3186598ac51099e92a2c",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "cryptography",
+      "provenance": [
+        "dependency:py_wrapper_ed25519_signer/requirements.txt"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "py_wrapper_ed25519_signer/requirements.txt"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-7f83ead38ae64febdc81",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "cryptography",
+      "provenance": [
+        "dependency:py_ecdh_direct/requirements.txt"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "py_ecdh_direct/requirements.txt"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-acd07116980c0ad4b2c0",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "cryptography",
+      "provenance": [
+        "dependency:py_rsa_sign_direct/requirements.txt"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "py_rsa_sign_direct/requirements.txt"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-b8a6d0e5a4eef1ce94b6",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "cryptography",
+      "provenance": [
+        "dependency:py_dead_legacy_rsa/requirements.txt"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "py_dead_legacy_rsa/requirements.txt"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-e2f899e71479036bc256",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "cryptography",
+      "provenance": [
+        "dependency:py_neg_aes_hmac/requirements.txt"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "py_neg_aes_hmac/requirements.txt"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-cb0efb5fe39381fc2f6f",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "io.jsonwebtoken:jjwt-api",
+      "name": "io.jsonwebtoken:jjwt-api",
+      "provenance": [
+        "dependency:java_jwt_jjwt/pom.xml"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "java_jwt_jjwt/pom.xml"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-d08f74f32f6eabe2d001",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "io.jsonwebtoken:jjwt-impl",
+      "name": "io.jsonwebtoken:jjwt-impl",
+      "provenance": [
+        "dependency:java_jwt_jjwt/pom.xml"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "java_jwt_jjwt/pom.xml"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-0c74f8dfea2d4f394f92",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "io.jsonwebtoken:jjwt-jackson",
+      "name": "io.jsonwebtoken:jjwt-jackson",
+      "provenance": [
+        "dependency:java_jwt_jjwt/pom.xml"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "java_jwt_jjwt/pom.xml"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-07ed9cb2d668e73cb94e",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "jsonwebtoken",
+      "name": "jsonwebtoken",
+      "provenance": [
+        "dependency:js_wrapper_jwt_es256/package.json"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "js_wrapper_jwt_es256/package.json"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-b66612c462477bbbd320",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "node-forge",
+      "name": "node-forge",
+      "provenance": [
+        "dependency:js_forge_rsa_encrypt/package.json"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "js_forge_rsa_encrypt/package.json"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-3773b034807a0a44abc4",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "org.bouncycastle:bcprov-jdk18on",
+      "name": "org.bouncycastle:bcprov-jdk18on",
+      "provenance": [
+        "dependency:java_bc_ed25519/pom.xml"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "java_bc_ed25519/pom.xml"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-8755dc43439a8e5984c4",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "pycryptodome",
+      "name": "pycryptodome",
+      "provenance": [
+        "dependency:py_rsa_oaep_pycryptodome/requirements.txt"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "py_rsa_oaep_pycryptodome/requirements.txt"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-50a500fc2dc71e73275d",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "ring",
+      "name": "ring",
+      "provenance": [
+        "dependency:rs_ring_wrapper/Cargo.toml"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "rs_ring_wrapper/Cargo.toml"
+      }
+    },
+    {
+      "algorithm": null,
+      "asset_id": "QGA-99e2a1e247b7d3d131b6",
+      "asset_type": "crypto-library",
+      "confidence": "HIGH",
+      "dependency": "rustls",
+      "name": "rustls",
+      "provenance": [
+        "dependency:rs_rustls_runtime/Cargo.toml"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "unknown",
+      "source": {
+        "path": "rs_rustls_runtime/Cargo.toml"
+      }
+    },
+    {
+      "algorithm": "ECDH",
+      "asset_id": "QGA-3cf6fb0c558592b36c3f",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "ECDH key_establishment",
+      "provenance": [
+        "QG-850a4d8595d7e551f75c",
+        "python-ast"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "py_ecdh_direct/pairing.py",
+        "span": {
+          "end_column": 46,
+          "end_line": 19,
+          "start_column": 37,
+          "start_line": 19
+        }
+      }
+    },
+    {
+      "algorithm": "ML-KEM",
+      "asset_id": "QGA-10f5b4bad997db14fb30",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ML-KEM key_establishment",
+      "provenance": [
+        "QG-7fa2ec8898c7bf8e96ae",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "pqc-standard",
+      "source": {
+        "path": "rs_negative_mlkem/src/main.rs",
+        "span": {
+          "end_column": 10,
+          "end_line": 3,
+          "start_column": 4,
+          "start_line": 3
+        }
+      }
+    },
+    {
+      "algorithm": "ML-KEM",
+      "asset_id": "QGA-1ad68d4e39cef379c8fd",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ML-KEM key_establishment",
+      "provenance": [
+        "QG-84407a5fc902d81daa36",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "pqc-standard",
+      "source": {
+        "path": "c_negative_mlkem/pq_wrap.c",
+        "span": {
+          "end_column": 61,
+          "end_line": 12,
+          "start_column": 55,
+          "start_line": 12
+        }
+      }
+    },
+    {
+      "algorithm": "ML-KEM",
+      "asset_id": "QGA-210b948c356aa79c5040",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ML-KEM key_establishment",
+      "provenance": [
+        "QG-fe8466250d8c4e5d3699",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "pqc-standard",
+      "source": {
+        "path": "java_negative_pq/src/main/java/com/acme/pq/PqChannel.java",
+        "span": {
+          "end_column": 41,
+          "end_line": 23,
+          "start_column": 35,
+          "start_line": 23
+        }
+      }
+    },
+    {
+      "algorithm": "ML-KEM",
+      "asset_id": "QGA-26857f99ff60748cbc3f",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ML-KEM key_establishment",
+      "provenance": [
+        "QG-ecdaaf7878ed34048b47",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "pqc-standard",
+      "source": {
+        "path": "rs_negative_mlkem/src/main.rs",
+        "span": {
+          "end_column": 10,
+          "end_line": 4,
+          "start_column": 4,
+          "start_line": 4
+        }
+      }
+    },
+    {
+      "algorithm": "ML-KEM",
+      "asset_id": "QGA-2b839bd1030912fd9349",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ML-KEM key_establishment",
+      "provenance": [
+        "QG-f5340504c4df98ff6a65",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "pqc-standard",
+      "source": {
+        "path": "go_neg_mlkem_aes/seal.go",
+        "span": {
+          "end_column": 27,
+          "end_line": 11,
+          "start_column": 22,
+          "start_line": 11
+        }
+      }
+    },
+    {
+      "algorithm": "ML-KEM",
+      "asset_id": "QGA-826a4a87509fb38635fc",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ML-KEM key_establishment",
+      "provenance": [
+        "QG-45910459b0c492044289",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "pqc-standard",
+      "source": {
+        "path": "go_neg_mlkem_aes/seal.go",
+        "span": {
+          "end_column": 17,
+          "end_line": 17,
+          "start_column": 12,
+          "start_line": 17
+        }
+      }
+    },
+    {
+      "algorithm": "ML-KEM",
+      "asset_id": "QGA-883324cbe0fc0da62d5a",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ML-KEM key_establishment",
+      "provenance": [
+        "QG-1e4dd9b95065401bd3ee",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "pqc-standard",
+      "source": {
+        "path": "go_neg_mlkem_aes/seal.go",
+        "span": {
+          "end_column": 13,
+          "end_line": 12,
+          "start_column": 8,
+          "start_line": 12
+        }
+      }
+    },
+    {
+      "algorithm": "ML-KEM",
+      "asset_id": "QGA-9279fb3ccaa5f759f7a5",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ML-KEM key_establishment",
+      "provenance": [
+        "QG-43dae08319d7ea95b179",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "pqc-standard",
+      "source": {
+        "path": "go_dead_test_rsa/store.go",
+        "span": {
+          "end_column": 17,
+          "end_line": 9,
+          "start_column": 12,
+          "start_line": 9
+        }
+      }
+    },
+    {
+      "algorithm": "ML-KEM",
+      "asset_id": "QGA-99e0037f013bf04fa415",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ML-KEM key_establishment",
+      "provenance": [
+        "QG-4068467583adf7a7483f",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "pqc-standard",
+      "source": {
+        "path": "java_negative_pq/src/main/java/com/acme/pq/PqChannel.java",
+        "span": {
+          "end_column": 67,
+          "end_line": 18,
+          "start_column": 61,
+          "start_line": 18
+        }
+      }
+    },
+    {
+      "algorithm": "ML-KEM",
+      "asset_id": "QGA-cd6fcec5fd982b799a0f",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ML-KEM key_establishment",
+      "provenance": [
+        "QG-eeb473a8d489488e3408",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "pqc-standard",
+      "source": {
+        "path": "go_dead_test_rsa/store.go",
+        "span": {
+          "end_column": 14,
+          "end_line": 4,
+          "start_column": 9,
+          "start_line": 4
+        }
+      }
+    },
+    {
+      "algorithm": "ML-KEM",
+      "asset_id": "QGA-d6fc3a94e8e610b47793",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ML-KEM key_establishment",
+      "provenance": [
+        "QG-8cf38631b34f57011243",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "pqc-standard",
+      "source": {
+        "path": "go_neg_mlkem_aes/seal.go",
+        "span": {
+          "end_column": 14,
+          "end_line": 6,
+          "start_column": 9,
+          "start_line": 6
+        }
+      }
+    },
+    {
+      "algorithm": "ML-KEM",
+      "asset_id": "QGA-efe322b214bede4ff99e",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ML-KEM key_establishment",
+      "provenance": [
+        "QG-ec9546463f6616fc6fc8",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "pqc-standard",
+      "source": {
+        "path": "c_negative_mlkem/pq_wrap.c",
+        "span": {
+          "end_column": 45,
+          "end_line": 5,
+          "start_column": 39,
+          "start_line": 5
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-11b4465157716cc29275",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-cb8bebe971790a134351",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "rs_ring_wrapper/src/main.rs",
+        "span": {
+          "end_column": 74,
+          "end_line": 16,
+          "start_column": 68,
+          "start_line": 16
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-19af6a719880e4f598ac",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-245f84bbea4357c131a6",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "rs_ring_wrapper/src/main.rs",
+        "span": {
+          "end_column": 78,
+          "end_line": 15,
+          "start_column": 72,
+          "start_line": 15
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-30cf8aee609607a219bc",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-11adbf5d9fa9ea30331d",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "c_tls_groups_classic/tls_server.c",
+        "span": {
+          "end_column": 45,
+          "end_line": 12,
+          "start_column": 39,
+          "start_line": 12
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-33252cf5181decb8a2fa",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-7910a310ef0fae403500",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "js_ecdh_direct/handshake.js",
+        "span": {
+          "end_column": 28,
+          "end_line": 11,
+          "start_column": 24,
+          "start_line": 11
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-38397e1edbfd136c3d64",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-b59ad66629373c688856",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_x25519_direct/kex.go",
+        "span": {
+          "end_column": 18,
+          "end_line": 16,
+          "start_column": 14,
+          "start_line": 16
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-595520238abf75e4083c",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-e415e09c6f5d2622d429",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "js_ecdh_direct/handshake.js",
+        "span": {
+          "end_column": 13,
+          "end_line": 6,
+          "start_column": 9,
+          "start_line": 6
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-612f03dd786dec515a44",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-2bcfc63ebb0f4b47af51",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "c_tls_groups_hybrid/tls_server.c",
+        "span": {
+          "end_column": 60,
+          "end_line": 12,
+          "start_column": 54,
+          "start_line": 12
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-758d15753d3a4a1e4a53",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-5e3886e7f66397f143d5",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "c_evp_x25519_derive/x25519_demo.c",
+        "span": {
+          "end_column": 48,
+          "end_line": 6,
+          "start_column": 42,
+          "start_line": 6
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-790229916d02df02a40e",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-ac030823becb3c97eab8",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "rs_ring_wrapper/src/main.rs",
+        "span": {
+          "end_column": 76,
+          "end_line": 14,
+          "start_column": 70,
+          "start_line": 14
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-91582b2ff85dc5bce484",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-b26a495c64d0348b3b9b",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_x25519_direct/kex.go",
+        "span": {
+          "end_column": 13,
+          "end_line": 4,
+          "start_column": 9,
+          "start_line": 4
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-ac650ab115e6c9c72062",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-b5c7b28ea287620fdae3",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "rs_rustls_runtime/src/main.rs",
+        "span": {
+          "end_column": 15,
+          "end_line": 21,
+          "start_column": 9,
+          "start_line": 21
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-be73ac32b2420afe96b8",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-218e9bab3fdba1b2d6fa",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "js_ecdh_direct/handshake.js",
+        "span": {
+          "end_column": 30,
+          "end_line": 7,
+          "start_column": 26,
+          "start_line": 7
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-ed1f02c9c17c87cf2d4e",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-982c27a2d57f33535547",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "rs_p256/src/main.rs",
+        "span": {
+          "end_column": 14,
+          "end_line": 1,
+          "start_column": 10,
+          "start_line": 1
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-ede95eaa2f0f81fa7353",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-6c93528445f8a8ce1f21",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_config_tls_curves/main.go",
+        "span": {
+          "end_column": 8,
+          "end_line": 19,
+          "start_column": 2,
+          "start_line": 19
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-eeca194b067aef3c0ceb",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-54cc35fa888d513f8dfa",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "java_jca_keyagreement/src/main/java/com/acme/channel/SessionKeys.java",
+        "span": {
+          "end_column": 63,
+          "end_line": 22,
+          "start_column": 59,
+          "start_line": 22
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-f30aa31095dafcfbed0a",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-2f096e1a57bb7a3efba4",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_x25519_direct/kex.go",
+        "span": {
+          "end_column": 18,
+          "end_line": 12,
+          "start_column": 14,
+          "start_line": 12
+        }
+      }
+    },
+    {
+      "algorithm": "X25519",
+      "asset_id": "QGA-feb282251edf9e8e873e",
+      "asset_type": "kem-key-establishment-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "X25519 key_establishment",
+      "provenance": [
+        "QG-facffcc66a6c7286c6b7",
+        "experimental-text"
+      ],
+      "purpose": "KEY_ESTABLISHMENT",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_x25519_direct/kex.go",
+        "span": {
+          "end_column": 25,
+          "end_line": 20,
+          "start_column": 21,
+          "start_line": 20
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-8e9c095d2ad7adadc120",
+      "asset_type": "protocol-configuration",
+      "confidence": "MEDIUM",
+      "dependency": null,
+      "name": "RSA unknown",
+      "provenance": [
+        "QG-304271910cf0e5fbeefa",
+        "structured-config"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "cfg_k8s_certmanager/certificates.yaml",
+        "span": {
+          "end_column": 18,
+          "end_line": 14,
+          "start_column": 0,
+          "start_line": 14
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-12fae4640f76b93b91aa",
+      "asset_type": "signing-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-666ad9fdd65e328bc247",
+        "experimental-text"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_ecdsa_direct/receipts.go",
+        "span": {
+          "end_column": 16,
+          "end_line": 15,
+          "start_column": 11,
+          "start_line": 15
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-2fcb8e4e4bc1bae62914",
+      "asset_type": "signing-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-d7a0246d3d6bbff4d8e0",
+        "experimental-text"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "js_wrapper_jwt_es256/lib/tokens.js",
+        "span": {
+          "end_column": 91,
+          "end_line": 8,
+          "start_column": 86,
+          "start_line": 8
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-42e6b377f38bf8b7d4ce",
+      "asset_type": "signing-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-88affa395896f9e3cc3f",
+        "experimental-text"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "rs_p256/src/main.rs",
+        "span": {
+          "end_column": 15,
+          "end_line": 3,
+          "start_column": 10,
+          "start_line": 3
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-5caffed7f27821ee1df4",
+      "asset_type": "signing-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-7ccd037bb5a32f199ff1",
+        "experimental-text"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_ecdsa_direct/receipts.go",
+        "span": {
+          "end_column": 13,
+          "end_line": 24,
+          "start_column": 8,
+          "start_line": 24
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-6483ce0449da21c85e24",
+      "asset_type": "signing-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-e0dc478420dc3c55487f",
+        "experimental-text"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_ecdsa_direct/receipts.go",
+        "span": {
+          "end_column": 13,
+          "end_line": 29,
+          "start_column": 8,
+          "start_line": 29
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-74929ad3688ab90c29bb",
+      "asset_type": "signing-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-3db989dbc39822181e12",
+        "experimental-text"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "rs_dead/src/lib.rs",
+        "span": {
+          "end_column": 19,
+          "end_line": 17,
+          "start_column": 14,
+          "start_line": 17
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-87527ec69b822a352043",
+      "asset_type": "signing-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-e8f78910d98d179d64b7",
+        "experimental-text"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "rs_dead/src/lib.rs",
+        "span": {
+          "end_column": 19,
+          "end_line": 18,
+          "start_column": 14,
+          "start_line": 18
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-877c10449a4d6c88cef9",
+      "asset_type": "signing-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-a627d7ae8e6251b6ff57",
+        "experimental-text"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_ecdsa_direct/receipts.go",
+        "span": {
+          "end_column": 11,
+          "end_line": 11,
+          "start_column": 6,
+          "start_line": 11
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-8a4b7f6f730e76e0020b",
+      "asset_type": "signing-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-5dec4140d4a71bc3ccd9",
+        "experimental-text"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "rs_p256/src/main.rs",
+        "span": {
+          "end_column": 15,
+          "end_line": 2,
+          "start_column": 10,
+          "start_line": 2
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-a95a85b12eeea795b0b9",
+      "asset_type": "signing-workflow",
+      "confidence": "MEDIUM",
+      "dependency": null,
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-fe9b2913625491187b3a",
+        "structured-config"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "cfg_k8s_certmanager/certificates.yaml",
+        "span": {
+          "end_column": 20,
+          "end_line": 31,
+          "start_column": 0,
+          "start_line": 31
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-c2f7f2353c7bb0b8902a",
+      "asset_type": "signing-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-4a5d1a709171cb258ee5",
+        "experimental-text"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_ecdsa_direct/receipts.go",
+        "span": {
+          "end_column": 14,
+          "end_line": 4,
+          "start_column": 9,
+          "start_line": 4
+        }
+      }
+    },
+    {
+      "algorithm": "EdDSA",
+      "asset_id": "QGA-0a115b25c40d05971d45",
+      "asset_type": "signing-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "EdDSA signature",
+      "provenance": [
+        "QG-d7ead466bc142159b909",
+        "experimental-text"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "js_wrapper_ts_ed25519/src/crypto/keys.ts",
+        "span": {
+          "end_column": 37,
+          "end_line": 4,
+          "start_column": 30,
+          "start_line": 4
+        }
+      }
+    },
+    {
+      "algorithm": "EdDSA",
+      "asset_id": "QGA-71bf77b3be7a77b4950b",
+      "asset_type": "signing-workflow",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "EdDSA signature",
+      "provenance": [
+        "QG-20e2ff57023a4104bda7",
+        "python-ast"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "py_wrapper_ed25519_signer/webhooks/signing.py",
+        "span": {
+          "end_column": 65,
+          "end_line": 8,
+          "start_column": 20,
+          "start_line": 8
+        }
+      }
+    },
+    {
+      "algorithm": "EdDSA",
+      "asset_id": "QGA-78a0680211c82a442666",
+      "asset_type": "signing-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "EdDSA signature",
+      "provenance": [
+        "QG-00bdabead43693b0bc4e",
+        "experimental-text"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_wrapper_ssh_ed25519/internal/sshkey/sshkey.go",
+        "span": {
+          "end_column": 16,
+          "end_line": 4,
+          "start_column": 9,
+          "start_line": 4
+        }
+      }
+    },
+    {
+      "algorithm": "EdDSA",
+      "asset_id": "QGA-e5c4a259e689bda04087",
+      "asset_type": "signing-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "EdDSA signature",
+      "provenance": [
+        "QG-76d3a5a4ef06e221ce1e",
+        "experimental-text"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "go_wrapper_ssh_ed25519/internal/sshkey/sshkey.go",
+        "span": {
+          "end_column": 24,
+          "end_line": 12,
+          "start_column": 17,
+          "start_line": 12
+        }
+      }
+    },
+    {
+      "algorithm": "EdDSA",
+      "asset_id": "QGA-eac0bf2aadc63b7b85b4",
+      "asset_type": "signing-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "EdDSA signature",
+      "provenance": [
+        "QG-f0e2591cca0bca5b4713",
+        "experimental-text"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "js_neg_rsa_strings/policy.js",
+        "span": {
+          "end_column": 55,
+          "end_line": 5,
+          "start_column": 48,
+          "start_line": 5
+        }
+      }
+    },
+    {
+      "algorithm": "ML-DSA",
+      "asset_id": "QGA-8b6e5184bee0e9038c10",
+      "asset_type": "signing-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ML-DSA signature",
+      "provenance": [
+        "QG-4b3f967df70d13407a0e",
+        "experimental-text"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "pqc-standard",
+      "source": {
+        "path": "java_negative_pq/src/main/java/com/acme/pq/PqChannel.java",
+        "span": {
+          "end_column": 53,
+          "end_line": 28,
+          "start_column": 47,
+          "start_line": 28
+        }
+      }
+    },
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-434a270f54502a524859",
+      "asset_type": "signing-workflow",
+      "confidence": "HIGH",
+      "dependency": "cryptography",
+      "name": "RSA signature",
+      "provenance": [
+        "QG-05e68208d22720155298",
+        "python-ast"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "py_rsa_sign_direct/release_signer.py",
+        "span": {
+          "end_column": 92,
+          "end_line": 23,
+          "start_column": 10,
+          "start_line": 23
+        }
+      }
+    }
+  ],
+  "content_sha256": "28e4059a3d4e1e4d7b1844a30cc7e8957bb2be1512a01b78d9a22558e957aa37",
+  "dependencies": [
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_negative_mlkem/Cargo.toml",
+      "name": "aes-gcm",
+      "version": "=0.10.3"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_dalek/Cargo.toml",
+      "name": "ed25519-dalek",
+      "version": "=2.1.1"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_negative_mlkem/Cargo.toml",
+      "name": "ml-kem",
+      "version": "=0.2.1"
+    },
+    {
+      "direct": false,
+      "ecosystem": "cargo",
+      "manifest": "rs_dead/Cargo.toml",
+      "name": "p256",
+      "version": "=0.13.2"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_p256/Cargo.toml",
+      "name": "p256",
+      "version": "=0.13.2"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_dalek/Cargo.toml",
+      "name": "rand",
+      "version": "=0.8.5"
+    },
+    {
+      "direct": false,
+      "ecosystem": "cargo",
+      "manifest": "rs_dead/Cargo.toml",
+      "name": "rand",
+      "version": "=0.8.5"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_negative_mlkem/Cargo.toml",
+      "name": "rand",
+      "version": "=0.8.5"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_p256/Cargo.toml",
+      "name": "rand",
+      "version": "=0.8.5"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_rsa_direct/Cargo.toml",
+      "name": "rand",
+      "version": "=0.8.5"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_ring_wrapper/Cargo.toml",
+      "name": "ring",
+      "version": "=0.17.8"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_rsa_direct/Cargo.toml",
+      "name": "rsa",
+      "version": "=0.9.6"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_rustls_runtime/Cargo.toml",
+      "name": "rustls",
+      "version": "=0.23.20"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_rustls_runtime/Cargo.toml",
+      "name": "serde",
+      "version": "=1.0.215"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_dead/Cargo.toml",
+      "name": "sha2",
+      "version": "=0.10.8"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_rustls_runtime/Cargo.toml",
+      "name": "toml",
+      "version": "=0.8.19"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cargo",
+      "manifest": "rs_dalek/Cargo.toml",
+      "name": "x25519-dalek",
+      "version": "=2.0.1"
+    },
+    {
+      "direct": true,
+      "ecosystem": "cpp",
+      "manifest": "c_evp_ec_sign/CMakeLists.txt",
+      "name": "OpenSSL",
+      "version": null
+    },
+    {
+      "direct": true,
+      "ecosystem": "cpp",
+      "manifest": "c_legacy_rsa/CMakeLists.txt",
+      "name": "OpenSSL",
+      "version": null
+    },
+    {
+      "direct": true,
+      "ecosystem": "go",
+      "manifest": "go_wrapper_jwt_rs256/go.mod",
+      "name": "github.com/golang-jwt/jwt/v5",
+      "version": "v5.2.1"
+    },
+    {
+      "direct": true,
+      "ecosystem": "go",
+      "manifest": "go_wrapper_ssh_ed25519/go.mod",
+      "name": "golang.org/x/crypto",
+      "version": "v0.31.0"
+    },
+    {
+      "direct": true,
+      "ecosystem": "maven",
+      "manifest": "java_jwt_jjwt/pom.xml",
+      "name": "io.jsonwebtoken:jjwt-api",
+      "version": "0.12.6"
+    },
+    {
+      "direct": true,
+      "ecosystem": "maven",
+      "manifest": "java_jwt_jjwt/pom.xml",
+      "name": "io.jsonwebtoken:jjwt-impl",
+      "version": "0.12.6"
+    },
+    {
+      "direct": true,
+      "ecosystem": "maven",
+      "manifest": "java_jwt_jjwt/pom.xml",
+      "name": "io.jsonwebtoken:jjwt-jackson",
+      "version": "0.12.6"
+    },
+    {
+      "direct": true,
+      "ecosystem": "maven",
+      "manifest": "java_bc_ed25519/pom.xml",
+      "name": "org.bouncycastle:bcprov-jdk18on",
+      "version": "1.79"
+    },
+    {
+      "direct": true,
+      "ecosystem": "maven",
+      "manifest": "java_dead/pom.xml",
+      "name": "org.junit.jupiter:junit-jupiter",
+      "version": "5.11.3"
+    },
+    {
+      "direct": false,
+      "ecosystem": "npm",
+      "manifest": "js_wrapper_ts_ed25519/package.json",
+      "name": "@types/node",
+      "version": "22.9.0"
+    },
+    {
+      "direct": true,
+      "ecosystem": "npm",
+      "manifest": "js_wrapper_jwt_es256/package.json",
+      "name": "jsonwebtoken",
+      "version": "9.0.2"
+    },
+    {
+      "direct": true,
+      "ecosystem": "npm",
+      "manifest": "js_forge_rsa_encrypt/package.json",
+      "name": "node-forge",
+      "version": "1.3.1"
+    },
+    {
+      "direct": false,
+      "ecosystem": "npm",
+      "manifest": "js_wrapper_ts_ed25519/package.json",
+      "name": "typescript",
+      "version": "5.6.3"
+    },
+    {
+      "direct": true,
+      "ecosystem": "pypi",
+      "manifest": "py_dead_legacy_rsa/requirements.txt",
+      "name": "cryptography",
+      "version": "44.0.0"
+    },
+    {
+      "direct": true,
+      "ecosystem": "pypi",
+      "manifest": "py_ecdh_direct/requirements.txt",
+      "name": "cryptography",
+      "version": "44.0.0"
+    },
+    {
+      "direct": true,
+      "ecosystem": "pypi",
+      "manifest": "py_neg_aes_hmac/requirements.txt",
+      "name": "cryptography",
+      "version": "44.0.0"
+    },
+    {
+      "direct": true,
+      "ecosystem": "pypi",
+      "manifest": "py_neg_rsa_strings/requirements.txt",
+      "name": "cryptography",
+      "version": "44.0.0"
+    },
+    {
+      "direct": true,
+      "ecosystem": "pypi",
+      "manifest": "py_rsa_sign_direct/requirements.txt",
+      "name": "cryptography",
+      "version": "44.0.0"
+    },
+    {
+      "direct": true,
+      "ecosystem": "pypi",
+      "manifest": "py_wrapper_ed25519_signer/requirements.txt",
+      "name": "cryptography",
+      "version": "44.0.0"
+    },
+    {
+      "direct": true,
+      "ecosystem": "pypi",
+      "manifest": "py_wrapper_paramiko_keys/requirements.txt",
+      "name": "paramiko",
+      "version": "3.5.0"
+    },
+    {
+      "direct": true,
+      "ecosystem": "pypi",
+      "manifest": "py_rsa_oaep_pycryptodome/requirements.txt",
+      "name": "pycryptodome",
+      "version": "3.21.0"
+    },
+    {
+      "direct": true,
+      "ecosystem": "pypi",
+      "manifest": "py_config_jwt_alg/requirements.txt",
+      "name": "PyJWT",
+      "version": "2.10.1"
+    },
+    {
+      "direct": true,
+      "ecosystem": "pypi",
+      "manifest": "py_keyfile_partner_pubkey/requirements.txt",
+      "name": "requests",
+      "version": "2.32.3"
+    }
+  ],
+  "repository": "code",
+  "schema_version": 1,
+  "tool": {
+    "name": "PQCensus",
+    "version": "0.1.0"
+  }
+}

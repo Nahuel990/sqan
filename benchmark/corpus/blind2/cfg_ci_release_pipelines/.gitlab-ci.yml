@@ -1,0 +1,14 @@
+stages: [pki, deploy]
+
+issue-service-cert:
+  stage: pki
+  image: smallstep/step-cli:0.28.0
+  script:
+    - step certificate create "$SERVICE_NAME" svc.crt svc.key --profile leaf --ca ca.crt --ca-key ca.key --no-password --insecure --kty EC --crv P-256
+  artifacts:
+    paths: [svc.crt, svc.key]
+
+deploy:
+  stage: deploy
+  script:
+    - ./deploy.sh svc.crt svc.key

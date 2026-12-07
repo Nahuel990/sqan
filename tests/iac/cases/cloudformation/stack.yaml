@@ -1,0 +1,72 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Dev case (mentions RSA in text only)
+
+Parameters:
+  SigningKeySpec:
+    Type: String
+    Default: RSA_4096
+  Env:
+    Type: String
+    Default: dev
+
+Conditions:
+  IsProd: !Equals [!Ref Env, prod]
+
+Resources:
+  SigningKey:
+    Type: AWS::KMS::Key
+    Properties:
+      KeySpec: !Ref SigningKeySpec
+      KeyUsage: SIGN_VERIFY
+
+  DataKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: !Sub "data key for ${Env}"
+
+  EcKey:
+    Type: AWS::KMS::Key
+    Properties:
+      KeySpec: ECC_NIST_P256
+      KeyUsage: SIGN_VERIFY
+
+  ProdOnlyKey:
+    Type: AWS::KMS::Key
+    Condition: IsProd
+    Properties:
+      KeySpec: RSA_2048
+
+  WebCert:
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName: www.example.com
+      ValidationMethod: DNS
+
+  HttpsListener:
+    Type: AWS::ElasticLoadBalancingV2::Listener
+    Properties:
+      LoadBalancerArn: !Ref Alb
+      Port: 443
+      Protocol: HTTPS
+      SslPolicy: !If [IsProd, ELBSecurityPolicy-TLS13-1-2-PQ-2025-09, ELBSecurityPolicy-TLS13-1-2-2021-06]
+
+  Deployer:
+    Type: AWS::EC2::KeyPair
+    Properties:
+      KeyName: deployer
+      KeyType: ed25519
+
+  Cdn:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        ViewerCertificate:
+          AcmCertificateArn: !Ref WebCert
+          SslSupportMethod: sni-only
+          MinimumProtocolVersion: TLSv1.2_2021
+
+  Sftp:
+    Type: AWS::Transfer::Server
+    Properties:
+      Protocols: [SFTP]

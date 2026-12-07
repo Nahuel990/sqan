@@ -1,0 +1,6 @@
+{
+  "listen": ":8443",
+  "cert": "/etc/ingest/tls.crt",
+  "key": "/etc/ingest/tls.key",
+  "curves": ["X25519", "P256"]
+}

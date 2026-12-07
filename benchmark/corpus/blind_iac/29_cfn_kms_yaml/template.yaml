@@ -1,0 +1,27 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Keys for the payments service
+Parameters:
+  SigningKeySpec:
+    Type: String
+    Default: ECC_NIST_P384
+    AllowedValues:
+      - ECC_NIST_P384
+      - ML_DSA_65
+Resources:
+  PaymentSigningKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: Payment instruction signatures
+      KeySpec: !Ref SigningKeySpec
+      KeyUsage: SIGN_VERIFY
+  LedgerKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: Ledger table encryption
+      EnableKeyRotation: true
+  SessionKemKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: Session key establishment
+      KeySpec: ML_KEM_768
+      KeyUsage: ENCAPSULATE_DECAPSULATE

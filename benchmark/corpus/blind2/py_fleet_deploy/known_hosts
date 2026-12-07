@@ -1,0 +1,2 @@
+edge-01.fleet.internal ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC849KqrzO2U/F7h6CG5sPwYCiyGiFjq/VKg0amSX0ge
+edge-02.fleet.internal ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBBCOkpW2IDCT94U9xtxw04CwBcsU9PcHIjgse7gJSuwHmyAvUNR9e6a20AyJ7ZKSz6Crz1OUGbSfjAcniwHjkRQ=

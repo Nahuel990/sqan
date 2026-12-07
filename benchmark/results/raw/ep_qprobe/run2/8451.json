@@ -1,0 +1,83 @@
+{
+  "toolVersion": "qprobe 0.12.0",
+  "root": "127.0.0.1:8451",
+  "startedAt": "2026-12-06T13:44:22.770Z",
+  "finishedAt": "2026-12-06T13:44:22.788Z",
+  "filesScanned": 1,
+  "inventory": {
+    "readinessScore": 97,
+    "hndlCount": 0,
+    "bySeverity": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 1,
+      "info": 0
+    },
+    "byCategory": {
+      "certificate": 1
+    },
+    "byAlgorithm": {
+      "ECDSA": 1
+    },
+    "assets": [
+      {
+        "algorithm": "ECDSA",
+        "kind": "other",
+        "posture": "quantum-vulnerable",
+        "count": 1,
+        "locations": [
+          {
+            "file": "127.0.0.1:8451",
+            "line": 1
+          }
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "fingerprint": "c23086cb78297247ee6ec93f6deae38c2efc0013c20482e4fefeac28b77db9f8",
+      "ruleId": "qprobe-tls-classical-cert",
+      "title": "Classical certificate key",
+      "category": "certificate",
+      "severity": "low",
+      "confidence": "high",
+      "algorithm": "ECDSA",
+      "hndl": false,
+      "message": "Leaf certificate uses a classical EC(prime256v1)-256 key, signed by the CA with ECDSA; its signature is forgeable once a CRQC exists.",
+      "remediation": "Plan migration to ML-DSA-65 (FIPS 204) certificate keys as your CA adds support.",
+      "cwe": "CWE-326",
+      "location": {
+        "file": "127.0.0.1:8451",
+        "line": 1
+      }
+    }
+  ],
+  "endpoints": [
+    {
+      "target": "127.0.0.1:8451",
+      "mode": "tls",
+      "positives": [
+        "PQC-hybrid TLS (X25519MLKEM768) selected"
+      ],
+      "tls": {
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_128_GCM_SHA256",
+        "kexGroup": "X25519",
+        "kexType": "ECDH",
+        "certKeyType": "EC(prime256v1)",
+        "certKeyBits": 256,
+        "certSubject": "localhost",
+        "certSigFamily": "ECDSA",
+        "certSigOid": "1.2.840.10045.4.3.2"
+      },
+      "hybrid": {
+        "hybridSelected": true,
+        "selectedGroup": 4588,
+        "isHelloRetryRequest": false,
+        "negotiatedVersion": 772
+      }
+    }
+  ]
+}

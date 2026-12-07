@@ -1,0 +1,11 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: shop-webhooks
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://auth.example.internal/realms/shop
+          jws-algorithms: RS256

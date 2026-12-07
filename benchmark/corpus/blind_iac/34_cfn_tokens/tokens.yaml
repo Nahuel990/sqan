@@ -1,0 +1,12 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Token service. RSA keys were dropped; tokens are MACed with a KMS HMAC key.
+Metadata:
+  Notes: "rotate yearly; do not reintroduce RSA_2048 signing"
+Resources:
+  TokenMacKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: HMAC key for session tokens
+      KeySpec: HMAC_512
+      KeyUsage: GENERATE_VERIFY_MAC

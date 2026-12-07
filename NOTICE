@@ -1,0 +1,11 @@
+sqan
+Required Notice: Copyright (c) 2026 Nahuel Nucera
+
+sqan is licensed under the PolyForm Shield License 1.0.0 (see LICENSE.md,
+https://polyformproject.org/licenses/shield/1.0.0). You may use, read, modify and
+redistribute it for any purpose except providing a product that competes with
+sqan or with any product the licensor provides using it (for example, reselling
+it or offering it as a competing hosted service). This is a source-available
+license, not an OSI open source license.
+
+Third-party Rust crates used by this build are listed with their licenses in THIRD_PARTY.md.

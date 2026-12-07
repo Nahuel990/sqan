@@ -1,0 +1,19 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Resources:
+  BuildKeyPair:
+    Type: AWS::EC2::KeyPair
+    Properties:
+      KeyName: build-agents
+  RunnerKeyPair:
+    Type: AWS::EC2::KeyPair
+    Properties:
+      KeyName: runners
+      KeyType: ed25519
+  ApiDomain:
+    Type: AWS::ApiGateway::DomainName
+    Properties:
+      DomainName: api.internal.example.com
+      RegionalCertificateArn: arn:aws:acm:eu-west-1:111122223333:certificate/abcd1234-0000-0000-0000-000000000000
+      EndpointConfiguration:
+        Types: [REGIONAL]
+      SecurityPolicy: SecurityPolicy_TLS13_1_2_PFS_PQ_2025_09

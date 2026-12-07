@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 322 114" width="322" height="114" role="img" aria-label="SQAN logo" style="color: #0F172A;">
+  
+  <path d="M 76 27 L 40 27 A 10 10 0 0 0 30 37 L 30 42 A 10 10 0 0 0 40 52 L 64 52 A 10 10 0 0 1 74 62 L 74 67 A 10 10 0 0 1 64 77 L 28 77" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="butt" stroke-linejoin="miter" />
+
+  
+  <g stroke="currentColor" stroke-linecap="butt">
+    <circle cx="127" cy="52" r="25" fill="none" stroke-width="10" />
+    
+    <line x1="145" y1="70" x2="151" y2="76" stroke-width="6" />
+    
+    <line x1="151" y1="76" x2="168" y2="93" stroke-width="11" />
+  </g>
+
+  
+  <path d="M 196 22 L 208 22 L 229 82 L 218.5 82 L 213.25 67 L 190.75 67 L 185.5 82 L 175 82 Z
+           M 202 35 L 193.9 58 L 210.1 58 Z" fill="currentColor" fill-rule="evenodd" />
+
+  
+  <path d="M 247 82 L 247 22 L 258 22 L 287 65 L 287 22 L 297 22 L 297 82 L 286 82 L 257 39 L 257 82 Z" fill="currentColor" />
+</svg>

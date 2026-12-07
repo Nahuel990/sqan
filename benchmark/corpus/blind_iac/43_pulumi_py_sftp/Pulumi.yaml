@@ -1,0 +1,2 @@
+name: sftp-ingest
+runtime: python

@@ -1,0 +1,6 @@
+{
+  "name": "p2p-handshake",
+  "version": "0.3.1",
+  "private": true,
+  "main": "handshake.js"
+}

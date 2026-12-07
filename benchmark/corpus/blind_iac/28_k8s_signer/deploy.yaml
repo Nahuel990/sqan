@@ -1,0 +1,23 @@
+# Signing sidecar. It used to load an RSA key from a Secret; it now calls KMS.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: signer
+  annotations:
+    description: "migrated off ECDSA P-256 keys in Q3"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: signer
+  template:
+    metadata:
+      labels:
+        app: signer
+    spec:
+      containers:
+        - name: signer
+          image: registry.example.com/signer:2.0.0
+          env:
+            - name: KMS_KEY_ALIAS
+              value: alias/signer

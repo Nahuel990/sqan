@@ -1,0 +1,4 @@
+sslyze        endpoints 9/12  accuracy 0.852  ok 23 wrong 1 missing 3
+testssl.sh    endpoints 9/12  accuracy 0.852  ok 23 wrong 1 missing 3
+qProbe        endpoints 12/12  accuracy 0.556  ok 20 wrong 7 missing 9
+pq-inventory  endpoints 12/12  accuracy 0.917  ok 33 wrong 0 missing 3

@@ -1,0 +1,11 @@
+{
+    "name": "example/partner-gateway",
+    "require": {
+        "php": ">=8.2",
+        "ext-openssl": "*",
+        "firebase/php-jwt": "6.10.1"
+    },
+    "autoload": {
+        "psr-4": { "Gateway\\": "src/" }
+    }
+}

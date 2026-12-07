@@ -1,0 +1,33 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: payments-api
+  namespace: payments
+spec:
+  secretName: payments-api-tls
+  duration: 2160h
+  dnsNames:
+    - payments.svc.cluster.local
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  issuerRef:
+    name: internal-ca
+    kind: ClusterIssuer
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: ledger-mtls
+  namespace: payments
+spec:
+  secretName: ledger-mtls
+  commonName: ledger
+  privateKey:
+    algorithm: Ed25519
+  usages:
+    - client auth
+  issuerRef:
+    name: internal-ca
+    kind: ClusterIssuer

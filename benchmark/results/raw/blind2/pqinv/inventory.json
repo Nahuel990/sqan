@@ -1,0 +1,3058 @@
+{
+  "tool": "pq-inventory",
+  "version": "dev",
+  "generated_at": "2026-12-06T14:15:16.659662Z",
+  "duration": "31ms",
+  "profile": {
+    "name": "interim-2026-12",
+    "version": 3,
+    "title": "Interim (December 2026)",
+    "description": "Curves other than P-384/P-521, EdDSA, DSA, deprecated DH and pairing-based cryptography are at risk because the advisory lists them as not approved. The advisory gives no reason; the claim that 256-bit curves are weakened by a classical attack is an inference and is labelled as one. RSA-3072+ and P-384 are stopgaps, RSA-2048 is for legacy support only, and hybrid post-quantum key exchange is expected."
+  },
+  "applicability": "The interim-2026-12 and cnsa-2.0 profiles follow NSA advisory PP-26-4956, which is written for National Security Systems, the Department of War and the Defense Industrial Base. Applying it to other organizations is a choice. Use the nist-ir-8547 profile for the conventional NIST timeline.",
+  "inputs": {
+    "repo": "1"
+  },
+  "summary": {
+    "assets": 56,
+    "by_status": {
+      "at-risk": 27,
+      "pq-ready": 7,
+      "stopgap": 18,
+      "unknown": 4
+    },
+    "by_severity": {
+      "high": 19,
+      "low": 21,
+      "medium": 9,
+      "none": 7
+    },
+    "tls_endpoints": 0,
+    "tls_pq_negotiated": 0,
+    "tls_pq_supported_not_negotiated": 0
+  },
+  "findings": [
+    {
+      "rank": 1,
+      "tier": 2,
+      "flagged": false,
+      "score": 64,
+      "severity": "high",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "9e040799b3528525",
+        "source": "repo",
+        "location": "cfg_committed_pki_material/deploy/keys/telemetry_x25519.pub.pem:1",
+        "usage": "key-exchange",
+        "algorithm": "X25519",
+        "key_bits": 256,
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "Public key (X25519) committed at cfg_committed_pki_material/deploy/keys/telemetry_x25519.pub.pem:1",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "fingerprint": "SHA256:19fc774628a0543ef5d4b7c97c211df431347d9cc0c5df9419d74d188c7520a3",
+        "path": "cfg_committed_pki_material/deploy/keys/telemetry_x25519.pub.pem",
+        "line": 1,
+        "attributes": {
+          "key_format": "pem-public-key"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-key-material",
+        "action": "certificates-pki",
+        "title": "Replace the X25519 key committed at cfg_committed_pki_material/deploy/keys/telemetry_x25519.pub.pem:1",
+        "steps": [
+          "A X25519 public key or certificate (pem-public-key) is committed at cfg_committed_pki_material/deploy/keys/telemetry_x25519.pub.pem:1. Find what trusts it (pinned key, authorized_keys, JWKS, trust store).",
+          "Replace it with an ML-DSA key where the consumer supports it, otherwise ECDSA P-384 or RSA-3072+ as a stopgap. For a certificate, reissue at the next renewal with the new key.",
+          "If the consumer cannot change yet, record it in the mitigation plan."
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "tier": 2,
+      "flagged": false,
+      "score": 64,
+      "severity": "high",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "dee695cd2eed9df4",
+        "source": "repo",
+        "location": "go_metrics_gateway_tls/cmd/gateway/main.go:15",
+        "usage": "key-exchange",
+        "algorithm": "ECDH-P256",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "crypto/tls key-exchange group (tls.Config.CurvePreferences) (ECDH-P256) at go_metrics_gateway_tls/cmd/gateway/main.go:15",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "path": "go_metrics_gateway_tls/cmd/gateway/main.go",
+        "line": 15,
+        "attributes": {
+          "language": "go",
+          "rule": "go-tls-curve",
+          "setting": "tls.Config.CurvePreferences"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-tls-groups",
+        "action": "tls-config",
+        "title": "Put a post-quantum hybrid first in the TLS group list at go_metrics_gateway_tls/cmd/gateway/main.go:15",
+        "steps": [
+          "This code configures the TLS key-exchange group ECDH-P256.",
+          "Go: list tls.X25519MLKEM768 first (Go 1.24+), or tls.SecP384r1MLKEM1024 for CNSA 2.0 (Go 1.26+), or leave CurvePreferences empty to get Go's defaults.",
+          "Node.js: ecdhCurve 'X25519MLKEM768:X25519:P-384' works only when Node links OpenSSL 3.5+ (check with node -p process.versions.openssl). Python ssl: set_ecdh_curve takes one curve; group lists need the OpenSSL configuration.",
+          "Remove ECDH-P256 when your clients allow it (PP-26-4956 p.2); otherwise record it in the mitigation plan with the clients that need it."
+        ],
+        "references": [
+          "https://datatracker.ietf.org/doc/rfc10024/",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "tier": 2,
+      "flagged": false,
+      "score": 64,
+      "severity": "high",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "5918f9084adeb286",
+        "source": "repo",
+        "location": "go_metrics_gateway_tls/cmd/gateway/main.go:15",
+        "usage": "key-exchange",
+        "algorithm": "X25519",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "crypto/tls key-exchange group (tls.Config.CurvePreferences) (X25519) at go_metrics_gateway_tls/cmd/gateway/main.go:15",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "path": "go_metrics_gateway_tls/cmd/gateway/main.go",
+        "line": 15,
+        "attributes": {
+          "language": "go",
+          "rule": "go-tls-curve",
+          "setting": "tls.Config.CurvePreferences"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-tls-groups",
+        "action": "tls-config",
+        "title": "Put a post-quantum hybrid first in the TLS group list at go_metrics_gateway_tls/cmd/gateway/main.go:15",
+        "steps": [
+          "This code configures the TLS key-exchange group X25519.",
+          "Go: list tls.X25519MLKEM768 first (Go 1.24+), or tls.SecP384r1MLKEM1024 for CNSA 2.0 (Go 1.26+), or leave CurvePreferences empty to get Go's defaults.",
+          "Node.js: ecdhCurve 'X25519MLKEM768:X25519:P-384' works only when Node links OpenSSL 3.5+ (check with node -p process.versions.openssl). Python ssl: set_ecdh_curve takes one curve; group lists need the OpenSSL configuration.",
+          "Remove X25519 when your clients allow it (PP-26-4956 p.2); otherwise record it in the mitigation plan with the clients that need it."
+        ],
+        "references": [
+          "https://datatracker.ietf.org/doc/rfc10024/",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 4,
+      "tier": 2,
+      "flagged": false,
+      "score": 64,
+      "severity": "high",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "42a213e609a48f3d",
+        "source": "repo",
+        "location": "js_device_pairing/src/pairing.js:10",
+        "usage": "key-exchange",
+        "algorithm": "ECDH-P256",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "crypto.createECDH (ECDH-P256) at js_device_pairing/src/pairing.js:10",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "path": "js_device_pairing/src/pairing.js",
+        "line": 10,
+        "attributes": {
+          "language": "javascript",
+          "rule": "node-create-ecdh"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-kex-code",
+        "action": "upgrade",
+        "title": "Move the ECDH-P256 key exchange at js_device_pairing/src/pairing.js:10 to ML-KEM",
+        "steps": [
+          "This code establishes keys with ECDH-P256, which is exposed to harvest-now-decrypt-later.",
+          "Go: use crypto/mlkem (Go 1.24+), ideally as a hybrid with X25519 or P-384, or ML-KEM-1024 for CNSA 2.0. Python and Node.js: check your library's ML-KEM support (pyca/cryptography, Node.js crypto with OpenSSL 3.5+); if it has none, use a library that does or change the protocol to TLS 1.3 with a hybrid group.",
+          "Stopgap where ML-KEM is not available yet: ECDH P-384 or RSA-3072+ OAEP, and record the item in the mitigation plan."
+        ],
+        "references": [
+          "https://pkg.go.dev/crypto/mlkem",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 5,
+      "tier": 2,
+      "flagged": false,
+      "score": 64,
+      "severity": "high",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "a435dfa672dea119",
+        "source": "repo",
+        "location": "ts_notes_e2ee_client/src/crypto/algorithms.ts:2",
+        "usage": "key-exchange",
+        "algorithm": "ECDH-P256",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "WebCrypto algorithm (ECDH-P256) at ts_notes_e2ee_client/src/crypto/algorithms.ts:2",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "path": "ts_notes_e2ee_client/src/crypto/algorithms.ts",
+        "line": 2,
+        "attributes": {
+          "language": "javascript",
+          "rule": "webcrypto"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-kex-code",
+        "action": "upgrade",
+        "title": "Move the ECDH-P256 key exchange at ts_notes_e2ee_client/src/crypto/algorithms.ts:2 to ML-KEM",
+        "steps": [
+          "This code establishes keys with ECDH-P256, which is exposed to harvest-now-decrypt-later.",
+          "Go: use crypto/mlkem (Go 1.24+), ideally as a hybrid with X25519 or P-384, or ML-KEM-1024 for CNSA 2.0. Python and Node.js: check your library's ML-KEM support (pyca/cryptography, Node.js crypto with OpenSSL 3.5+); if it has none, use a library that does or change the protocol to TLS 1.3 with a hybrid group.",
+          "Stopgap where ML-KEM is not available yet: ECDH P-384 or RSA-3072+ OAEP, and record the item in the mitigation plan."
+        ],
+        "references": [
+          "https://pkg.go.dev/crypto/mlkem",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 6,
+      "tier": 2,
+      "flagged": false,
+      "score": 57,
+      "severity": "high",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "8c441de33dfa982d",
+        "source": "repo",
+        "location": "go_orders_token_signer/internal/token/signer.go:33",
+        "usage": "token-signing",
+        "algorithm": "ECDSA-P256",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "JWT signing method (ECDSA-P256) at go_orders_token_signer/internal/token/signer.go:33",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "path": "go_orders_token_signer/internal/token/signer.go",
+        "line": 33,
+        "attributes": {
+          "jwt_alg": "ES256",
+          "language": "go",
+          "rule": "go-jwt"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-jwt-alg",
+        "action": "certificates-pki",
+        "title": "Change the JWT algorithm at go_orders_token_signer/internal/token/signer.go:33 from ES256 to ES384 or PS384",
+        "steps": [
+          "Tokens are signed with ES256 (ECDSA-P256).",
+          "Short term: switch to ES384 (P-384 key) or PS384 with an RSA-3072+ key. Change the algorithm setting here, generate the new key, publish it alongside the old one in your JWKS, and accept both until old tokens expire.",
+          "Shorten key and token lifetimes. Plan ML-DSA (JOSE/COSE ML-DSA drafts) once your identity provider and JWT library support it."
+        ],
+        "references": [
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 7,
+      "tier": 2,
+      "flagged": false,
+      "score": 54,
+      "severity": "high",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "5cd69f557908b627",
+        "source": "repo",
+        "location": "cfg_committed_pki_material/deploy/ssh/ci_deploy.pub:1",
+        "usage": "signature",
+        "algorithm": "Ed25519",
+        "key_bits": 256,
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "SSH public key (Ed25519) committed at cfg_committed_pki_material/deploy/ssh/ci_deploy.pub:1",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "fingerprint": "SHA256:IdIOjUu8PhQ/+p1+J3CjHtBjqBtriaxVubHdVWzO0VU",
+        "path": "cfg_committed_pki_material/deploy/ssh/ci_deploy.pub",
+        "line": 1,
+        "attributes": {
+          "key_format": "openssh-public-key",
+          "ssh_key_type": "ssh-ed25519"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-key-material",
+        "action": "certificates-pki",
+        "title": "Replace the Ed25519 key committed at cfg_committed_pki_material/deploy/ssh/ci_deploy.pub:1",
+        "steps": [
+          "A Ed25519 public key or certificate (openssh-public-key) is committed at cfg_committed_pki_material/deploy/ssh/ci_deploy.pub:1. Find what trusts it (pinned key, authorized_keys, JWKS, trust store).",
+          "Replace it with an ML-DSA key where the consumer supports it, otherwise ECDSA P-384 or RSA-3072+ as a stopgap. For a certificate, reissue at the next renewal with the new key.",
+          "If the consumer cannot change yet, record it in the mitigation plan."
+        ]
+      }
+    },
+    {
+      "rank": 8,
+      "tier": 2,
+      "flagged": false,
+      "score": 54,
+      "severity": "high",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "f9c3de2181482f3c",
+        "source": "repo",
+        "location": "go_backup_sftp/deploy/authorized_keys:2",
+        "usage": "signature",
+        "algorithm": "Ed25519",
+        "key_bits": 256,
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "SSH public key (Ed25519) committed at go_backup_sftp/deploy/authorized_keys:2",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "fingerprint": "SHA256:LX3Gn2xzocNWtd1ZFCO8QupFWgQcCUWDlvXGxPCs6AM",
+        "path": "go_backup_sftp/deploy/authorized_keys",
+        "line": 2,
+        "attributes": {
+          "key_format": "openssh-public-key",
+          "ssh_key_type": "ssh-ed25519"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-key-material",
+        "action": "certificates-pki",
+        "title": "Replace the Ed25519 key committed at go_backup_sftp/deploy/authorized_keys:2",
+        "steps": [
+          "A Ed25519 public key or certificate (openssh-public-key) is committed at go_backup_sftp/deploy/authorized_keys:2. Find what trusts it (pinned key, authorized_keys, JWKS, trust store).",
+          "Replace it with an ML-DSA key where the consumer supports it, otherwise ECDSA P-384 or RSA-3072+ as a stopgap. For a certificate, reissue at the next renewal with the new key.",
+          "If the consumer cannot change yet, record it in the mitigation plan."
+        ]
+      }
+    },
+    {
+      "rank": 9,
+      "tier": 2,
+      "flagged": false,
+      "score": 54,
+      "severity": "high",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "83eb04df7fc01fd1",
+        "source": "repo",
+        "location": "go_backup_sftp/internal/transport/ssh.go:18",
+        "usage": "signature",
+        "algorithm": "Ed25519",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "crypto/ed25519 key generation or signing (Ed25519) at go_backup_sftp/internal/transport/ssh.go:18",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "path": "go_backup_sftp/internal/transport/ssh.go",
+        "line": 18,
+        "attributes": {
+          "language": "go",
+          "rule": "go-ed25519"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-signature-code",
+        "action": "certificates-pki",
+        "title": "Move the Ed25519 signing key at go_backup_sftp/internal/transport/ssh.go:18 to ML-DSA",
+        "steps": [
+          "This code creates or uses a Ed25519 signing key.",
+          "Go: crypto/mldsa (Go 1.27+). Python and Node.js: check your library's ML-DSA support; for X.509, also check that every verifier accepts ML-DSA certificates.",
+          "Stopgap where ML-DSA is not available yet: ECDSA P-384 or RSA-3072+ (change the key size or curve at this line), and record the item in the mitigation plan."
+        ],
+        "references": [
+          "https://pkg.go.dev/crypto/mldsa",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 10,
+      "tier": 2,
+      "flagged": false,
+      "score": 54,
+      "severity": "high",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "fdf742f8236b10bb",
+        "source": "repo",
+        "location": "go_metrics_gateway_tls/certs/server.crt:1",
+        "usage": "certificate",
+        "algorithm": "ECDSA-P256",
+        "key_bits": 256,
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "Certificate (ECDSA-P256, expires 2029-03-10) committed at go_metrics_gateway_tls/certs/server.crt:1",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "fingerprint": "SHA256:ab4a6cfd9390f4269b919a4b0b28b3c5528af95a61c6fd539cca87354be0772d",
+        "path": "go_metrics_gateway_tls/certs/server.crt",
+        "line": 1,
+        "attributes": {
+          "is_ca": "true",
+          "key_format": "x509-certificate",
+          "not_after": "2029-03-10",
+          "signature_algorithm": "ECDSA-SHA256",
+          "subject_cn": "metrics.example.internal"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-key-material",
+        "action": "certificates-pki",
+        "title": "Replace the ECDSA-P256 key committed at go_metrics_gateway_tls/certs/server.crt:1",
+        "steps": [
+          "A ECDSA-P256 public key or certificate (x509-certificate) is committed at go_metrics_gateway_tls/certs/server.crt:1. Find what trusts it (pinned key, authorized_keys, JWKS, trust store).",
+          "Replace it with an ML-DSA key where the consumer supports it, otherwise ECDSA P-384 or RSA-3072+ as a stopgap. For a certificate, reissue at the next renewal with the new key.",
+          "If the consumer cannot change yet, record it in the mitigation plan."
+        ]
+      }
+    },
+    {
+      "rank": 11,
+      "tier": 2,
+      "flagged": false,
+      "score": 54,
+      "severity": "high",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "38e77d24b712e702",
+        "source": "repo",
+        "location": "go_metrics_gateway_tls/certs/server.key:1",
+        "usage": "signature",
+        "algorithm": "ECDSA-P256",
+        "key_bits": 256,
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "Private key file (ECDSA-P256) committed at go_metrics_gateway_tls/certs/server.key:1",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "fingerprint": "SHA256:ab4a6cfd9390f4269b919a4b0b28b3c5528af95a61c6fd539cca87354be0772d",
+        "path": "go_metrics_gateway_tls/certs/server.key",
+        "line": 1,
+        "attributes": {
+          "file_path": "go_metrics_gateway_tls/certs/server.key",
+          "key_format": "pkcs8",
+          "private_key_in_repo": "true"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-private-key",
+        "action": "certificates-pki",
+        "title": "Rotate the private key committed at go_metrics_gateway_tls/certs/server.key:1",
+        "steps": [
+          "A ECDSA-P256 private key (pkcs8) is committed at go_metrics_gateway_tls/certs/server.key:1. Treat it as compromised: anyone with read access to the repository or its history, forks and clones has it.",
+          "Rotate now: generate a new key outside the repository, deploy it, and revoke or stop trusting the old one (revoke its certificate, remove it from authorized_keys, JWKS or the service that trusts it).",
+          "Delete the file and remove it from history, e.g. git filter-repo --invert-paths --path go_metrics_gateway_tls/certs/server.key, then force-push and ask everyone to re-clone. Removing it from history does not undo the exposure, so rotate first.",
+          "Load keys at runtime from a secret manager or KMS (or an environment-injected file outside the repo). Add the path to .gitignore and enable secret scanning or a pre-commit hook.",
+          "For a test fixture, generate the key at test time (e.g. into a temporary directory) instead of committing it.",
+          "When you generate the replacement, prefer ML-DSA if the consumer supports it, otherwise ECDSA P-384 or RSA-3072+ as a stopgap."
+        ],
+        "references": [
+          "https://github.com/newren/git-filter-repo",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 12,
+      "tier": 2,
+      "flagged": false,
+      "score": 54,
+      "severity": "high",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "59b4290811fc2c1e",
+        "source": "repo",
+        "location": "go_orders_token_signer/internal/token/signer.go:20",
+        "usage": "signature",
+        "algorithm": "ECDSA-P256",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "ecdsa.GenerateKey (ECDSA-P256) at go_orders_token_signer/internal/token/signer.go:20",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "path": "go_orders_token_signer/internal/token/signer.go",
+        "line": 20,
+        "attributes": {
+          "language": "go",
+          "rule": "go-ecdsa-generate"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-signature-code",
+        "action": "certificates-pki",
+        "title": "Move the ECDSA-P256 signing key at go_orders_token_signer/internal/token/signer.go:20 to ML-DSA",
+        "steps": [
+          "This code creates or uses a ECDSA-P256 signing key.",
+          "Go: crypto/mldsa (Go 1.27+). Python and Node.js: check your library's ML-DSA support; for X.509, also check that every verifier accepts ML-DSA certificates.",
+          "Stopgap where ML-DSA is not available yet: ECDSA P-384 or RSA-3072+ (change the key size or curve at this line), and record the item in the mitigation plan."
+        ],
+        "references": [
+          "https://pkg.go.dev/crypto/mldsa",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 13,
+      "tier": 2,
+      "flagged": false,
+      "score": 54,
+      "severity": "high",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "aa4cfeb4879af3d0",
+        "source": "repo",
+        "location": "py_artifact_signer_cli/signer/keys.py:5",
+        "usage": "signature",
+        "algorithm": "Ed25519",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "cryptography Ed25519/Ed448/X25519/X448 keys (Ed25519) at py_artifact_signer_cli/signer/keys.py:5",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "path": "py_artifact_signer_cli/signer/keys.py",
+        "line": 5,
+        "attributes": {
+          "language": "python",
+          "rule": "py-okp"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-signature-code",
+        "action": "certificates-pki",
+        "title": "Move the Ed25519 signing key at py_artifact_signer_cli/signer/keys.py:5 to ML-DSA",
+        "steps": [
+          "This code creates or uses a Ed25519 signing key.",
+          "Go: crypto/mldsa (Go 1.27+). Python and Node.js: check your library's ML-DSA support; for X.509, also check that every verifier accepts ML-DSA certificates.",
+          "Stopgap where ML-DSA is not available yet: ECDSA P-384 or RSA-3072+ (change the key size or curve at this line), and record the item in the mitigation plan."
+        ],
+        "references": [
+          "https://pkg.go.dev/crypto/mldsa",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 14,
+      "tier": 2,
+      "flagged": false,
+      "score": 54,
+      "severity": "high",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "rsa-2048",
+        "rule_title": "Move RSA-2048 to RSA-3072+ or post-quantum",
+        "source": "NSA PP-26-4956 p.1 (algorithms not approved in CNSA 2.0 or 1.0) and p.7 Table II (CNSA 1.0 RSA minimum 3072 bits); p.2 footnote 3 (2048 may be required for legacy support) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "note": "Quantum-vulnerable and below the advisory's base size. Acceptable only for legacy compatibility."
+      },
+      "asset": {
+        "id": "217bbb0f93f5e7d7",
+        "source": "repo",
+        "location": "py_ledger_tokens/keys/jwt_signing.pem:1",
+        "usage": "signature",
+        "algorithm": "RSA-2048",
+        "key_bits": 2048,
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "Private key file (RSA-2048) committed at py_ledger_tokens/keys/jwt_signing.pem:1",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "fingerprint": "SHA256:495b2048833d5497d82329359a08fa9860d6511dc24abed614922273f879b634",
+        "path": "py_ledger_tokens/keys/jwt_signing.pem",
+        "line": 1,
+        "attributes": {
+          "file_path": "py_ledger_tokens/keys/jwt_signing.pem",
+          "key_format": "pkcs8",
+          "private_key_in_repo": "true"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-private-key",
+        "action": "certificates-pki",
+        "title": "Rotate the private key committed at py_ledger_tokens/keys/jwt_signing.pem:1",
+        "steps": [
+          "A RSA-2048 private key (pkcs8) is committed at py_ledger_tokens/keys/jwt_signing.pem:1. Treat it as compromised: anyone with read access to the repository or its history, forks and clones has it.",
+          "Rotate now: generate a new key outside the repository, deploy it, and revoke or stop trusting the old one (revoke its certificate, remove it from authorized_keys, JWKS or the service that trusts it).",
+          "Delete the file and remove it from history, e.g. git filter-repo --invert-paths --path py_ledger_tokens/keys/jwt_signing.pem, then force-push and ask everyone to re-clone. Removing it from history does not undo the exposure, so rotate first.",
+          "Load keys at runtime from a secret manager or KMS (or an environment-injected file outside the repo). Add the path to .gitignore and enable secret scanning or a pre-commit hook.",
+          "For a test fixture, generate the key at test time (e.g. into a temporary directory) instead of committing it.",
+          "When you generate the replacement, prefer ML-DSA if the consumer supports it, otherwise ECDSA P-384 or RSA-3072+ as a stopgap."
+        ],
+        "references": [
+          "https://github.com/newren/git-filter-repo",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 15,
+      "tier": 2,
+      "flagged": false,
+      "score": 54,
+      "severity": "high",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "rsa-2048",
+        "rule_title": "Move RSA-2048 to RSA-3072+ or post-quantum",
+        "source": "NSA PP-26-4956 p.1 (algorithms not approved in CNSA 2.0 or 1.0) and p.7 Table II (CNSA 1.0 RSA minimum 3072 bits); p.2 footnote 3 (2048 may be required for legacy support) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "note": "Quantum-vulnerable and below the advisory's base size. Acceptable only for legacy compatibility."
+      },
+      "asset": {
+        "id": "130b6e30c25344bd",
+        "source": "repo",
+        "location": "rs_ingest_rustls/certs/server.crt:1",
+        "usage": "certificate",
+        "algorithm": "RSA-2048",
+        "key_bits": 2048,
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "Certificate (RSA-2048, expires 2028-01-07) committed at rs_ingest_rustls/certs/server.crt:1",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "fingerprint": "SHA256:b0d44b66fad7e836bff873b1374cdfbfbb3c114555066f96f82be08b0c3d0421",
+        "path": "rs_ingest_rustls/certs/server.crt",
+        "line": 1,
+        "attributes": {
+          "is_ca": "true",
+          "key_format": "x509-certificate",
+          "not_after": "2028-01-07",
+          "signature_algorithm": "SHA256-RSA",
+          "subject_cn": "ingest.example.internal"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-key-material",
+        "action": "certificates-pki",
+        "title": "Replace the RSA-2048 key committed at rs_ingest_rustls/certs/server.crt:1",
+        "steps": [
+          "A RSA-2048 public key or certificate (x509-certificate) is committed at rs_ingest_rustls/certs/server.crt:1. Find what trusts it (pinned key, authorized_keys, JWKS, trust store).",
+          "Replace it with an ML-DSA key where the consumer supports it, otherwise ECDSA P-384 or RSA-3072+ as a stopgap. For a certificate, reissue at the next renewal with the new key.",
+          "If the consumer cannot change yet, record it in the mitigation plan."
+        ]
+      }
+    },
+    {
+      "rank": 16,
+      "tier": 2,
+      "flagged": false,
+      "score": 54,
+      "severity": "high",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "rsa-2048",
+        "rule_title": "Move RSA-2048 to RSA-3072+ or post-quantum",
+        "source": "NSA PP-26-4956 p.1 (algorithms not approved in CNSA 2.0 or 1.0) and p.7 Table II (CNSA 1.0 RSA minimum 3072 bits); p.2 footnote 3 (2048 may be required for legacy support) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "note": "Quantum-vulnerable and below the advisory's base size. Acceptable only for legacy compatibility."
+      },
+      "asset": {
+        "id": "2b16d6aa20094227",
+        "source": "repo",
+        "location": "rs_ingest_rustls/certs/server.key:1",
+        "usage": "signature",
+        "algorithm": "RSA-2048",
+        "key_bits": 2048,
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "Private key file (RSA-2048) committed at rs_ingest_rustls/certs/server.key:1",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "fingerprint": "SHA256:b0d44b66fad7e836bff873b1374cdfbfbb3c114555066f96f82be08b0c3d0421",
+        "path": "rs_ingest_rustls/certs/server.key",
+        "line": 1,
+        "attributes": {
+          "file_path": "rs_ingest_rustls/certs/server.key",
+          "key_format": "pkcs8",
+          "private_key_in_repo": "true"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-private-key",
+        "action": "certificates-pki",
+        "title": "Rotate the private key committed at rs_ingest_rustls/certs/server.key:1",
+        "steps": [
+          "A RSA-2048 private key (pkcs8) is committed at rs_ingest_rustls/certs/server.key:1. Treat it as compromised: anyone with read access to the repository or its history, forks and clones has it.",
+          "Rotate now: generate a new key outside the repository, deploy it, and revoke or stop trusting the old one (revoke its certificate, remove it from authorized_keys, JWKS or the service that trusts it).",
+          "Delete the file and remove it from history, e.g. git filter-repo --invert-paths --path rs_ingest_rustls/certs/server.key, then force-push and ask everyone to re-clone. Removing it from history does not undo the exposure, so rotate first.",
+          "Load keys at runtime from a secret manager or KMS (or an environment-injected file outside the repo). Add the path to .gitignore and enable secret scanning or a pre-commit hook.",
+          "For a test fixture, generate the key at test time (e.g. into a temporary directory) instead of committing it.",
+          "When you generate the replacement, prefer ML-DSA if the consumer supports it, otherwise ECDSA P-384 or RSA-3072+ as a stopgap."
+        ],
+        "references": [
+          "https://github.com/newren/git-filter-repo",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 17,
+      "tier": 2,
+      "flagged": false,
+      "score": 48,
+      "severity": "medium",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "b056062b45bca67d",
+        "source": "repo",
+        "location": "py_fleet_deploy/known_hosts:1",
+        "usage": "host-key",
+        "algorithm": "Ed25519",
+        "key_bits": 256,
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "SSH public key (Ed25519) committed at py_fleet_deploy/known_hosts:1",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "fingerprint": "SHA256:Xf3yoxNRXZQMbwmoB9t7KlB1s9kGcg+omnfjXz4zW/I",
+        "path": "py_fleet_deploy/known_hosts",
+        "line": 1,
+        "attributes": {
+          "key_format": "openssh-public-key",
+          "ssh_key_type": "ssh-ed25519"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-key-material",
+        "action": "certificates-pki",
+        "title": "Replace the Ed25519 key committed at py_fleet_deploy/known_hosts:1",
+        "steps": [
+          "A Ed25519 public key or certificate (openssh-public-key) is committed at py_fleet_deploy/known_hosts:1. Find what trusts it (pinned key, authorized_keys, JWKS, trust store).",
+          "Replace it with an ML-DSA key where the consumer supports it, otherwise ECDSA P-384 or RSA-3072+ as a stopgap. For a certificate, reissue at the next renewal with the new key.",
+          "If the consumer cannot change yet, record it in the mitigation plan."
+        ]
+      }
+    },
+    {
+      "rank": 18,
+      "tier": 2,
+      "flagged": false,
+      "score": 48,
+      "severity": "medium",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "31c3135312542ab7",
+        "source": "repo",
+        "location": "py_fleet_deploy/known_hosts:2",
+        "usage": "host-key",
+        "algorithm": "ECDSA-P256",
+        "key_bits": 256,
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "SSH public key (ECDSA-P256) committed at py_fleet_deploy/known_hosts:2",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "fingerprint": "SHA256:QVrWsNEc2OhIThIabs1u+HUOx1VL2A/0EV80GxM5lk8",
+        "path": "py_fleet_deploy/known_hosts",
+        "line": 2,
+        "attributes": {
+          "key_format": "openssh-public-key",
+          "ssh_key_type": "ecdsa-sha2-nistp256"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-key-material",
+        "action": "certificates-pki",
+        "title": "Replace the ECDSA-P256 key committed at py_fleet_deploy/known_hosts:2",
+        "steps": [
+          "A ECDSA-P256 public key or certificate (openssh-public-key) is committed at py_fleet_deploy/known_hosts:2. Find what trusts it (pinned key, authorized_keys, JWKS, trust store).",
+          "Replace it with an ML-DSA key where the consumer supports it, otherwise ECDSA P-384 or RSA-3072+ as a stopgap. For a certificate, reissue at the next renewal with the new key.",
+          "If the consumer cannot change yet, record it in the mitigation plan."
+        ]
+      }
+    },
+    {
+      "rank": 19,
+      "tier": 2,
+      "flagged": false,
+      "score": 54,
+      "severity": "high",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "9f391d6c38413b2f",
+        "source": "repo",
+        "location": "go_backup_sftp/go.mod:3",
+        "usage": "key-exchange",
+        "algorithm": "X25519",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "go.mod declares go 1.23; built as a main module, crypto/tls keeps X25519MLKEM768 off by default (on by default from go 1.24) at go_backup_sftp/go.mod:3",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "medium",
+        "product": "go 1.23",
+        "path": "go_backup_sftp/go.mod",
+        "line": 3,
+        "attributes": {
+          "go_directive": "1.23",
+          "go_version": "1.23"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-go-directive",
+        "action": "upgrade",
+        "title": "Raise the go directive in go_backup_sftp/go.mod:3 to 1.24 or later",
+        "steps": [
+          "go.mod says go 1.23. For a main module the go line selects GODEBUG defaults, so crypto/tls keeps post-quantum key exchange (X25519MLKEM768) off even when built with a newer toolchain.",
+          "Change the line to go 1.24 or later (go mod edit -go=1.24) and build with Go 1.24+. Go 1.26+ also offers SecP384r1MLKEM1024 for CNSA 2.0.",
+          "Run the tests, then run pq-inventory against the deployed endpoint to confirm the negotiated group is X25519MLKEM768."
+        ],
+        "references": [
+          "https://go.dev/doc/godebug",
+          "https://pkg.go.dev/crypto/tls#Config.CurvePreferences"
+        ]
+      }
+    },
+    {
+      "rank": 20,
+      "tier": 2,
+      "flagged": false,
+      "score": 54,
+      "severity": "high",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "4f9b9efd91c447aa",
+        "source": "repo",
+        "location": "go_kms_envelope/go.mod:3",
+        "usage": "key-exchange",
+        "algorithm": "X25519",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "go.mod declares go 1.23; built as a main module, crypto/tls keeps X25519MLKEM768 off by default (on by default from go 1.24) at go_kms_envelope/go.mod:3",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "medium",
+        "product": "go 1.23",
+        "path": "go_kms_envelope/go.mod",
+        "line": 3,
+        "attributes": {
+          "go_directive": "1.23",
+          "go_version": "1.23"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-go-directive",
+        "action": "upgrade",
+        "title": "Raise the go directive in go_kms_envelope/go.mod:3 to 1.24 or later",
+        "steps": [
+          "go.mod says go 1.23. For a main module the go line selects GODEBUG defaults, so crypto/tls keeps post-quantum key exchange (X25519MLKEM768) off even when built with a newer toolchain.",
+          "Change the line to go 1.24 or later (go mod edit -go=1.24) and build with Go 1.24+. Go 1.26+ also offers SecP384r1MLKEM1024 for CNSA 2.0.",
+          "Run the tests, then run pq-inventory against the deployed endpoint to confirm the negotiated group is X25519MLKEM768."
+        ],
+        "references": [
+          "https://go.dev/doc/godebug",
+          "https://pkg.go.dev/crypto/tls#Config.CurvePreferences"
+        ]
+      }
+    },
+    {
+      "rank": 21,
+      "tier": 2,
+      "flagged": false,
+      "score": 54,
+      "severity": "high",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "ae318463d0d11d09",
+        "source": "repo",
+        "location": "go_orders_token_signer/go.mod:3",
+        "usage": "key-exchange",
+        "algorithm": "X25519",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "go.mod declares go 1.23; built as a main module, crypto/tls keeps X25519MLKEM768 off by default (on by default from go 1.24) at go_orders_token_signer/go.mod:3",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "medium",
+        "product": "go 1.23",
+        "path": "go_orders_token_signer/go.mod",
+        "line": 3,
+        "attributes": {
+          "go_directive": "1.23",
+          "go_version": "1.23"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-go-directive",
+        "action": "upgrade",
+        "title": "Raise the go directive in go_orders_token_signer/go.mod:3 to 1.24 or later",
+        "steps": [
+          "go.mod says go 1.23. For a main module the go line selects GODEBUG defaults, so crypto/tls keeps post-quantum key exchange (X25519MLKEM768) off even when built with a newer toolchain.",
+          "Change the line to go 1.24 or later (go mod edit -go=1.24) and build with Go 1.24+. Go 1.26+ also offers SecP384r1MLKEM1024 for CNSA 2.0.",
+          "Run the tests, then run pq-inventory against the deployed endpoint to confirm the negotiated group is X25519MLKEM768."
+        ],
+        "references": [
+          "https://go.dev/doc/godebug",
+          "https://pkg.go.dev/crypto/tls#Config.CurvePreferences"
+        ]
+      }
+    },
+    {
+      "rank": 22,
+      "tier": 2,
+      "flagged": false,
+      "score": 46,
+      "severity": "medium",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "26081380966541b4",
+        "source": "repo",
+        "location": "js_device_pairing/src/keystore.js:11",
+        "usage": "signature",
+        "algorithm": "ECDSA-P256",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "crypto.generateKeyPair (ECDSA-P256) at js_device_pairing/src/keystore.js:11",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "medium",
+        "path": "js_device_pairing/src/keystore.js",
+        "line": 11,
+        "attributes": {
+          "language": "javascript",
+          "rule": "node-generate-keypair"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-signature-code",
+        "action": "certificates-pki",
+        "title": "Move the ECDSA-P256 signing key at js_device_pairing/src/keystore.js:11 to ML-DSA",
+        "steps": [
+          "This code creates or uses a ECDSA-P256 signing key.",
+          "Go: crypto/mldsa (Go 1.27+). Python and Node.js: check your library's ML-DSA support; for X.509, also check that every verifier accepts ML-DSA certificates.",
+          "Stopgap where ML-DSA is not available yet: ECDSA P-384 or RSA-3072+ (change the key size or curve at this line), and record the item in the mitigation plan."
+        ],
+        "references": [
+          "https://pkg.go.dev/crypto/mldsa",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 23,
+      "tier": 2,
+      "flagged": false,
+      "score": 46,
+      "severity": "medium",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "rsa-unknown-size",
+        "rule_title": "Confirm the RSA key size",
+        "source": "NSA PP-26-4956 p.2 https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "note": "Key size not observed. Treated as RSA-2048 until confirmed."
+      },
+      "asset": {
+        "id": "c01460e6bdf9599b",
+        "source": "repo",
+        "location": "py_artifact_signer_cli/signer/keys.py:16",
+        "usage": "signature",
+        "algorithm": "RSA",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "RSA signature padding (PSS / PKCS#1 v1.5) (RSA) at py_artifact_signer_cli/signer/keys.py:16",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "medium",
+        "path": "py_artifact_signer_cli/signer/keys.py",
+        "line": 16,
+        "attributes": {
+          "language": "python",
+          "rule": "py-rsa-sign"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-signature-code",
+        "action": "certificates-pki",
+        "title": "Move the RSA signing key at py_artifact_signer_cli/signer/keys.py:16 to ML-DSA",
+        "steps": [
+          "This code creates or uses a RSA signing key.",
+          "Go: crypto/mldsa (Go 1.27+). Python and Node.js: check your library's ML-DSA support; for X.509, also check that every verifier accepts ML-DSA certificates.",
+          "Stopgap where ML-DSA is not available yet: ECDSA P-384 or RSA-3072+ (change the key size or curve at this line), and record the item in the mitigation plan."
+        ],
+        "references": [
+          "https://pkg.go.dev/crypto/mldsa",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 24,
+      "tier": 2,
+      "flagged": false,
+      "score": 46,
+      "severity": "medium",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "b90d629ed7c474aa",
+        "source": "repo",
+        "location": "py_django_clinic_api/patients/management/commands/rotate_jwt_key.py:16",
+        "usage": "signature",
+        "algorithm": "ECDSA-P256",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "cryptography ec.generate_private_key (ECDSA-P256) at py_django_clinic_api/patients/management/commands/rotate_jwt_key.py:16",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "medium",
+        "path": "py_django_clinic_api/patients/management/commands/rotate_jwt_key.py",
+        "line": 16,
+        "attributes": {
+          "language": "python",
+          "rule": "py-ec-generate"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-signature-code",
+        "action": "certificates-pki",
+        "title": "Move the ECDSA-P256 signing key at py_django_clinic_api/patients/management/commands/rotate_jwt_key.py:16 to ML-DSA",
+        "steps": [
+          "This code creates or uses a ECDSA-P256 signing key.",
+          "Go: crypto/mldsa (Go 1.27+). Python and Node.js: check your library's ML-DSA support; for X.509, also check that every verifier accepts ML-DSA certificates.",
+          "Stopgap where ML-DSA is not available yet: ECDSA P-384 or RSA-3072+ (change the key size or curve at this line), and record the item in the mitigation plan."
+        ],
+        "references": [
+          "https://pkg.go.dev/crypto/mldsa",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 25,
+      "tier": 2,
+      "flagged": false,
+      "score": 46,
+      "severity": "medium",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "rsa-unknown-size",
+        "rule_title": "Confirm the RSA key size",
+        "source": "NSA PP-26-4956 p.2 https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "note": "Key size not observed. Treated as RSA-2048 until confirmed."
+      },
+      "asset": {
+        "id": "bbc24cc385ad52b9",
+        "source": "repo",
+        "location": "py_fleet_deploy/deploy.py:11",
+        "usage": "signature",
+        "algorithm": "RSA",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "paramiko SSH key class (RSA) at py_fleet_deploy/deploy.py:11",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "medium",
+        "path": "py_fleet_deploy/deploy.py",
+        "line": 11,
+        "attributes": {
+          "language": "python",
+          "rule": "paramiko-key"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-signature-code",
+        "action": "certificates-pki",
+        "title": "Move the RSA signing key at py_fleet_deploy/deploy.py:11 to ML-DSA",
+        "steps": [
+          "This code creates or uses a RSA signing key.",
+          "Go: crypto/mldsa (Go 1.27+). Python and Node.js: check your library's ML-DSA support; for X.509, also check that every verifier accepts ML-DSA certificates.",
+          "Stopgap where ML-DSA is not available yet: ECDSA P-384 or RSA-3072+ (change the key size or curve at this line), and record the item in the mitigation plan."
+        ],
+        "references": [
+          "https://pkg.go.dev/crypto/mldsa",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 26,
+      "tier": 2,
+      "flagged": false,
+      "score": 46,
+      "severity": "medium",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "ecc-not-approved",
+        "rule_title": "Move to P-384 or post-quantum key exchange and signatures",
+        "source": "NSA PP-26-4956 p.1 (elliptic curves other than P-384 or P-521, and EdDSA, are not approved in CNSA 2.0 or 1.0) and p.2 (remove all weaker elliptic-curve options) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "rationale": "These curves are weakened by a classical attack. The advisory itself gives no reason.",
+        "rationale_basis": "inference",
+        "rationale_source": "Filippo Valsorda, 'What to Make of the NSA Advisory' (2026-12-02) https://words.filippo.io/nsa-advisory/"
+      },
+      "asset": {
+        "id": "b6597b171440e154",
+        "source": "repo",
+        "location": "py_webhook_relay/relay/signing.py:10",
+        "usage": "signature",
+        "algorithm": "ECDSA-P256",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "cryptography ec.generate_private_key (ECDSA-P256) at py_webhook_relay/relay/signing.py:10",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "medium",
+        "path": "py_webhook_relay/relay/signing.py",
+        "line": 10,
+        "attributes": {
+          "language": "python",
+          "rule": "py-ec-generate"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-signature-code",
+        "action": "certificates-pki",
+        "title": "Move the ECDSA-P256 signing key at py_webhook_relay/relay/signing.py:10 to ML-DSA",
+        "steps": [
+          "This code creates or uses a ECDSA-P256 signing key.",
+          "Go: crypto/mldsa (Go 1.27+). Python and Node.js: check your library's ML-DSA support; for X.509, also check that every verifier accepts ML-DSA certificates.",
+          "Stopgap where ML-DSA is not available yet: ECDSA P-384 or RSA-3072+ (change the key size or curve at this line), and record the item in the mitigation plan."
+        ],
+        "references": [
+          "https://pkg.go.dev/crypto/mldsa",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 27,
+      "tier": 2,
+      "flagged": false,
+      "score": 33,
+      "severity": "medium",
+      "classification": {
+        "status": "at-risk",
+        "basis": "guidance",
+        "rule_id": "rsa-2048",
+        "rule_title": "Move RSA-2048 to RSA-3072+ or post-quantum",
+        "source": "NSA PP-26-4956 p.1 (algorithms not approved in CNSA 2.0 or 1.0) and p.7 Table II (CNSA 1.0 RSA minimum 3072 bits); p.2 footnote 3 (2048 may be required for legacy support) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "note": "Quantum-vulnerable and below the advisory's base size. Acceptable only for legacy compatibility."
+      },
+      "asset": {
+        "id": "b1add914201e7660",
+        "source": "repo",
+        "location": "py_telemetry_channel/tests/test_handshake.py:15",
+        "usage": "signature",
+        "algorithm": "RSA-2048",
+        "key_bits": 2048,
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "cryptography rsa.generate_private_key (RSA-2048) at py_telemetry_channel/tests/test_handshake.py:15",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "low",
+        "path": "py_telemetry_channel/tests/test_handshake.py",
+        "line": 15,
+        "attributes": {
+          "in_test_path": "true",
+          "language": "python",
+          "rule": "py-rsa-generate"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-signature-code",
+        "action": "certificates-pki",
+        "title": "Move the RSA-2048 signing key at py_telemetry_channel/tests/test_handshake.py:15 to ML-DSA",
+        "steps": [
+          "This code creates or uses a RSA-2048 signing key.",
+          "Go: crypto/mldsa (Go 1.27+). Python and Node.js: check your library's ML-DSA support; for X.509, also check that every verifier accepts ML-DSA certificates.",
+          "Stopgap where ML-DSA is not available yet: ECDSA P-384 or RSA-3072+ (change the key size or curve at this line), and record the item in the mitigation plan."
+        ],
+        "references": [
+          "https://pkg.go.dev/crypto/mldsa",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 28,
+      "tier": 3,
+      "flagged": false,
+      "factors": [
+        {
+          "name": "widely-depended-on",
+          "source": "inferred: runtime or toolchain that everything in this project is built on or runs on",
+          "inferred": true
+        }
+      ],
+      "score": 23,
+      "severity": "low",
+      "classification": {
+        "status": "stopgap",
+        "basis": "inference",
+        "rule_id": "library-classical-only",
+        "rule_title": "Upgrade to a post-quantum capable library",
+        "source": "NSA PP-26-4956 p.1 (inventory where cryptography is used) and p.2 (enable PQC) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml",
+        "note": "This version of the library, toolchain or runtime has no ML-KEM, ML-DSA or default hybrid key exchange, so nothing built on it can move to post-quantum until it is upgraded or replaced. A manifest does not show which of its functions you call: the status is a planning signal (inventory and plan the upgrade), not evidence that a non-approved algorithm is in use.\n"
+      },
+      "asset": {
+        "id": "095c93f0d3422023",
+        "source": "repo",
+        "location": "go_backup_sftp/go.mod:3",
+        "usage": "library",
+        "algorithm": "classical-only-library",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "go 1.23 at go_backup_sftp/go.mod:3: below 1.24, the first version with X25519MLKEM768 on by default in crypto/tls; crypto/mlkem (table source: https://go.dev/doc/go1.24)",
+          "observed_at": "2026-12-06T14:15:16.658575Z"
+        },
+        "confidence": "high",
+        "product": "go",
+        "tags": [
+          "widely-depended-on"
+        ],
+        "tag_sources": {
+          "widely-depended-on": "inferred: runtime or toolchain that everything in this project is built on or runs on"
+        },
+        "path": "go_backup_sftp/go.mod",
+        "line": 3,
+        "attributes": {
+          "ecosystem": "runtime",
+          "go_directive": "1.23",
+          "kind": "runtime",
+          "manifest": "go.mod",
+          "min_pq_version": "1.24",
+          "note": "The go line of the main module selects the default (GODEBUG tlsmlkem, changed in 1.24). SecP256r1MLKEM768 and SecP384r1MLKEM1024 come with Go 1.26 (https://go.dev/doc/go1.26); crypto/mldsa and ML-DSA in crypto/x509 and crypto/tls come with Go 1.27 (https://go.dev/doc/go1.27).",
+          "pq_feature": "X25519MLKEM768 on by default in crypto/tls; crypto/mlkem",
+          "pq_support": "from-version",
+          "product": "go",
+          "product_version": "1.23",
+          "system_type": "library",
+          "table_source": "https://go.dev/doc/go1.24",
+          "what": "Go toolchain and standard library (crypto/tls, crypto/mlkem, crypto/mldsa)"
+        }
+      },
+      "fix": {
+        "recipe_id": "packages-runtime-upgrade",
+        "action": "upgrade",
+        "title": "Upgrade go from 1.23 to 1.24 or later",
+        "steps": [
+          "go 1.23 at go_backup_sftp/go.mod:3 is below 1.24, the first version with: X25519MLKEM768 on by default in crypto/tls; crypto/mlkem. Source: https://go.dev/doc/go1.24",
+          "Go: set the go line in go.mod to 1.24 or later and build with that toolchain; crypto/tls then offers X25519MLKEM768 unless CurvePreferences or GODEBUG tlsmlkem=0 turns it off. Go 1.26 adds SecP384r1MLKEM1024 and Go 1.27 adds crypto/mldsa.",
+          "Node.js: move to 22.20.0 or later on the 22 line, or 24.5.0 or later (official builds bundle OpenSSL 3.5), then check with: node -p process.versions.openssl",
+          "Java: move to JDK 24 or later for the ML-KEM and ML-DSA APIs, and JDK 27 or later for hybrid TLS 1.3 key exchange by default. OpenSSL-based stacks: move to OpenSSL 3.5 or later.",
+          "If the finding is a Dockerfile FROM line, change the image tag, rebuild, and redeploy. Then run pq-inventory with --domains against the service to confirm what it negotiates."
+        ],
+        "references": [
+          "https://go.dev/doc/go1.24",
+          "https://nodejs.org/en/blog/release/v22.20.0",
+          "https://openjdk.org/jeps/496",
+          "https://openjdk.org/jeps/527",
+          "https://openssl-library.org/news/openssl-3.5-notes/",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 29,
+      "tier": 3,
+      "flagged": false,
+      "factors": [
+        {
+          "name": "widely-depended-on",
+          "source": "inferred: runtime or toolchain that everything in this project is built on or runs on",
+          "inferred": true
+        }
+      ],
+      "score": 23,
+      "severity": "low",
+      "classification": {
+        "status": "stopgap",
+        "basis": "inference",
+        "rule_id": "library-classical-only",
+        "rule_title": "Upgrade to a post-quantum capable library",
+        "source": "NSA PP-26-4956 p.1 (inventory where cryptography is used) and p.2 (enable PQC) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml",
+        "note": "This version of the library, toolchain or runtime has no ML-KEM, ML-DSA or default hybrid key exchange, so nothing built on it can move to post-quantum until it is upgraded or replaced. A manifest does not show which of its functions you call: the status is a planning signal (inventory and plan the upgrade), not evidence that a non-approved algorithm is in use.\n"
+      },
+      "asset": {
+        "id": "ca426b01638b6dab",
+        "source": "repo",
+        "location": "go_kms_envelope/go.mod:3",
+        "usage": "library",
+        "algorithm": "classical-only-library",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "go 1.23 at go_kms_envelope/go.mod:3: below 1.24, the first version with X25519MLKEM768 on by default in crypto/tls; crypto/mlkem (table source: https://go.dev/doc/go1.24)",
+          "observed_at": "2026-12-06T14:15:16.658581Z"
+        },
+        "confidence": "high",
+        "product": "go",
+        "tags": [
+          "widely-depended-on"
+        ],
+        "tag_sources": {
+          "widely-depended-on": "inferred: runtime or toolchain that everything in this project is built on or runs on"
+        },
+        "path": "go_kms_envelope/go.mod",
+        "line": 3,
+        "attributes": {
+          "ecosystem": "runtime",
+          "go_directive": "1.23",
+          "kind": "runtime",
+          "manifest": "go.mod",
+          "min_pq_version": "1.24",
+          "note": "The go line of the main module selects the default (GODEBUG tlsmlkem, changed in 1.24). SecP256r1MLKEM768 and SecP384r1MLKEM1024 come with Go 1.26 (https://go.dev/doc/go1.26); crypto/mldsa and ML-DSA in crypto/x509 and crypto/tls come with Go 1.27 (https://go.dev/doc/go1.27).",
+          "pq_feature": "X25519MLKEM768 on by default in crypto/tls; crypto/mlkem",
+          "pq_support": "from-version",
+          "product": "go",
+          "product_version": "1.23",
+          "system_type": "library",
+          "table_source": "https://go.dev/doc/go1.24",
+          "what": "Go toolchain and standard library (crypto/tls, crypto/mlkem, crypto/mldsa)"
+        }
+      },
+      "fix": {
+        "recipe_id": "packages-runtime-upgrade",
+        "action": "upgrade",
+        "title": "Upgrade go from 1.23 to 1.24 or later",
+        "steps": [
+          "go 1.23 at go_kms_envelope/go.mod:3 is below 1.24, the first version with: X25519MLKEM768 on by default in crypto/tls; crypto/mlkem. Source: https://go.dev/doc/go1.24",
+          "Go: set the go line in go.mod to 1.24 or later and build with that toolchain; crypto/tls then offers X25519MLKEM768 unless CurvePreferences or GODEBUG tlsmlkem=0 turns it off. Go 1.26 adds SecP384r1MLKEM1024 and Go 1.27 adds crypto/mldsa.",
+          "Node.js: move to 22.20.0 or later on the 22 line, or 24.5.0 or later (official builds bundle OpenSSL 3.5), then check with: node -p process.versions.openssl",
+          "Java: move to JDK 24 or later for the ML-KEM and ML-DSA APIs, and JDK 27 or later for hybrid TLS 1.3 key exchange by default. OpenSSL-based stacks: move to OpenSSL 3.5 or later.",
+          "If the finding is a Dockerfile FROM line, change the image tag, rebuild, and redeploy. Then run pq-inventory with --domains against the service to confirm what it negotiates."
+        ],
+        "references": [
+          "https://go.dev/doc/go1.24",
+          "https://nodejs.org/en/blog/release/v22.20.0",
+          "https://openjdk.org/jeps/496",
+          "https://openjdk.org/jeps/527",
+          "https://openssl-library.org/news/openssl-3.5-notes/",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 30,
+      "tier": 3,
+      "flagged": false,
+      "factors": [
+        {
+          "name": "widely-depended-on",
+          "source": "inferred: runtime or toolchain that everything in this project is built on or runs on",
+          "inferred": true
+        }
+      ],
+      "score": 23,
+      "severity": "low",
+      "classification": {
+        "status": "stopgap",
+        "basis": "inference",
+        "rule_id": "library-classical-only",
+        "rule_title": "Upgrade to a post-quantum capable library",
+        "source": "NSA PP-26-4956 p.1 (inventory where cryptography is used) and p.2 (enable PQC) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml",
+        "note": "This version of the library, toolchain or runtime has no ML-KEM, ML-DSA or default hybrid key exchange, so nothing built on it can move to post-quantum until it is upgraded or replaced. A manifest does not show which of its functions you call: the status is a planning signal (inventory and plan the upgrade), not evidence that a non-approved algorithm is in use.\n"
+      },
+      "asset": {
+        "id": "30b1dde849c6b92a",
+        "source": "repo",
+        "location": "go_orders_token_signer/go.mod:3",
+        "usage": "library",
+        "algorithm": "classical-only-library",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "go 1.23 at go_orders_token_signer/go.mod:3: below 1.24, the first version with X25519MLKEM768 on by default in crypto/tls; crypto/mlkem (table source: https://go.dev/doc/go1.24)",
+          "observed_at": "2026-12-06T14:15:16.658586Z"
+        },
+        "confidence": "high",
+        "product": "go",
+        "tags": [
+          "widely-depended-on"
+        ],
+        "tag_sources": {
+          "widely-depended-on": "inferred: runtime or toolchain that everything in this project is built on or runs on"
+        },
+        "path": "go_orders_token_signer/go.mod",
+        "line": 3,
+        "attributes": {
+          "ecosystem": "runtime",
+          "go_directive": "1.23",
+          "kind": "runtime",
+          "manifest": "go.mod",
+          "min_pq_version": "1.24",
+          "note": "The go line of the main module selects the default (GODEBUG tlsmlkem, changed in 1.24). SecP256r1MLKEM768 and SecP384r1MLKEM1024 come with Go 1.26 (https://go.dev/doc/go1.26); crypto/mldsa and ML-DSA in crypto/x509 and crypto/tls come with Go 1.27 (https://go.dev/doc/go1.27).",
+          "pq_feature": "X25519MLKEM768 on by default in crypto/tls; crypto/mlkem",
+          "pq_support": "from-version",
+          "product": "go",
+          "product_version": "1.23",
+          "system_type": "library",
+          "table_source": "https://go.dev/doc/go1.24",
+          "what": "Go toolchain and standard library (crypto/tls, crypto/mlkem, crypto/mldsa)"
+        }
+      },
+      "fix": {
+        "recipe_id": "packages-runtime-upgrade",
+        "action": "upgrade",
+        "title": "Upgrade go from 1.23 to 1.24 or later",
+        "steps": [
+          "go 1.23 at go_orders_token_signer/go.mod:3 is below 1.24, the first version with: X25519MLKEM768 on by default in crypto/tls; crypto/mlkem. Source: https://go.dev/doc/go1.24",
+          "Go: set the go line in go.mod to 1.24 or later and build with that toolchain; crypto/tls then offers X25519MLKEM768 unless CurvePreferences or GODEBUG tlsmlkem=0 turns it off. Go 1.26 adds SecP384r1MLKEM1024 and Go 1.27 adds crypto/mldsa.",
+          "Node.js: move to 22.20.0 or later on the 22 line, or 24.5.0 or later (official builds bundle OpenSSL 3.5), then check with: node -p process.versions.openssl",
+          "Java: move to JDK 24 or later for the ML-KEM and ML-DSA APIs, and JDK 27 or later for hybrid TLS 1.3 key exchange by default. OpenSSL-based stacks: move to OpenSSL 3.5 or later.",
+          "If the finding is a Dockerfile FROM line, change the image tag, rebuild, and redeploy. Then run pq-inventory with --domains against the service to confirm what it negotiates."
+        ],
+        "references": [
+          "https://go.dev/doc/go1.24",
+          "https://nodejs.org/en/blog/release/v22.20.0",
+          "https://openjdk.org/jeps/496",
+          "https://openjdk.org/jeps/527",
+          "https://openssl-library.org/news/openssl-3.5-notes/",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 31,
+      "tier": 3,
+      "flagged": false,
+      "score": 26,
+      "severity": "medium",
+      "classification": {
+        "status": "stopgap",
+        "basis": "guidance",
+        "rule_id": "classical-stopgap",
+        "rule_title": "RSA-3072+ and P-384 as stopgaps",
+        "source": "NSA PP-26-4956 p.2 (RSA-3072 or P-384 as base size) and p.7 (CNSA 1.0) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "note": "Still quantum-vulnerable (harvest now, decrypt later). Acceptable while you migrate to ML-KEM / ML-DSA."
+      },
+      "asset": {
+        "id": "6f716ae38c8e0816",
+        "source": "repo",
+        "location": "ts_notes_e2ee_client/src/crypto/algorithms.ts:5",
+        "usage": "key-exchange",
+        "algorithm": "RSA-3072",
+        "key_bits": 3072,
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "WebCrypto algorithm (RSA-3072) at ts_notes_e2ee_client/src/crypto/algorithms.ts:5",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "path": "ts_notes_e2ee_client/src/crypto/algorithms.ts",
+        "line": 5,
+        "attributes": {
+          "language": "javascript",
+          "rule": "webcrypto"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-stopgap",
+        "action": "upgrade",
+        "title": "Keep RSA-3072 at ts_notes_e2ee_client/src/crypto/algorithms.ts:5 for now; plan the post-quantum replacement",
+        "steps": [
+          "RSA-3072 is an acceptable stopgap under this profile.",
+          "Plan the move to ML-KEM (key exchange) or ML-DSA (signatures) when the library and its peers support it."
+        ]
+      }
+    },
+    {
+      "rank": 32,
+      "tier": 3,
+      "flagged": false,
+      "score": 22,
+      "severity": "low",
+      "classification": {
+        "status": "stopgap",
+        "basis": "guidance",
+        "rule_id": "classical-stopgap",
+        "rule_title": "RSA-3072+ and P-384 as stopgaps",
+        "source": "NSA PP-26-4956 p.2 (RSA-3072 or P-384 as base size) and p.7 (CNSA 1.0) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "note": "Still quantum-vulnerable (harvest now, decrypt later). Acceptable while you migrate to ML-KEM / ML-DSA."
+      },
+      "asset": {
+        "id": "a176c6b328cb3cde",
+        "source": "repo",
+        "location": "cfg_committed_pki_material/deploy/tls/ca.crt:1",
+        "usage": "certificate",
+        "algorithm": "RSA-3072",
+        "key_bits": 3072,
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "Certificate (RSA-3072, expires 2036-12-03) committed at cfg_committed_pki_material/deploy/tls/ca.crt:1",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "fingerprint": "SHA256:c483d6f80827f1881664a246a36ec8438b307890e66d1bffe1489037712bf050",
+        "path": "cfg_committed_pki_material/deploy/tls/ca.crt",
+        "line": 1,
+        "attributes": {
+          "is_ca": "true",
+          "key_format": "x509-certificate",
+          "not_after": "2036-12-03",
+          "signature_algorithm": "SHA256-RSA",
+          "subject_cn": "Example Internal Root"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-stopgap",
+        "action": "upgrade",
+        "title": "Keep RSA-3072 at cfg_committed_pki_material/deploy/tls/ca.crt:1 for now; plan the post-quantum replacement",
+        "steps": [
+          "RSA-3072 is an acceptable stopgap under this profile.",
+          "Plan the move to ML-KEM (key exchange) or ML-DSA (signatures) when the library and its peers support it."
+        ]
+      }
+    },
+    {
+      "rank": 33,
+      "tier": 3,
+      "flagged": false,
+      "score": 22,
+      "severity": "low",
+      "classification": {
+        "status": "stopgap",
+        "basis": "guidance",
+        "rule_id": "classical-stopgap",
+        "rule_title": "RSA-3072+ and P-384 as stopgaps",
+        "source": "NSA PP-26-4956 p.2 (RSA-3072 or P-384 as base size) and p.7 (CNSA 1.0) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "note": "Still quantum-vulnerable (harvest now, decrypt later). Acceptable while you migrate to ML-KEM / ML-DSA."
+      },
+      "asset": {
+        "id": "797db16d6ddfe01b",
+        "source": "repo",
+        "location": "go_backup_sftp/deploy/authorized_keys:3",
+        "usage": "signature",
+        "algorithm": "RSA-3072",
+        "key_bits": 3072,
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "SSH public key (RSA-3072) committed at go_backup_sftp/deploy/authorized_keys:3",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "fingerprint": "SHA256:9anzlnRyQC0IT1ueZiQJjrnZiOZnvdgSj9ZaLaCoce8",
+        "path": "go_backup_sftp/deploy/authorized_keys",
+        "line": 3,
+        "attributes": {
+          "key_format": "openssh-public-key",
+          "ssh_key_type": "ssh-rsa"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-stopgap",
+        "action": "upgrade",
+        "title": "Keep RSA-3072 at go_backup_sftp/deploy/authorized_keys:3 for now; plan the post-quantum replacement",
+        "steps": [
+          "RSA-3072 is an acceptable stopgap under this profile.",
+          "Plan the move to ML-KEM (key exchange) or ML-DSA (signatures) when the library and its peers support it."
+        ]
+      }
+    },
+    {
+      "rank": 34,
+      "tier": 3,
+      "flagged": false,
+      "score": 21,
+      "severity": "low",
+      "classification": {
+        "status": "stopgap",
+        "basis": "inference",
+        "rule_id": "library-classical-only",
+        "rule_title": "Upgrade to a post-quantum capable library",
+        "source": "NSA PP-26-4956 p.1 (inventory where cryptography is used) and p.2 (enable PQC) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml",
+        "note": "This version of the library, toolchain or runtime has no ML-KEM, ML-DSA or default hybrid key exchange, so nothing built on it can move to post-quantum until it is upgraded or replaced. A manifest does not show which of its functions you call: the status is a planning signal (inventory and plan the upgrade), not evidence that a non-approved algorithm is in use.\n"
+      },
+      "asset": {
+        "id": "33e5345a258d167d",
+        "source": "repo",
+        "location": "go_backup_sftp/go.mod:7",
+        "usage": "library",
+        "algorithm": "classical-only-library",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "golang.org/x/crypto 0.28.0 at go_backup_sftp/go.mod:7: below 0.38.0, the first version with ssh: mlkem768x25519-sha256 key exchange (table source: https://github.com/golang/crypto/blob/v0.38.0/ssh/mlkem.go)",
+          "observed_at": "2026-12-06T14:15:16.658578Z"
+        },
+        "confidence": "high",
+        "product": "golang.org/x/crypto",
+        "path": "go_backup_sftp/go.mod",
+        "line": 7,
+        "attributes": {
+          "ecosystem": "go",
+          "kind": "ssh",
+          "manifest": "go.mod",
+          "min_pq_version": "0.38.0",
+          "note": "ssh/mlkem.go is present at tag v0.38.0 and absent at v0.37.0. It needs Go 1.24 or later (crypto/mlkem). Only the ssh package gains post-quantum key exchange; the rest of the module is classical or symmetric.",
+          "pq_feature": "ssh: mlkem768x25519-sha256 key exchange",
+          "pq_support": "from-version",
+          "product": "golang.org/x/crypto",
+          "product_version": "0.28.0",
+          "system_type": "library",
+          "table_source": "https://github.com/golang/crypto/blob/v0.38.0/ssh/mlkem.go",
+          "what": "Go supplementary cryptography: ssh, acme, chacha20poly1305 and others"
+        }
+      },
+      "fix": {
+        "recipe_id": "packages-upgrade-to-version",
+        "action": "upgrade",
+        "title": "Upgrade golang.org/x/crypto from 0.28.0 to 0.38.0 or later",
+        "steps": [
+          "Upgrade golang.org/x/crypto from 0.28.0 to 0.38.0 or later; then enable ssh: mlkem768x25519-sha256 key exchange.",
+          "The version is declared at go_backup_sftp/go.mod:7. Change the requirement, regenerate the lockfile with your package manager, and run your tests. Source for the version: https://github.com/golang/crypto/blob/v0.38.0/ssh/mlkem.go",
+          "Upgrading only makes post-quantum possible. Check the configuration and the calling code afterwards: ssh/mlkem.go is present at tag v0.38.0 and absent at v0.37.0. It needs Go 1.24 or later (crypto/mlkem). Only the ssh package gains post-quantum key exchange; the rest of the module is classical or symmetric."
+        ],
+        "references": [
+          "https://github.com/mvdmanish4/pq-inventory/blob/main/internal/packages/libraries.yaml",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 35,
+      "tier": 3,
+      "flagged": false,
+      "score": 21,
+      "severity": "low",
+      "classification": {
+        "status": "stopgap",
+        "basis": "inference",
+        "rule_id": "library-classical-only",
+        "rule_title": "Upgrade to a post-quantum capable library",
+        "source": "NSA PP-26-4956 p.1 (inventory where cryptography is used) and p.2 (enable PQC) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml",
+        "note": "This version of the library, toolchain or runtime has no ML-KEM, ML-DSA or default hybrid key exchange, so nothing built on it can move to post-quantum until it is upgraded or replaced. A manifest does not show which of its functions you call: the status is a planning signal (inventory and plan the upgrade), not evidence that a non-approved algorithm is in use.\n"
+      },
+      "asset": {
+        "id": "78c718477c49818c",
+        "source": "repo",
+        "location": "go_orders_token_signer/go.mod:5",
+        "usage": "library",
+        "algorithm": "classical-only-library",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "github.com/golang-jwt/jwt/v5 5.2.1 at go_orders_token_signer/go.mod:5: no release of this library has ML-KEM, ML-DSA or hybrid post-quantum key exchange (table source: https://github.com/golang-jwt/jwt/issues/508)",
+          "observed_at": "2026-12-06T14:15:16.658587Z"
+        },
+        "confidence": "high",
+        "product": "github.com/golang-jwt/jwt/v5",
+        "path": "go_orders_token_signer/go.mod",
+        "line": 5,
+        "attributes": {
+          "ecosystem": "go",
+          "kind": "jwt",
+          "manifest": "go.mod",
+          "note": "ML-DSA (RFC 9964) support is tracked in the cited issue, open and unreleased on 2026-12-03.",
+          "pq_support": "none",
+          "product": "github.com/golang-jwt/jwt/v5",
+          "product_version": "5.2.1",
+          "system_type": "library",
+          "table_source": "https://github.com/golang-jwt/jwt/issues/508",
+          "what": "JSON Web Tokens for Go"
+        }
+      },
+      "fix": {
+        "recipe_id": "packages-no-pq-release",
+        "action": "cannot-fix-yet",
+        "title": "No version of github.com/golang-jwt/jwt/v5 has post-quantum algorithms; plan a replacement",
+        "steps": [
+          "github.com/golang-jwt/jwt/v5 5.2.1 at go_orders_token_signer/go.mod:5: no release has ML-KEM, ML-DSA or hybrid post-quantum key exchange, so upgrading does not help. ML-DSA (RFC 9964) support is tracked in the cited issue, open and unreleased on 2026-12-03. Source: https://github.com/golang-jwt/jwt/issues/508",
+          "Find what your code uses it for. If it only handles symmetric cryptography or hashing, record that and close the item.",
+          "If it signs tokens, does key exchange or handles keys, record it in the mitigation plan and plan a move to a library that has ML-DSA or ML-KEM for the same job, or track the cited issue or changelog for upstream support."
+        ],
+        "references": [
+          "https://github.com/mvdmanish4/pq-inventory/blob/main/internal/packages/libraries.yaml",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 36,
+      "tier": 3,
+      "flagged": false,
+      "score": 21,
+      "severity": "low",
+      "classification": {
+        "status": "stopgap",
+        "basis": "inference",
+        "rule_id": "library-classical-only",
+        "rule_title": "Upgrade to a post-quantum capable library",
+        "source": "NSA PP-26-4956 p.1 (inventory where cryptography is used) and p.2 (enable PQC) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml",
+        "note": "This version of the library, toolchain or runtime has no ML-KEM, ML-DSA or default hybrid key exchange, so nothing built on it can move to post-quantum until it is upgraded or replaced. A manifest does not show which of its functions you call: the status is a planning signal (inventory and plan the upgrade), not evidence that a non-approved algorithm is in use.\n"
+      },
+      "asset": {
+        "id": "4a01d9461b8c9271",
+        "source": "repo",
+        "location": "js_bastion_tunnel/package.json:5",
+        "usage": "library",
+        "algorithm": "classical-only-library",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "ssh2 1.16.0 at js_bastion_tunnel/package.json:5: no release of this library has ML-KEM, ML-DSA or hybrid post-quantum key exchange (table source: https://github.com/mscdex/ssh2/blob/master/README.md)",
+          "observed_at": "2026-12-06T14:15:16.658595Z"
+        },
+        "confidence": "high",
+        "product": "ssh2",
+        "path": "js_bastion_tunnel/package.json",
+        "line": 5,
+        "attributes": {
+          "ecosystem": "npm",
+          "kind": "ssh",
+          "manifest": "package.json",
+          "note": "The README's key-exchange list has no post-quantum method (no mlkem768x25519-sha256, no sntrup761x25519), checked 2026-12-03.",
+          "pq_support": "none",
+          "product": "ssh2",
+          "product_version": "1.16.0",
+          "system_type": "library",
+          "table_source": "https://github.com/mscdex/ssh2/blob/master/README.md",
+          "what": "SSH2 client and server for Node.js (mscdex/ssh2)"
+        }
+      },
+      "fix": {
+        "recipe_id": "packages-no-pq-release",
+        "action": "cannot-fix-yet",
+        "title": "No version of ssh2 has post-quantum algorithms; plan a replacement",
+        "steps": [
+          "ssh2 1.16.0 at js_bastion_tunnel/package.json:5: no release has ML-KEM, ML-DSA or hybrid post-quantum key exchange, so upgrading does not help. The README's key-exchange list has no post-quantum method (no mlkem768x25519-sha256, no sntrup761x25519), checked 2026-12-03. Source: https://github.com/mscdex/ssh2/blob/master/README.md",
+          "Find what your code uses it for. If it only handles symmetric cryptography or hashing, record that and close the item.",
+          "If it signs tokens, does key exchange or handles keys, record it in the mitigation plan and plan a move to a library that has ML-DSA or ML-KEM for the same job, or track the cited issue or changelog for upstream support."
+        ],
+        "references": [
+          "https://github.com/mvdmanish4/pq-inventory/blob/main/internal/packages/libraries.yaml",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 37,
+      "tier": 3,
+      "flagged": false,
+      "score": 21,
+      "severity": "low",
+      "classification": {
+        "status": "stopgap",
+        "basis": "inference",
+        "rule_id": "library-classical-only",
+        "rule_title": "Upgrade to a post-quantum capable library",
+        "source": "NSA PP-26-4956 p.1 (inventory where cryptography is used) and p.2 (enable PQC) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml",
+        "note": "This version of the library, toolchain or runtime has no ML-KEM, ML-DSA or default hybrid key exchange, so nothing built on it can move to post-quantum until it is upgraded or replaced. A manifest does not show which of its functions you call: the status is a planning signal (inventory and plan the upgrade), not evidence that a non-approved algorithm is in use.\n"
+      },
+      "asset": {
+        "id": "292c522f5e7f8506",
+        "source": "repo",
+        "location": "js_session_cookie_neg/package.json:4",
+        "usage": "library",
+        "algorithm": "classical-only-library",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "jose 5.9.6 at js_session_cookie_neg/package.json:4: below 6.1.0, the first version with ML-DSA JWS algorithm identifiers (RFC 9964) (table source: https://github.com/panva/jose/releases/tag/v6.1.0)",
+          "observed_at": "2026-12-06T14:15:16.658601Z"
+        },
+        "confidence": "high",
+        "product": "jose",
+        "path": "js_session_cookie_neg/package.json",
+        "line": 4,
+        "attributes": {
+          "ecosystem": "npm",
+          "kind": "jwt",
+          "manifest": "package.json",
+          "min_pq_version": "6.1.0",
+          "note": "Signing with ML-DSA also needs a runtime whose Web Crypto has ML-DSA.",
+          "pq_feature": "ML-DSA JWS algorithm identifiers (RFC 9964)",
+          "pq_support": "from-version",
+          "product": "jose",
+          "product_version": "5.9.6",
+          "system_type": "library",
+          "table_source": "https://github.com/panva/jose/releases/tag/v6.1.0",
+          "what": "JWA, JWS, JWE, JWT, JWK for JavaScript runtimes (panva/jose)"
+        }
+      },
+      "fix": {
+        "recipe_id": "packages-upgrade-to-version",
+        "action": "upgrade",
+        "title": "Upgrade jose from 5.9.6 to 6.1.0 or later",
+        "steps": [
+          "Upgrade jose from 5.9.6 to 6.1.0 or later; then enable ML-DSA JWS algorithm identifiers (RFC 9964).",
+          "The version is declared at js_session_cookie_neg/package.json:4. Change the requirement, regenerate the lockfile with your package manager, and run your tests. Source for the version: https://github.com/panva/jose/releases/tag/v6.1.0",
+          "Upgrading only makes post-quantum possible. Check the configuration and the calling code afterwards: Signing with ML-DSA also needs a runtime whose Web Crypto has ML-DSA."
+        ],
+        "references": [
+          "https://github.com/mvdmanish4/pq-inventory/blob/main/internal/packages/libraries.yaml",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 38,
+      "tier": 3,
+      "flagged": false,
+      "score": 21,
+      "severity": "low",
+      "classification": {
+        "status": "stopgap",
+        "basis": "inference",
+        "rule_id": "library-classical-only",
+        "rule_title": "Upgrade to a post-quantum capable library",
+        "source": "NSA PP-26-4956 p.1 (inventory where cryptography is used) and p.2 (enable PQC) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml",
+        "note": "This version of the library, toolchain or runtime has no ML-KEM, ML-DSA or default hybrid key exchange, so nothing built on it can move to post-quantum until it is upgraded or replaced. A manifest does not show which of its functions you call: the status is a planning signal (inventory and plan the upgrade), not evidence that a non-approved algorithm is in use.\n"
+      },
+      "asset": {
+        "id": "a8c4e1dd4e71c95d",
+        "source": "repo",
+        "location": "py_artifact_signer_cli/requirements.txt:1",
+        "usage": "library",
+        "algorithm": "classical-only-library",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "cryptography 43.0.1 at py_artifact_signer_cli/requirements.txt:1: below 48.0.0, the first version with ML-KEM key encapsulation and ML-DSA signing with OpenSSL 3.5 or later (so in the PyPI wheels) (table source: https://cryptography.io/en/latest/changelog/)",
+          "observed_at": "2026-12-06T14:15:16.658606Z"
+        },
+        "confidence": "high",
+        "product": "cryptography",
+        "path": "py_artifact_signer_cli/requirements.txt",
+        "line": 1,
+        "attributes": {
+          "ecosystem": "pypi",
+          "kind": "general-crypto",
+          "manifest": "requirements.txt",
+          "min_pq_version": "48.0.0",
+          "note": "47.0.0 already has ML-KEM and ML-DSA, but only when built against AWS-LC or BoringSSL; 48.0.0 is the first release where the published wheels have them. ML-DSA in X.509 comes with 49.0.0.",
+          "pq_feature": "ML-KEM key encapsulation and ML-DSA signing with OpenSSL 3.5 or later (so in the PyPI wheels)",
+          "pq_support": "from-version",
+          "product": "cryptography",
+          "product_version": "43.0.1",
+          "system_type": "library",
+          "table_source": "https://cryptography.io/en/latest/changelog/",
+          "what": "pyca/cryptography: X.509, asymmetric and symmetric primitives for Python"
+        }
+      },
+      "fix": {
+        "recipe_id": "packages-upgrade-to-version",
+        "action": "upgrade",
+        "title": "Upgrade cryptography from 43.0.1 to 48.0.0 or later",
+        "steps": [
+          "Upgrade cryptography from 43.0.1 to 48.0.0 or later; then enable ML-KEM key encapsulation and ML-DSA signing with OpenSSL 3.5 or later (so in the PyPI wheels).",
+          "The version is declared at py_artifact_signer_cli/requirements.txt:1. Change the requirement, regenerate the lockfile with your package manager, and run your tests. Source for the version: https://cryptography.io/en/latest/changelog/",
+          "Upgrading only makes post-quantum possible. Check the configuration and the calling code afterwards: 47.0.0 already has ML-KEM and ML-DSA, but only when built against AWS-LC or BoringSSL; 48.0.0 is the first release where the published wheels have them. ML-DSA in X.509 comes with 49.0.0."
+        ],
+        "references": [
+          "https://github.com/mvdmanish4/pq-inventory/blob/main/internal/packages/libraries.yaml",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 39,
+      "tier": 3,
+      "flagged": false,
+      "score": 21,
+      "severity": "low",
+      "classification": {
+        "status": "stopgap",
+        "basis": "inference",
+        "rule_id": "library-classical-only",
+        "rule_title": "Upgrade to a post-quantum capable library",
+        "source": "NSA PP-26-4956 p.1 (inventory where cryptography is used) and p.2 (enable PQC) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml",
+        "note": "This version of the library, toolchain or runtime has no ML-KEM, ML-DSA or default hybrid key exchange, so nothing built on it can move to post-quantum until it is upgraded or replaced. A manifest does not show which of its functions you call: the status is a planning signal (inventory and plan the upgrade), not evidence that a non-approved algorithm is in use.\n"
+      },
+      "asset": {
+        "id": "919ba9588911a7da",
+        "source": "repo",
+        "location": "py_django_clinic_api/requirements.txt:5",
+        "usage": "library",
+        "algorithm": "classical-only-library",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "cryptography 43.0.1 at py_django_clinic_api/requirements.txt:5: below 48.0.0, the first version with ML-KEM key encapsulation and ML-DSA signing with OpenSSL 3.5 or later (so in the PyPI wheels) (table source: https://cryptography.io/en/latest/changelog/)",
+          "observed_at": "2026-12-06T14:15:16.658609Z"
+        },
+        "confidence": "high",
+        "product": "cryptography",
+        "path": "py_django_clinic_api/requirements.txt",
+        "line": 5,
+        "attributes": {
+          "ecosystem": "pypi",
+          "kind": "general-crypto",
+          "manifest": "requirements.txt",
+          "min_pq_version": "48.0.0",
+          "note": "47.0.0 already has ML-KEM and ML-DSA, but only when built against AWS-LC or BoringSSL; 48.0.0 is the first release where the published wheels have them. ML-DSA in X.509 comes with 49.0.0.",
+          "pq_feature": "ML-KEM key encapsulation and ML-DSA signing with OpenSSL 3.5 or later (so in the PyPI wheels)",
+          "pq_support": "from-version",
+          "product": "cryptography",
+          "product_version": "43.0.1",
+          "system_type": "library",
+          "table_source": "https://cryptography.io/en/latest/changelog/",
+          "what": "pyca/cryptography: X.509, asymmetric and symmetric primitives for Python"
+        }
+      },
+      "fix": {
+        "recipe_id": "packages-upgrade-to-version",
+        "action": "upgrade",
+        "title": "Upgrade cryptography from 43.0.1 to 48.0.0 or later",
+        "steps": [
+          "Upgrade cryptography from 43.0.1 to 48.0.0 or later; then enable ML-KEM key encapsulation and ML-DSA signing with OpenSSL 3.5 or later (so in the PyPI wheels).",
+          "The version is declared at py_django_clinic_api/requirements.txt:5. Change the requirement, regenerate the lockfile with your package manager, and run your tests. Source for the version: https://cryptography.io/en/latest/changelog/",
+          "Upgrading only makes post-quantum possible. Check the configuration and the calling code afterwards: 47.0.0 already has ML-KEM and ML-DSA, but only when built against AWS-LC or BoringSSL; 48.0.0 is the first release where the published wheels have them. ML-DSA in X.509 comes with 49.0.0."
+        ],
+        "references": [
+          "https://github.com/mvdmanish4/pq-inventory/blob/main/internal/packages/libraries.yaml",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 40,
+      "tier": 3,
+      "flagged": false,
+      "score": 21,
+      "severity": "low",
+      "classification": {
+        "status": "stopgap",
+        "basis": "inference",
+        "rule_id": "library-classical-only",
+        "rule_title": "Upgrade to a post-quantum capable library",
+        "source": "NSA PP-26-4956 p.1 (inventory where cryptography is used) and p.2 (enable PQC) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml",
+        "note": "This version of the library, toolchain or runtime has no ML-KEM, ML-DSA or default hybrid key exchange, so nothing built on it can move to post-quantum until it is upgraded or replaced. A manifest does not show which of its functions you call: the status is a planning signal (inventory and plan the upgrade), not evidence that a non-approved algorithm is in use.\n"
+      },
+      "asset": {
+        "id": "219e1a17146d36c5",
+        "source": "repo",
+        "location": "py_fleet_deploy/requirements.txt:1",
+        "usage": "library",
+        "algorithm": "classical-only-library",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "paramiko 3.5.0 at py_fleet_deploy/requirements.txt:1: below 5.1.0, the first version with mlkem768x25519-sha256 key exchange (table source: https://www.paramiko.org/changelog.html)",
+          "observed_at": "2026-12-06T14:15:16.658611Z"
+        },
+        "confidence": "high",
+        "product": "paramiko",
+        "path": "py_fleet_deploy/requirements.txt",
+        "line": 1,
+        "attributes": {
+          "ecosystem": "pypi",
+          "kind": "ssh",
+          "manifest": "requirements.txt",
+          "min_pq_version": "5.1.0",
+          "note": "Enabled when the installed cryptography exposes ML-KEM (cryptography 48.0.0 or later with OpenSSL 3.5, or an AWS-LC/BoringSSL build).",
+          "pq_feature": "mlkem768x25519-sha256 key exchange",
+          "pq_support": "from-version",
+          "product": "paramiko",
+          "product_version": "3.5.0",
+          "system_type": "library",
+          "table_source": "https://www.paramiko.org/changelog.html",
+          "what": "Paramiko: SSH client and server for Python"
+        }
+      },
+      "fix": {
+        "recipe_id": "packages-upgrade-to-version",
+        "action": "upgrade",
+        "title": "Upgrade paramiko from 3.5.0 to 5.1.0 or later",
+        "steps": [
+          "Upgrade paramiko from 3.5.0 to 5.1.0 or later; then enable mlkem768x25519-sha256 key exchange.",
+          "The version is declared at py_fleet_deploy/requirements.txt:1. Change the requirement, regenerate the lockfile with your package manager, and run your tests. Source for the version: https://www.paramiko.org/changelog.html",
+          "Upgrading only makes post-quantum possible. Check the configuration and the calling code afterwards: Enabled when the installed cryptography exposes ML-KEM (cryptography 48.0.0 or later with OpenSSL 3.5, or an AWS-LC/BoringSSL build)."
+        ],
+        "references": [
+          "https://github.com/mvdmanish4/pq-inventory/blob/main/internal/packages/libraries.yaml",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 41,
+      "tier": 3,
+      "flagged": false,
+      "score": 21,
+      "severity": "low",
+      "classification": {
+        "status": "stopgap",
+        "basis": "inference",
+        "rule_id": "library-classical-only",
+        "rule_title": "Upgrade to a post-quantum capable library",
+        "source": "NSA PP-26-4956 p.1 (inventory where cryptography is used) and p.2 (enable PQC) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml",
+        "note": "This version of the library, toolchain or runtime has no ML-KEM, ML-DSA or default hybrid key exchange, so nothing built on it can move to post-quantum until it is upgraded or replaced. A manifest does not show which of its functions you call: the status is a planning signal (inventory and plan the upgrade), not evidence that a non-approved algorithm is in use.\n"
+      },
+      "asset": {
+        "id": "3887a78c108142b2",
+        "source": "repo",
+        "location": "py_ledger_tokens/requirements.txt:2",
+        "usage": "library",
+        "algorithm": "classical-only-library",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "PyJWT 2.9.0 at py_ledger_tokens/requirements.txt:2: no release of this library has ML-KEM, ML-DSA or hybrid post-quantum key exchange (table source: https://pyjwt.readthedocs.io/en/latest/changelog.html)",
+          "observed_at": "2026-12-06T14:15:16.658613Z"
+        },
+        "confidence": "high",
+        "product": "PyJWT",
+        "path": "py_ledger_tokens/requirements.txt",
+        "line": 2,
+        "attributes": {
+          "ecosystem": "pypi",
+          "kind": "jwt",
+          "manifest": "requirements.txt",
+          "note": "No release up to 2.15.1 mentions ML-DSA (checked 2026-12-03).",
+          "pq_support": "none",
+          "product": "PyJWT",
+          "product_version": "2.9.0",
+          "system_type": "library",
+          "table_source": "https://pyjwt.readthedocs.io/en/latest/changelog.html",
+          "what": "PyJWT: JSON Web Tokens for Python"
+        }
+      },
+      "fix": {
+        "recipe_id": "packages-no-pq-release",
+        "action": "cannot-fix-yet",
+        "title": "No version of PyJWT has post-quantum algorithms; plan a replacement",
+        "steps": [
+          "PyJWT 2.9.0 at py_ledger_tokens/requirements.txt:2: no release has ML-KEM, ML-DSA or hybrid post-quantum key exchange, so upgrading does not help. No release up to 2.15.1 mentions ML-DSA (checked 2026-12-03). Source: https://pyjwt.readthedocs.io/en/latest/changelog.html",
+          "Find what your code uses it for. If it only handles symmetric cryptography or hashing, record that and close the item.",
+          "If it signs tokens, does key exchange or handles keys, record it in the mitigation plan and plan a move to a library that has ML-DSA or ML-KEM for the same job, or track the cited issue or changelog for upstream support."
+        ],
+        "references": [
+          "https://github.com/mvdmanish4/pq-inventory/blob/main/internal/packages/libraries.yaml",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 42,
+      "tier": 3,
+      "flagged": false,
+      "score": 21,
+      "severity": "low",
+      "classification": {
+        "status": "stopgap",
+        "basis": "inference",
+        "rule_id": "library-classical-only",
+        "rule_title": "Upgrade to a post-quantum capable library",
+        "source": "NSA PP-26-4956 p.1 (inventory where cryptography is used) and p.2 (enable PQC) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml",
+        "note": "This version of the library, toolchain or runtime has no ML-KEM, ML-DSA or default hybrid key exchange, so nothing built on it can move to post-quantum until it is upgraded or replaced. A manifest does not show which of its functions you call: the status is a planning signal (inventory and plan the upgrade), not evidence that a non-approved algorithm is in use.\n"
+      },
+      "asset": {
+        "id": "21ada7b8eff90652",
+        "source": "repo",
+        "location": "py_ledger_tokens/requirements.txt:3",
+        "usage": "library",
+        "algorithm": "classical-only-library",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "cryptography 43.0.1 at py_ledger_tokens/requirements.txt:3: below 48.0.0, the first version with ML-KEM key encapsulation and ML-DSA signing with OpenSSL 3.5 or later (so in the PyPI wheels) (table source: https://cryptography.io/en/latest/changelog/)",
+          "observed_at": "2026-12-06T14:15:16.658615Z"
+        },
+        "confidence": "high",
+        "product": "cryptography",
+        "path": "py_ledger_tokens/requirements.txt",
+        "line": 3,
+        "attributes": {
+          "ecosystem": "pypi",
+          "kind": "general-crypto",
+          "manifest": "requirements.txt",
+          "min_pq_version": "48.0.0",
+          "note": "47.0.0 already has ML-KEM and ML-DSA, but only when built against AWS-LC or BoringSSL; 48.0.0 is the first release where the published wheels have them. ML-DSA in X.509 comes with 49.0.0.",
+          "pq_feature": "ML-KEM key encapsulation and ML-DSA signing with OpenSSL 3.5 or later (so in the PyPI wheels)",
+          "pq_support": "from-version",
+          "product": "cryptography",
+          "product_version": "43.0.1",
+          "system_type": "library",
+          "table_source": "https://cryptography.io/en/latest/changelog/",
+          "what": "pyca/cryptography: X.509, asymmetric and symmetric primitives for Python"
+        }
+      },
+      "fix": {
+        "recipe_id": "packages-upgrade-to-version",
+        "action": "upgrade",
+        "title": "Upgrade cryptography from 43.0.1 to 48.0.0 or later",
+        "steps": [
+          "Upgrade cryptography from 43.0.1 to 48.0.0 or later; then enable ML-KEM key encapsulation and ML-DSA signing with OpenSSL 3.5 or later (so in the PyPI wheels).",
+          "The version is declared at py_ledger_tokens/requirements.txt:3. Change the requirement, regenerate the lockfile with your package manager, and run your tests. Source for the version: https://cryptography.io/en/latest/changelog/",
+          "Upgrading only makes post-quantum possible. Check the configuration and the calling code afterwards: 47.0.0 already has ML-KEM and ML-DSA, but only when built against AWS-LC or BoringSSL; 48.0.0 is the first release where the published wheels have them. ML-DSA in X.509 comes with 49.0.0."
+        ],
+        "references": [
+          "https://github.com/mvdmanish4/pq-inventory/blob/main/internal/packages/libraries.yaml",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 43,
+      "tier": 3,
+      "flagged": false,
+      "score": 21,
+      "severity": "low",
+      "classification": {
+        "status": "stopgap",
+        "basis": "inference",
+        "rule_id": "library-classical-only",
+        "rule_title": "Upgrade to a post-quantum capable library",
+        "source": "NSA PP-26-4956 p.1 (inventory where cryptography is used) and p.2 (enable PQC) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml",
+        "note": "This version of the library, toolchain or runtime has no ML-KEM, ML-DSA or default hybrid key exchange, so nothing built on it can move to post-quantum until it is upgraded or replaced. A manifest does not show which of its functions you call: the status is a planning signal (inventory and plan the upgrade), not evidence that a non-approved algorithm is in use.\n"
+      },
+      "asset": {
+        "id": "d545fe022aea6cc4",
+        "source": "repo",
+        "location": "py_telemetry_channel/pyproject.toml:6",
+        "usage": "library",
+        "algorithm": "classical-only-library",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "cryptography 43.0.1 at py_telemetry_channel/pyproject.toml:6: below 48.0.0, the first version with ML-KEM key encapsulation and ML-DSA signing with OpenSSL 3.5 or later (so in the PyPI wheels) (table source: https://cryptography.io/en/latest/changelog/)",
+          "observed_at": "2026-12-06T14:15:16.658619Z"
+        },
+        "confidence": "high",
+        "product": "cryptography",
+        "path": "py_telemetry_channel/pyproject.toml",
+        "line": 6,
+        "attributes": {
+          "ecosystem": "pypi",
+          "kind": "general-crypto",
+          "manifest": "pyproject.toml",
+          "min_pq_version": "48.0.0",
+          "note": "47.0.0 already has ML-KEM and ML-DSA, but only when built against AWS-LC or BoringSSL; 48.0.0 is the first release where the published wheels have them. ML-DSA in X.509 comes with 49.0.0.",
+          "pq_feature": "ML-KEM key encapsulation and ML-DSA signing with OpenSSL 3.5 or later (so in the PyPI wheels)",
+          "pq_support": "from-version",
+          "product": "cryptography",
+          "product_version": "43.0.1",
+          "system_type": "library",
+          "table_source": "https://cryptography.io/en/latest/changelog/",
+          "what": "pyca/cryptography: X.509, asymmetric and symmetric primitives for Python"
+        }
+      },
+      "fix": {
+        "recipe_id": "packages-upgrade-to-version",
+        "action": "upgrade",
+        "title": "Upgrade cryptography from 43.0.1 to 48.0.0 or later",
+        "steps": [
+          "Upgrade cryptography from 43.0.1 to 48.0.0 or later; then enable ML-KEM key encapsulation and ML-DSA signing with OpenSSL 3.5 or later (so in the PyPI wheels).",
+          "The version is declared at py_telemetry_channel/pyproject.toml:6. Change the requirement, regenerate the lockfile with your package manager, and run your tests. Source for the version: https://cryptography.io/en/latest/changelog/",
+          "Upgrading only makes post-quantum possible. Check the configuration and the calling code afterwards: 47.0.0 already has ML-KEM and ML-DSA, but only when built against AWS-LC or BoringSSL; 48.0.0 is the first release where the published wheels have them. ML-DSA in X.509 comes with 49.0.0."
+        ],
+        "references": [
+          "https://github.com/mvdmanish4/pq-inventory/blob/main/internal/packages/libraries.yaml",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 44,
+      "tier": 3,
+      "flagged": false,
+      "score": 21,
+      "severity": "low",
+      "classification": {
+        "status": "stopgap",
+        "basis": "inference",
+        "rule_id": "library-classical-only",
+        "rule_title": "Upgrade to a post-quantum capable library",
+        "source": "NSA PP-26-4956 p.1 (inventory where cryptography is used) and p.2 (enable PQC) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml",
+        "note": "This version of the library, toolchain or runtime has no ML-KEM, ML-DSA or default hybrid key exchange, so nothing built on it can move to post-quantum until it is upgraded or replaced. A manifest does not show which of its functions you call: the status is a planning signal (inventory and plan the upgrade), not evidence that a non-approved algorithm is in use.\n"
+      },
+      "asset": {
+        "id": "242c0f4eeb12c88b",
+        "source": "repo",
+        "location": "py_vault_pq_envelope/requirements.txt:2",
+        "usage": "library",
+        "algorithm": "classical-only-library",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "cryptography 43.0.1 at py_vault_pq_envelope/requirements.txt:2: below 48.0.0, the first version with ML-KEM key encapsulation and ML-DSA signing with OpenSSL 3.5 or later (so in the PyPI wheels) (table source: https://cryptography.io/en/latest/changelog/)",
+          "observed_at": "2026-12-06T14:15:16.658623Z"
+        },
+        "confidence": "high",
+        "product": "cryptography",
+        "path": "py_vault_pq_envelope/requirements.txt",
+        "line": 2,
+        "attributes": {
+          "ecosystem": "pypi",
+          "kind": "general-crypto",
+          "manifest": "requirements.txt",
+          "min_pq_version": "48.0.0",
+          "note": "47.0.0 already has ML-KEM and ML-DSA, but only when built against AWS-LC or BoringSSL; 48.0.0 is the first release where the published wheels have them. ML-DSA in X.509 comes with 49.0.0.",
+          "pq_feature": "ML-KEM key encapsulation and ML-DSA signing with OpenSSL 3.5 or later (so in the PyPI wheels)",
+          "pq_support": "from-version",
+          "product": "cryptography",
+          "product_version": "43.0.1",
+          "system_type": "library",
+          "table_source": "https://cryptography.io/en/latest/changelog/",
+          "what": "pyca/cryptography: X.509, asymmetric and symmetric primitives for Python"
+        }
+      },
+      "fix": {
+        "recipe_id": "packages-upgrade-to-version",
+        "action": "upgrade",
+        "title": "Upgrade cryptography from 43.0.1 to 48.0.0 or later",
+        "steps": [
+          "Upgrade cryptography from 43.0.1 to 48.0.0 or later; then enable ML-KEM key encapsulation and ML-DSA signing with OpenSSL 3.5 or later (so in the PyPI wheels).",
+          "The version is declared at py_vault_pq_envelope/requirements.txt:2. Change the requirement, regenerate the lockfile with your package manager, and run your tests. Source for the version: https://cryptography.io/en/latest/changelog/",
+          "Upgrading only makes post-quantum possible. Check the configuration and the calling code afterwards: 47.0.0 already has ML-KEM and ML-DSA, but only when built against AWS-LC or BoringSSL; 48.0.0 is the first release where the published wheels have them. ML-DSA in X.509 comes with 49.0.0."
+        ],
+        "references": [
+          "https://github.com/mvdmanish4/pq-inventory/blob/main/internal/packages/libraries.yaml",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 45,
+      "tier": 3,
+      "flagged": false,
+      "score": 19,
+      "severity": "low",
+      "classification": {
+        "status": "stopgap",
+        "basis": "guidance",
+        "rule_id": "classical-stopgap",
+        "rule_title": "RSA-3072+ and P-384 as stopgaps",
+        "source": "NSA PP-26-4956 p.2 (RSA-3072 or P-384 as base size) and p.7 (CNSA 1.0) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "note": "Still quantum-vulnerable (harvest now, decrypt later). Acceptable while you migrate to ML-KEM / ML-DSA."
+      },
+      "asset": {
+        "id": "68afad695b21f380",
+        "source": "repo",
+        "location": "py_artifact_signer_cli/signer/keys.py:6",
+        "usage": "signature",
+        "algorithm": "RSA-3072",
+        "key_bits": 3072,
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "cryptography rsa.generate_private_key (RSA-3072) at py_artifact_signer_cli/signer/keys.py:6",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "medium",
+        "path": "py_artifact_signer_cli/signer/keys.py",
+        "line": 6,
+        "attributes": {
+          "language": "python",
+          "rule": "py-rsa-generate"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-stopgap",
+        "action": "upgrade",
+        "title": "Keep RSA-3072 at py_artifact_signer_cli/signer/keys.py:6 for now; plan the post-quantum replacement",
+        "steps": [
+          "RSA-3072 is an acceptable stopgap under this profile.",
+          "Plan the move to ML-KEM (key exchange) or ML-DSA (signatures) when the library and its peers support it."
+        ]
+      }
+    },
+    {
+      "rank": 46,
+      "tier": 4,
+      "flagged": false,
+      "score": 22,
+      "severity": "low",
+      "classification": {
+        "status": "unknown",
+        "note": "No rule in this profile matches the algorithm. Review it by hand."
+      },
+      "asset": {
+        "id": "792706e77f8eb6e4",
+        "source": "repo",
+        "location": "py_telemetry_channel/channel/handshake.py:20",
+        "usage": "signature",
+        "algorithm": "ECDSA-unknown",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "cryptography ec.generate_private_key (ECDSA-unknown) at py_telemetry_channel/channel/handshake.py:20",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "medium",
+        "path": "py_telemetry_channel/channel/handshake.py",
+        "line": 20,
+        "attributes": {
+          "language": "python",
+          "rule": "py-ec-generate"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-signature-code",
+        "action": "certificates-pki",
+        "title": "Move the ECDSA-unknown signing key at py_telemetry_channel/channel/handshake.py:20 to ML-DSA",
+        "steps": [
+          "This code creates or uses a ECDSA-unknown signing key.",
+          "Go: crypto/mldsa (Go 1.27+). Python and Node.js: check your library's ML-DSA support; for X.509, also check that every verifier accepts ML-DSA certificates.",
+          "Stopgap where ML-DSA is not available yet: ECDSA P-384 or RSA-3072+ (change the key size or curve at this line), and record the item in the mitigation plan."
+        ],
+        "references": [
+          "https://pkg.go.dev/crypto/mldsa",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 47,
+      "tier": 4,
+      "flagged": false,
+      "score": 15,
+      "severity": "low",
+      "classification": {
+        "status": "unknown",
+        "note": "No rule in this profile matches the algorithm. Review it by hand."
+      },
+      "asset": {
+        "id": "89cca0941a3089ac",
+        "source": "repo",
+        "location": "cfg_committed_pki_material/tests/fixtures/expired_dsa.pem:1",
+        "usage": "signature",
+        "algorithm": "unknown",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "Private key file (unknown) committed at cfg_committed_pki_material/tests/fixtures/expired_dsa.pem:1",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "low",
+        "path": "cfg_committed_pki_material/tests/fixtures/expired_dsa.pem",
+        "line": 1,
+        "attributes": {
+          "file_path": "cfg_committed_pki_material/tests/fixtures/expired_dsa.pem",
+          "in_test_path": "true",
+          "key_format": "pkcs8",
+          "private_key_in_repo": "true"
+        }
+      },
+      "fix": {
+        "recipe_id": "repo-private-key",
+        "action": "certificates-pki",
+        "title": "Rotate the private key committed at cfg_committed_pki_material/tests/fixtures/expired_dsa.pem:1",
+        "steps": [
+          "A unknown private key (pkcs8) is committed at cfg_committed_pki_material/tests/fixtures/expired_dsa.pem:1. Treat it as compromised: anyone with read access to the repository or its history, forks and clones has it.",
+          "Rotate now: generate a new key outside the repository, deploy it, and revoke or stop trusting the old one (revoke its certificate, remove it from authorized_keys, JWKS or the service that trusts it).",
+          "Delete the file and remove it from history, e.g. git filter-repo --invert-paths --path cfg_committed_pki_material/tests/fixtures/expired_dsa.pem, then force-push and ask everyone to re-clone. Removing it from history does not undo the exposure, so rotate first.",
+          "Load keys at runtime from a secret manager or KMS (or an environment-injected file outside the repo). Add the path to .gitignore and enable secret scanning or a pre-commit hook.",
+          "For a test fixture, generate the key at test time (e.g. into a temporary directory) instead of committing it.",
+          "When you generate the replacement, prefer ML-DSA if the consumer supports it, otherwise ECDSA P-384 or RSA-3072+ as a stopgap."
+        ],
+        "references": [
+          "https://github.com/newren/git-filter-repo",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 48,
+      "tier": 4,
+      "flagged": false,
+      "score": 14,
+      "severity": "low",
+      "classification": {
+        "status": "unknown",
+        "basis": "inference",
+        "rule_id": "library-pq-unknown",
+        "rule_title": "Check the library's post-quantum support",
+        "source": "NSA PP-26-4956 p.1 (inventory where cryptography is used) and p.2 (enable PQC) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml",
+        "note": "The version is not pinned, is a floating tag, or the library table has no confirmed claim for this product. Read the lockfile or the installed version and check the product's release notes.\n"
+      },
+      "asset": {
+        "id": "fa82470987b120da",
+        "source": "repo",
+        "location": "js_device_pairing/package.json:5",
+        "usage": "library",
+        "algorithm": "library-pq-unknown",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "node \u003e=20.11.0 at js_device_pairing/package.json:5: the requirement \"\u003e=20.11.0\" does not pin a version, so it may resolve below or above 22.20.0 (bundles OpenSSL 3.5 (ML-KEM, ML-DSA, X25519MLKEM768 among the default TLS key shares) from 22.20.0). Read the lockfile or the installed version (table source: https://nodejs.org/en/blog/release/v22.20.0)",
+          "observed_at": "2026-12-06T14:15:16.658597Z"
+        },
+        "confidence": "low",
+        "product": "node",
+        "path": "js_device_pairing/package.json",
+        "line": 5,
+        "attributes": {
+          "declared_in": "engines.node",
+          "ecosystem": "runtime",
+          "kind": "runtime",
+          "manifest": "package.json",
+          "min_pq_version": "22.20.0",
+          "note": "Official builds only: 22.20.0 bundles OpenSSL 3.5.2 and 24.5.0 bundles OpenSSL 3.5.1 (https://nodejs.org/en/blog/release/v24.5.0). Releases 23.x and 24.0 to 24.4 bundle an older OpenSSL: 24.x from its 24.5.0 notes; 23.x by inference, since it reached end of life before either update. A build linked to a system OpenSSL follows that library. Check with node -p process.versions.openssl.",
+          "pq_feature": "bundles OpenSSL 3.5 (ML-KEM, ML-DSA, X25519MLKEM768 among the default TLS key shares)",
+          "pq_support": "from-version",
+          "product": "node",
+          "product_version": "20.11.0",
+          "system_type": "library",
+          "table_source": "https://nodejs.org/en/blog/release/v22.20.0",
+          "version_constraint": "\u003e=20.11.0",
+          "what": "Node.js runtime; its TLS and node:crypto use the bundled OpenSSL"
+        }
+      },
+      "fix": {
+        "recipe_id": "packages-version-unknown",
+        "action": "upgrade",
+        "title": "Find the version of node in use; post-quantum needs 22.20.0 or later",
+        "steps": [
+          "node at js_device_pairing/package.json:5 could not be classified because the version is not pinned or the tag floats. The first version with bundles OpenSSL 3.5 (ML-KEM, ML-DSA, X25519MLKEM768 among the default TLS key shares) is 22.20.0. Source: https://nodejs.org/en/blog/release/v22.20.0",
+          "Read the resolved version from the lockfile or the running system (for an image: run it and print the runtime version). Official builds only: 22.20.0 bundles OpenSSL 3.5.2 and 24.5.0 bundles OpenSSL 3.5.1 (https://nodejs.org/en/blog/release/v24.5.0). Releases 23.x and 24.0 to 24.4 bundle an older OpenSSL: 24.x from its 24.5.0 notes; 23.x by inference, since it reached end of life before either update. A build linked to a system OpenSSL follows that library. Check with node -p process.versions.openssl.",
+          "Pin a version at or above 22.20.0 so that the next scan can classify it."
+        ],
+        "references": [
+          "https://github.com/mvdmanish4/pq-inventory/blob/main/internal/packages/libraries.yaml",
+          "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF"
+        ]
+      }
+    },
+    {
+      "rank": 49,
+      "tier": 4,
+      "flagged": false,
+      "score": 14,
+      "severity": "low",
+      "classification": {
+        "status": "unknown",
+        "basis": "inference",
+        "rule_id": "library-pq-unknown",
+        "rule_title": "Check the library's post-quantum support",
+        "source": "NSA PP-26-4956 p.1 (inventory where cryptography is used) and p.2 (enable PQC) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml",
+        "note": "The version is not pinned, is a floating tag, or the library table has no confirmed claim for this product. Read the lockfile or the installed version and check the product's release notes.\n"
+      },
+      "asset": {
+        "id": "8a079ec8a5d824e4",
+        "source": "repo",
+        "location": "js_shipping_portal_auth/package.json:9",
+        "usage": "library",
+        "algorithm": "library-pq-unknown",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "jsonwebtoken 9.0.2 at js_shipping_portal_auth/package.json:9: post-quantum support of this product is not confirmed in the library table (table source: https://github.com/auth0/node-jsonwebtoken#algorithms-supported)",
+          "observed_at": "2026-12-06T14:15:16.658604Z"
+        },
+        "confidence": "low",
+        "product": "jsonwebtoken",
+        "path": "js_shipping_portal_auth/package.json",
+        "line": 9,
+        "attributes": {
+          "ecosystem": "npm",
+          "kind": "jwt",
+          "manifest": "package.json",
+          "note": "The README's algorithm list was not re-checked for ML-DSA on 2026-12-03, so no claim is made.",
+          "pq_support": "unverified",
+          "product": "jsonwebtoken",
+          "product_version": "9.0.2",
+          "system_type": "library",
+          "table_source": "https://github.com/auth0/node-jsonwebtoken#algorithms-supported",
+          "what": "JSON Web Tokens for Node.js (auth0/node-jsonwebtoken)"
+        }
+      },
+      "fix": {
+        "recipe_id": "packages-support-unconfirmed",
+        "action": "upgrade",
+        "title": "Check whether jsonwebtoken supports post-quantum algorithms",
+        "steps": [
+          "jsonwebtoken at js_shipping_portal_auth/package.json:9 is a cryptography dependency or base image for which pq-inventory has no confirmed post-quantum claim. The README's algorithm list was not re-checked for ML-DSA on 2026-12-03, so no claim is made.",
+          "Check the product's release notes (start at https://github.com/auth0/node-jsonwebtoken#algorithms-supported) for ML-KEM, ML-DSA or hybrid key exchange, and for a base image print the OpenSSL version inside it: ML-KEM and ML-DSA need OpenSSL 3.5.0 or later.",
+          "Record the result with the owner. If no version supports post-quantum, add the dependency to the mitigation plan."
+        ],
+        "references": [
+          "https://github.com/mvdmanish4/pq-inventory/blob/main/internal/packages/libraries.yaml",
+          "https://openssl-library.org/news/openssl-3.5-notes/"
+        ]
+      }
+    },
+    {
+      "rank": 50,
+      "tier": 5,
+      "flagged": false,
+      "score": 0,
+      "severity": "none",
+      "classification": {
+        "status": "pq-ready",
+        "basis": "guidance",
+        "rule_id": "pq-standard",
+        "rule_title": "Standard post-quantum key exchange",
+        "source": "NSA PP-26-4956 p.2 (enable PQC; hybrids per RFC 10024) and p.6 (ML-KEM, ML-DSA) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "note": "For hybrids, post-quantum protection comes from the ML-KEM component."
+      },
+      "asset": {
+        "id": "8466d28d9c64d6e0",
+        "source": "repo",
+        "location": "cfg_committed_pki_material/deploy/keys/release_mldsa65.pub.pem:1",
+        "usage": "signature",
+        "algorithm": "ML-DSA-65",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "Public key (ML-DSA-65) committed at cfg_committed_pki_material/deploy/keys/release_mldsa65.pub.pem:1",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "fingerprint": "SHA256:85c31a94e4aa8170efdca98f9233d8898bfb3bc6af2d2e800479c3ecb8a81bd5",
+        "path": "cfg_committed_pki_material/deploy/keys/release_mldsa65.pub.pem",
+        "line": 1,
+        "attributes": {
+          "key_format": "pem-public-key"
+        }
+      },
+      "fix": {
+        "recipe_id": "no-action",
+        "action": "none",
+        "title": "No change needed",
+        "steps": [
+          "ML-DSA-65 is post-quantum. Keep it, and remove classical-only options when your clients allow it."
+        ]
+      }
+    },
+    {
+      "rank": 51,
+      "tier": 5,
+      "flagged": false,
+      "score": 0,
+      "severity": "none",
+      "classification": {
+        "status": "pq-ready",
+        "basis": "guidance",
+        "rule_id": "pq-standard",
+        "rule_title": "Standard post-quantum key exchange",
+        "source": "NSA PP-26-4956 p.2 (enable PQC; hybrids per RFC 10024) and p.6 (ML-KEM, ML-DSA) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "note": "For hybrids, post-quantum protection comes from the ML-KEM component."
+      },
+      "asset": {
+        "id": "1e5acc07810c6a88",
+        "source": "repo",
+        "location": "go_metrics_gateway_tls/cmd/gateway/main.go:15",
+        "usage": "key-exchange",
+        "algorithm": "X25519MLKEM768",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "crypto/tls key-exchange group (tls.Config.CurvePreferences) (X25519MLKEM768) at go_metrics_gateway_tls/cmd/gateway/main.go:15",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "path": "go_metrics_gateway_tls/cmd/gateway/main.go",
+        "line": 15,
+        "attributes": {
+          "language": "go",
+          "rule": "go-tls-curve",
+          "setting": "tls.Config.CurvePreferences"
+        }
+      },
+      "fix": {
+        "recipe_id": "no-action",
+        "action": "none",
+        "title": "No change needed",
+        "steps": [
+          "X25519MLKEM768 is post-quantum. Keep it, and remove classical-only options when your clients allow it."
+        ]
+      }
+    },
+    {
+      "rank": 52,
+      "tier": 5,
+      "flagged": false,
+      "score": 0,
+      "severity": "none",
+      "classification": {
+        "status": "pq-ready",
+        "basis": "inference",
+        "rule_id": "library-pq-capable",
+        "rule_title": "Post-quantum capable library",
+        "source": "NSA PP-26-4956 p.2 (enable PQC; hybrids per RFC 10024) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml",
+        "note": "The version can do post-quantum cryptography. That is a capability only: configuration and the calling code decide whether ML-KEM or ML-DSA is used. Findings from the other collectors show what is actually negotiated or signed.\n"
+      },
+      "asset": {
+        "id": "a6c1313cf004d62a",
+        "source": "repo",
+        "location": "go_metrics_gateway_tls/go.mod:3",
+        "usage": "library",
+        "algorithm": "pq-capable-library",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "go 1.24 at go_metrics_gateway_tls/go.mod:3: at or above 1.24, the first version with X25519MLKEM768 on by default in crypto/tls; crypto/mlkem. Whether it is used depends on configuration (table source: https://go.dev/doc/go1.24)",
+          "observed_at": "2026-12-06T14:15:16.658583Z"
+        },
+        "confidence": "high",
+        "product": "go",
+        "path": "go_metrics_gateway_tls/go.mod",
+        "line": 3,
+        "attributes": {
+          "ecosystem": "runtime",
+          "go_directive": "1.24",
+          "kind": "runtime",
+          "manifest": "go.mod",
+          "min_pq_version": "1.24",
+          "note": "The go line of the main module selects the default (GODEBUG tlsmlkem, changed in 1.24). SecP256r1MLKEM768 and SecP384r1MLKEM1024 come with Go 1.26 (https://go.dev/doc/go1.26); crypto/mldsa and ML-DSA in crypto/x509 and crypto/tls come with Go 1.27 (https://go.dev/doc/go1.27).",
+          "pq_feature": "X25519MLKEM768 on by default in crypto/tls; crypto/mlkem",
+          "pq_support": "from-version",
+          "product": "go",
+          "product_version": "1.24",
+          "system_type": "library",
+          "table_source": "https://go.dev/doc/go1.24",
+          "what": "Go toolchain and standard library (crypto/tls, crypto/mlkem, crypto/mldsa)"
+        }
+      },
+      "fix": {
+        "recipe_id": "packages-pq-capable",
+        "action": "none",
+        "title": "go 1.24 can do post-quantum; check that it is configured",
+        "steps": [
+          "go 1.24 at go_metrics_gateway_tls/go.mod:3 has: X25519MLKEM768 on by default in crypto/tls; crypto/mlkem. No upgrade is needed.",
+          "A capable library is not proof of use. Check the configuration and the calling code, and confirm with the findings from the other collectors (negotiated TLS groups, token and certificate algorithms). The go line of the main module selects the default (GODEBUG tlsmlkem, changed in 1.24). SecP256r1MLKEM768 and SecP384r1MLKEM1024 come with Go 1.26 (https://go.dev/doc/go1.26); crypto/mldsa and ML-DSA in crypto/x509 and crypto/tls come with Go 1.27 (https://go.dev/doc/go1.27)."
+        ],
+        "references": [
+          "https://github.com/mvdmanish4/pq-inventory/blob/main/internal/packages/libraries.yaml"
+        ]
+      }
+    },
+    {
+      "rank": 53,
+      "tier": 5,
+      "flagged": false,
+      "score": 0,
+      "severity": "none",
+      "classification": {
+        "status": "pq-ready",
+        "basis": "inference",
+        "rule_id": "library-pq-capable",
+        "rule_title": "Post-quantum capable library",
+        "source": "NSA PP-26-4956 p.2 (enable PQC; hybrids per RFC 10024) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml",
+        "note": "The version can do post-quantum cryptography. That is a capability only: configuration and the calling code decide whether ML-KEM or ML-DSA is used. Findings from the other collectors show what is actually negotiated or signed.\n"
+      },
+      "asset": {
+        "id": "4004e42380ef209f",
+        "source": "repo",
+        "location": "go_pq_handshake_neg/go.mod:3",
+        "usage": "library",
+        "algorithm": "pq-capable-library",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "go 1.24 at go_pq_handshake_neg/go.mod:3: at or above 1.24, the first version with X25519MLKEM768 on by default in crypto/tls; crypto/mlkem. Whether it is used depends on configuration (table source: https://go.dev/doc/go1.24)",
+          "observed_at": "2026-12-06T14:15:16.65859Z"
+        },
+        "confidence": "high",
+        "product": "go",
+        "path": "go_pq_handshake_neg/go.mod",
+        "line": 3,
+        "attributes": {
+          "ecosystem": "runtime",
+          "go_directive": "1.24",
+          "kind": "runtime",
+          "manifest": "go.mod",
+          "min_pq_version": "1.24",
+          "note": "The go line of the main module selects the default (GODEBUG tlsmlkem, changed in 1.24). SecP256r1MLKEM768 and SecP384r1MLKEM1024 come with Go 1.26 (https://go.dev/doc/go1.26); crypto/mldsa and ML-DSA in crypto/x509 and crypto/tls come with Go 1.27 (https://go.dev/doc/go1.27).",
+          "pq_feature": "X25519MLKEM768 on by default in crypto/tls; crypto/mlkem",
+          "pq_support": "from-version",
+          "product": "go",
+          "product_version": "1.24",
+          "system_type": "library",
+          "table_source": "https://go.dev/doc/go1.24",
+          "what": "Go toolchain and standard library (crypto/tls, crypto/mlkem, crypto/mldsa)"
+        }
+      },
+      "fix": {
+        "recipe_id": "packages-pq-capable",
+        "action": "none",
+        "title": "go 1.24 can do post-quantum; check that it is configured",
+        "steps": [
+          "go 1.24 at go_pq_handshake_neg/go.mod:3 has: X25519MLKEM768 on by default in crypto/tls; crypto/mlkem. No upgrade is needed.",
+          "A capable library is not proof of use. Check the configuration and the calling code, and confirm with the findings from the other collectors (negotiated TLS groups, token and certificate algorithms). The go line of the main module selects the default (GODEBUG tlsmlkem, changed in 1.24). SecP256r1MLKEM768 and SecP384r1MLKEM1024 come with Go 1.26 (https://go.dev/doc/go1.26); crypto/mldsa and ML-DSA in crypto/x509 and crypto/tls come with Go 1.27 (https://go.dev/doc/go1.27)."
+        ],
+        "references": [
+          "https://github.com/mvdmanish4/pq-inventory/blob/main/internal/packages/libraries.yaml"
+        ]
+      }
+    },
+    {
+      "rank": 54,
+      "tier": 5,
+      "flagged": false,
+      "score": 0,
+      "severity": "none",
+      "classification": {
+        "status": "pq-ready",
+        "basis": "guidance",
+        "rule_id": "pq-standard",
+        "rule_title": "Standard post-quantum key exchange",
+        "source": "NSA PP-26-4956 p.2 (enable PQC; hybrids per RFC 10024) and p.6 (ML-KEM, ML-DSA) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        "note": "For hybrids, post-quantum protection comes from the ML-KEM component."
+      },
+      "asset": {
+        "id": "ae70e6bf170d993a",
+        "source": "repo",
+        "location": "go_pq_handshake_neg/handshake.go:17",
+        "usage": "key-exchange",
+        "algorithm": "X25519MLKEM768",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "crypto/tls key-exchange group (tls.Config.CurvePreferences) (X25519MLKEM768) at go_pq_handshake_neg/handshake.go:17",
+          "observed_at": "2026-12-06T14:15:16.628368Z"
+        },
+        "confidence": "high",
+        "path": "go_pq_handshake_neg/handshake.go",
+        "line": 17,
+        "attributes": {
+          "language": "go",
+          "rule": "go-tls-curve",
+          "setting": "tls.Config.CurvePreferences"
+        }
+      },
+      "fix": {
+        "recipe_id": "no-action",
+        "action": "none",
+        "title": "No change needed",
+        "steps": [
+          "X25519MLKEM768 is post-quantum. Keep it, and remove classical-only options when your clients allow it."
+        ]
+      }
+    },
+    {
+      "rank": 55,
+      "tier": 5,
+      "flagged": false,
+      "score": 0,
+      "severity": "none",
+      "classification": {
+        "status": "pq-ready",
+        "basis": "inference",
+        "rule_id": "library-pq-capable",
+        "rule_title": "Post-quantum capable library",
+        "source": "NSA PP-26-4956 p.2 (enable PQC; hybrids per RFC 10024) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml",
+        "note": "The version can do post-quantum cryptography. That is a capability only: configuration and the calling code decide whether ML-KEM or ML-DSA is used. Findings from the other collectors show what is actually negotiated or signed.\n"
+      },
+      "asset": {
+        "id": "794a5b729b9c2aa0",
+        "source": "repo",
+        "location": "java_device_cert_service/build.gradle:9",
+        "usage": "library",
+        "algorithm": "pq-capable-library",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "org.bouncycastle:bcpkix-jdk18on 1.79 at java_device_cert_service/build.gradle:9: at or above 1.79, the first version with ML-KEM, ML-DSA and SLH-DSA in the BC provider and lightweight API. Whether it is used depends on configuration (table source: https://www.bouncycastle.org/releasenotes.html)",
+          "observed_at": "2026-12-06T14:15:16.658592Z"
+        },
+        "confidence": "high",
+        "product": "org.bouncycastle:bcpkix-jdk18on",
+        "path": "java_device_cert_service/build.gradle",
+        "line": 9,
+        "attributes": {
+          "ecosystem": "maven",
+          "kind": "general-crypto",
+          "manifest": "build.gradle",
+          "min_pq_version": "1.79",
+          "note": "The jdk15on artifacts stopped at 1.70: move to the jdk18on artifacts to reach 1.79.",
+          "pq_feature": "ML-KEM, ML-DSA and SLH-DSA in the BC provider and lightweight API",
+          "pq_support": "from-version",
+          "product": "org.bouncycastle:bcpkix-jdk18on",
+          "product_version": "1.79",
+          "system_type": "library",
+          "table_source": "https://www.bouncycastle.org/releasenotes.html",
+          "what": "Bouncy Castle provider and lightweight API for Java"
+        }
+      },
+      "fix": {
+        "recipe_id": "packages-pq-capable",
+        "action": "none",
+        "title": "org.bouncycastle:bcpkix-jdk18on 1.79 can do post-quantum; check that it is configured",
+        "steps": [
+          "org.bouncycastle:bcpkix-jdk18on 1.79 at java_device_cert_service/build.gradle:9 has: ML-KEM, ML-DSA and SLH-DSA in the BC provider and lightweight API. No upgrade is needed.",
+          "A capable library is not proof of use. Check the configuration and the calling code, and confirm with the findings from the other collectors (negotiated TLS groups, token and certificate algorithms). The jdk15on artifacts stopped at 1.70: move to the jdk18on artifacts to reach 1.79."
+        ],
+        "references": [
+          "https://github.com/mvdmanish4/pq-inventory/blob/main/internal/packages/libraries.yaml"
+        ]
+      }
+    },
+    {
+      "rank": 56,
+      "tier": 5,
+      "flagged": false,
+      "score": 0,
+      "severity": "none",
+      "classification": {
+        "status": "pq-ready",
+        "basis": "inference",
+        "rule_id": "library-pq-capable",
+        "rule_title": "Post-quantum capable library",
+        "source": "NSA PP-26-4956 p.2 (enable PQC; hybrids per RFC 10024) https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF; per-library versions: internal/packages/libraries.yaml",
+        "note": "The version can do post-quantum cryptography. That is a capability only: configuration and the calling code decide whether ML-KEM or ML-DSA is used. Findings from the other collectors show what is actually negotiated or signed.\n"
+      },
+      "asset": {
+        "id": "bf029e039e21998f",
+        "source": "repo",
+        "location": "py_vault_pq_envelope/requirements.txt:1",
+        "usage": "library",
+        "algorithm": "pq-capable-library",
+        "exposure": "unknown",
+        "evidence": {
+          "observed": "liboqs-python 0.10.0 at py_vault_pq_envelope/requirements.txt:1: post-quantum in every release: post-quantum KEMs and signatures from the linked liboqs (table source: https://github.com/open-quantum-safe/liboqs-python)",
+          "observed_at": "2026-12-06T14:15:16.658621Z"
+        },
+        "confidence": "high",
+        "product": "liboqs-python",
+        "path": "py_vault_pq_envelope/requirements.txt",
+        "line": 1,
+        "attributes": {
+          "ecosystem": "pypi",
+          "kind": "general-crypto",
+          "manifest": "requirements.txt",
+          "note": "Post-quantum by design. Standard ML-KEM and ML-DSA need liboqs 0.12.0 or later underneath.",
+          "pq_feature": "post-quantum KEMs and signatures from the linked liboqs",
+          "pq_support": "all-versions",
+          "product": "liboqs-python",
+          "product_version": "0.10.0",
+          "system_type": "library",
+          "table_source": "https://github.com/open-quantum-safe/liboqs-python",
+          "what": "Python wrapper for liboqs (import oqs)"
+        }
+      },
+      "fix": {
+        "recipe_id": "packages-pq-capable",
+        "action": "none",
+        "title": "liboqs-python 0.10.0 can do post-quantum; check that it is configured",
+        "steps": [
+          "liboqs-python 0.10.0 at py_vault_pq_envelope/requirements.txt:1 has: post-quantum KEMs and signatures from the linked liboqs. No upgrade is needed.",
+          "A capable library is not proof of use. Check the configuration and the calling code, and confirm with the findings from the other collectors (negotiated TLS groups, token and certificate algorithms). Post-quantum by design. Standard ML-KEM and ML-DSA need liboqs 0.12.0 or later underneath."
+        ],
+        "references": [
+          "https://github.com/mvdmanish4/pq-inventory/blob/main/internal/packages/libraries.yaml"
+        ]
+      }
+    }
+  ],
+  "notes": [
+    {
+      "target": "js_device_pairing/package.json",
+      "probe": "repo-runtime",
+      "detail": "engines.node is \"\u003e=20.11.0\". Post-quantum TLS in Node.js depends on the OpenSSL it links (X25519MLKEM768 needs OpenSSL 3.5+); check with node -p process.versions.openssl"
+    },
+    {
+      "target": "py_artifact_signer_cli/requirements.txt",
+      "probe": "repo-runtime",
+      "detail": "cryptography pinned ==43.0.1. Informational: check your version's ML-KEM / ML-DSA support in its changelog"
+    },
+    {
+      "target": "py_django_clinic_api/requirements.txt",
+      "probe": "repo-runtime",
+      "detail": "cryptography pinned ==43.0.1. Informational: check your version's ML-KEM / ML-DSA support in its changelog"
+    },
+    {
+      "target": "py_ledger_tokens/requirements.txt",
+      "probe": "repo-runtime",
+      "detail": "cryptography pinned ==43.0.1. Informational: check your version's ML-KEM / ML-DSA support in its changelog"
+    },
+    {
+      "target": "py_telemetry_channel/pyproject.toml",
+      "probe": "repo-runtime",
+      "detail": "cryptography pinned ==43.0.1. Informational: check your version's ML-KEM / ML-DSA support in its changelog"
+    },
+    {
+      "target": "py_vault_pq_envelope/requirements.txt",
+      "probe": "repo-runtime",
+      "detail": "cryptography pinned ==43.0.1. Informational: check your version's ML-KEM / ML-DSA support in its changelog"
+    },
+    {
+      "target": ".",
+      "probe": "packages",
+      "detail": "read 23 dependency manifests and Dockerfiles; 20 crypto libraries, toolchains and base images recognized (library table checked 2026-12-03)"
+    }
+  ]
+}

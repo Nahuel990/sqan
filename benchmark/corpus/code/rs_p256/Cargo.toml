@@ -1,0 +1,8 @@
+[package]
+name = "device-attest"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+p256 = { version = "=0.13.2", features = ["ecdsa", "ecdh"] }
+rand = "=0.8.5"

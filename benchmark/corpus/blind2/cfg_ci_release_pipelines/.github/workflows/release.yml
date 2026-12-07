@@ -1,0 +1,18 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - name: Create throwaway TLS cert for integration tests
+        run: |
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 \
+            -keyout test.key -out test.crt -subj "/CN=localhost"
+      - name: Create deploy key for the mirror push
+        run: ssh-keygen -t ed25519 -N "" -C "mirror@ci" -f mirror_key
+      - name: Checksums
+        run: sha256sum dist/* > SHA256SUMS

@@ -1,0 +1,22 @@
+- name: Create PKI directory
+  ansible.builtin.file:
+    path: "{{ pki_dir }}"
+    state: directory
+    mode: "0750"
+
+- name: Generate host TLS key
+  community.crypto.openssl_privatekey:
+    path: "{{ pki_dir }}/host.key"
+    type: RSA
+    size: 4096
+
+- name: Generate service signing key
+  community.crypto.openssl_privatekey:
+    path: "{{ pki_dir }}/signing.key"
+    type: ECC
+    curve: "{{ pki_curve }}"
+
+- name: Generate deploy SSH key
+  community.crypto.openssh_keypair:
+    path: "/home/{{ deploy_user }}/.ssh/id_deploy"
+    type: ed25519

@@ -1,0 +1,8 @@
+[package]
+name = "exporter"
+version = "0.2.3"
+edition = "2021"
+
+[dependencies]
+rsa = "=0.9.6"
+rand = "=0.8.5"

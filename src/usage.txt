@@ -1,0 +1,23 @@
+sqan: find quantum-vulnerable cryptography (RSA, DSA, DH, ECDH/ECDSA, EdDSA/X25519)
+in source code, configs, scripts and key/cert files.
+
+Usage: sqan [flags] <dir>
+
+  -baseline string
+    	JSONL file of accepted findings (from -write-baseline); they are not reported and do not fail the run
+  -fail
+    	exit with code 3 if any finding is not in the baseline (for CI gates)
+  -fail-on-any
+    	exit 3 if any finding
+  -format string
+    	text|jsonl|sarif|cbom (default "text")
+  -max-bytes int
+    	stop after reading this many bytes in total (default 4294967296)
+  -max-files int
+    	stop after this many files (default 500000)
+  -no-evidence
+    	omit the evidence (source line) from the output
+  -version
+    	print version and exit
+  -write-baseline string
+    	write all current findings to this JSONL file and exit 0

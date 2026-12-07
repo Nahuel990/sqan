@@ -1,0 +1,9 @@
+{
+  "name": "status-page",
+  "version": "1.0.2",
+  "private": true,
+  "main": "server.js",
+  "dependencies": {
+    "express": "4.21.1"
+  }
+}

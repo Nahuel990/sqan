@@ -1,0 +1,9 @@
+[package]
+name = "pq-seal"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+ml-kem = "=0.2.1"
+aes-gcm = "=0.10.3"
+rand = "=0.8.5"

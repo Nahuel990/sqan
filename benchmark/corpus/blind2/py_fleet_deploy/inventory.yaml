@@ -1,0 +1,5 @@
+user: deploy
+key_file: ~/.ssh/fleet_deploy
+hosts:
+  - edge-01.fleet.internal
+  - edge-02.fleet.internal

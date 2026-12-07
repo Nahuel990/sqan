@@ -1,0 +1,6 @@
+tls:
+  enabled: false
+  algorithm: ECDSA
+  size: 256
+service:
+  port: 8080

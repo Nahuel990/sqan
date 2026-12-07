@@ -1,0 +1,102 @@
+{
+ "sqan (ours)": {
+  "tp": 79,
+  "fp": 4,
+  "fn": 53,
+  "neutral": 2,
+  "dependency_findings": 0,
+  "precision": 0.952,
+  "recall": 0.598,
+  "f1": 0.735,
+  "file_level_matches": 0,
+  "labels_live_qv": 132,
+  "fallback_found": "13/17",
+  "recall_by_kind": {
+   "config": "28/42",
+   "direct": "37/63",
+   "keyfile": "11/11",
+   "runtime": "2/7",
+   "wrapper": "1/9"
+  }
+ },
+ "qScan": {
+  "tp": 46,
+  "fp": 14,
+  "fn": 86,
+  "neutral": 25,
+  "dependency_findings": 12,
+  "precision": 0.767,
+  "recall": 0.348,
+  "f1": 0.479,
+  "file_level_matches": 0,
+  "labels_live_qv": 132,
+  "fallback_found": "1/17",
+  "recall_by_kind": {
+   "config": "15/42",
+   "direct": "28/63",
+   "keyfile": "2/11",
+   "runtime": "1/7",
+   "wrapper": "0/9"
+  }
+ },
+ "pq-inventory": {
+  "tp": 17,
+  "fp": 6,
+  "fn": 115,
+  "neutral": 1,
+  "dependency_findings": 2,
+  "precision": 0.739,
+  "recall": 0.129,
+  "f1": 0.219,
+  "file_level_matches": 0,
+  "labels_live_qv": 132,
+  "fallback_found": "3/17",
+  "recall_by_kind": {
+   "config": "0/42",
+   "direct": "7/63",
+   "keyfile": "10/11",
+   "runtime": "0/7",
+   "wrapper": "0/9"
+  }
+ },
+ "PQCensus": {
+  "tp": 14,
+  "fp": 1,
+  "fn": 118,
+  "neutral": 8,
+  "dependency_findings": 12,
+  "precision": 0.933,
+  "recall": 0.106,
+  "f1": 0.19,
+  "file_level_matches": 0,
+  "labels_live_qv": 132,
+  "fallback_found": "4/17",
+  "recall_by_kind": {
+   "config": "4/42",
+   "direct": "9/63",
+   "keyfile": "0/11",
+   "runtime": "0/7",
+   "wrapper": "1/9"
+  }
+ },
+ "cdxgen": {
+  "tp": 2,
+  "fp": 2,
+  "fn": 130,
+  "neutral": 12,
+  "dependency_findings": 0,
+  "precision": 0.5,
+  "recall": 0.015,
+  "f1": 0.029,
+  "file_level_matches": 2,
+  "labels_live_qv": 132,
+  "fallback_found": "0/17",
+  "recall_by_kind": {
+   "config": "0/42",
+   "direct": "0/63",
+   "keyfile": "2/11",
+   "runtime": "0/7",
+   "wrapper": "0/9"
+  }
+ }
+}

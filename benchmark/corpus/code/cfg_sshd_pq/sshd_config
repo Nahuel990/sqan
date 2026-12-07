@@ -1,0 +1,11 @@
+Port 22
+HostKey /etc/ssh/ssh_host_ed25519_key
+
+# Post-quantum key exchange only (OpenSSH 9.9+)
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512
+HostKeyAlgorithms ssh-ed25519
+Ciphers aes256-gcm@openssh.com
+MACs hmac-sha2-512-etm@openssh.com
+
+PermitRootLogin no
+PasswordAuthentication no

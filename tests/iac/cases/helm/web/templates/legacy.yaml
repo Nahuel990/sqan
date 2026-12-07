@@ -1,0 +1,10 @@
+{{- if .Values.legacy.enabled }}
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: legacy
+spec:
+  secretName: legacy-tls
+  privateKey:
+    algorithm: {{ .Values.legacy.algorithm | quote }}
+{{- end }}

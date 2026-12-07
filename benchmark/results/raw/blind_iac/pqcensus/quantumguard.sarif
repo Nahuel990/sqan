@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "algorithm"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "24_k8s_cert_manager/certificates.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 21,
+                  "endLine": 14,
+                  "startColumn": 1,
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDSA is Shor-relevant; the observed purpose anchors authenticity or signatures. Next action: assess ML-DSA, SLH-DSA"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-a865c7a0bd45d01c8c4f"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "confidence": "MEDIUM",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-ECDSA-SIGNATURE"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "algorithm"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "24_k8s_cert_manager/certificates.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 23,
+                  "endLine": 30,
+                  "startColumn": 1,
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "EdDSA is Shor-relevant; the observed purpose anchors authenticity or signatures. Next action: assess ML-DSA, SLH-DSA"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-9bcb7c951ed99dbcadc5"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "confidence": "MEDIUM",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-EDDSA-SIGNATURE"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "algorithm"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "24_k8s_cert_manager/certificates.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 45,
+                  "startColumn": 1,
+                  "startLine": 45
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA is Shor-relevant; the downstream purpose is not verified, so the tool abstains from a purpose-specific critical rating. Next action: resolve the unknown usage context before selecting a migration target"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-64e2fc5cc6afd7c031dd"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "confidence": "MEDIUM",
+            "purpose": "UNKNOWN",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-UNKNOWN-CRYPTO"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "name": "algorithm"
+                }
+              ],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "26_helm_status_page/values.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 19,
+                  "endLine": 3,
+                  "startColumn": 1,
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDSA is Shor-relevant; the observed purpose anchors authenticity or signatures. Next action: assess ML-DSA, SLH-DSA"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-594f7c13ea6aed598311"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "confidence": "MEDIUM",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-ECDSA-SIGNATURE"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "logicalLocations": [],
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "40_pulumi_ts_aws/index.ts",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 22,
+                  "endLine": 20,
+                  "startColumn": 17,
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDSA is Shor-relevant; the observed purpose anchors authenticity or signatures; low evidence confidence limits authoritative severity. Next action: assess ML-DSA, SLH-DSA"
+          },
+          "partialFingerprints": {
+            "quantumguardFindingId": "QG-9b041bd9df289505a6b8"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "confidence": "LOW",
+            "purpose": "SIGNATURE",
+            "quantumRisk": "shor-vulnerable"
+          },
+          "ruleId": "QG-ECDSA-SIGNATURE"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "informationUri": "https://github.com/XiantingWu/PQCensus",
+          "name": "PQCensus",
+          "rules": [
+            {
+              "helpUri": "https://doi.org/10.6028/NIST.FIPS.204",
+              "id": "QG-ECDSA-SIGNATURE",
+              "name": "QG_ECDSA_SIGNATURE",
+              "properties": {
+                "tags": [
+                  "security",
+                  "post-quantum",
+                  "public-key"
+                ]
+              },
+              "shortDescription": {
+                "text": "Plan a certificate and signature migration to ML-DSA or SLH-DSA with verifier rollout before issuer changes."
+              }
+            },
+            {
+              "helpUri": "https://doi.org/10.6028/NIST.FIPS.204",
+              "id": "QG-EDDSA-SIGNATURE",
+              "name": "QG_EDDSA_SIGNATURE",
+              "properties": {
+                "tags": [
+                  "security",
+                  "post-quantum",
+                  "public-key"
+                ]
+              },
+              "shortDescription": {
+                "text": "Plan a verifier-first signature migration to ML-DSA or SLH-DSA; preserve certificate and software-signing compatibility constraints."
+              }
+            },
+            {
+              "helpUri": "https://github.com/XiantingWu/PQCensus/blob/main/docs/RULES.md",
+              "id": "QG-UNKNOWN-CRYPTO",
+              "name": "QG_UNKNOWN_CRYPTO",
+              "properties": {
+                "tags": [
+                  "security",
+                  "post-quantum",
+                  "evidence-gap"
+                ]
+              },
+              "shortDescription": {
+                "text": "Resolve the cryptographic purpose and runtime/protocol context before selecting any migration target."
+              }
+            }
+          ],
+          "version": "0.1.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "session-gateway",
+  "version": "1.2.0",
+  "dependencies": { "jose": "5.9.6", "koa": "2.15.3" }
+}

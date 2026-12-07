@@ -1,0 +1,12 @@
+services:
+  app:
+    image: ghcr.io/example/storefront:2.14.3
+    environment:
+      DATABASE_URL: postgres://shop@db/shop
+  edge:
+    image: nginx:1.27.2-alpine
+    ports: ["443:443"]
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/tls:/etc/nginx/tls:ro
+    depends_on: [app]

@@ -1,0 +1,6 @@
+{
+  "name": "artifact-store",
+  "version": "0.9.0",
+  "private": true,
+  "main": "lib/store.js"
+}

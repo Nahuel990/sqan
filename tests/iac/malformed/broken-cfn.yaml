@@ -1,0 +1,7 @@
+AWSTemplateFormatVersion: "2010"
+Resources:
+  K:
+    Type: AWS::KMS::Key
+    Properties:
+      KeySpec: !Ref
+  L: [

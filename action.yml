@@ -1,0 +1,77 @@
+name: sqan
+description: Post-quantum cryptographic discovery and assessment for code, configs, key files and infrastructure-as-code.
+inputs:
+  path:
+    description: Directory to scan
+    default: .
+  mode:
+    description: "code (source, configs, key files), iac (Terraform, CloudFormation, Bicep/ARM, Kubernetes/Helm, Pulumi), or both"
+    default: both
+  version:
+    description: sqan release tag to download (e.g. v0.4.0)
+    required: true
+  fail:
+    description: Fail the job if there are findings not in the baseline (true/false)
+    default: 'false'
+  baseline:
+    description: Optional baseline JSONL file of accepted findings (code mode, from sqan -write-baseline)
+    default: ''
+  iac-baseline:
+    description: Optional baseline JSONL file of accepted findings (IaC mode, from sqan iac -write-baseline)
+    default: ''
+  sarif:
+    description: Path to write the SARIF report for code mode; IaC mode writes <name>-iac.sarif next to it
+    default: sqan.sarif
+  token:
+    description: Token used to download the release (needed while the repository is private)
+    default: ${{ github.token }}
+outputs:
+  sarif:
+    description: Path of the SARIF report
+    value: ${{ inputs.sarif }}
+runs:
+  using: composite
+  steps:
+    - name: download and verify sqan
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        VERSION: ${{ inputs.version }}
+        REPO: Nahuel990/sqan
+      run: |
+        set -euo pipefail
+        case "${RUNNER_OS}-${RUNNER_ARCH}" in
+          Linux-X64) b=sqan_linux_amd64 ;; Linux-ARM64) b=sqan_linux_arm64 ;;
+          macOS-X64) b=sqan_darwin_amd64 ;; macOS-ARM64) b=sqan_darwin_arm64 ;;
+          Windows-X64) b=sqan_windows_amd64.exe ;; Windows-ARM64) b=sqan_windows_arm64.exe ;;
+          *) echo "unsupported runner ${RUNNER_OS}-${RUNNER_ARCH}"; exit 1 ;;
+        esac
+        d="${RUNNER_TEMP}/sqan"; mkdir -p "$d"
+        gh release download "$VERSION" --repo "$REPO" --pattern "$b" --pattern SHA256SUMS --dir "$d" --clobber
+        (cd "$d" && grep " ${b}\$" SHA256SUMS | sha256sum -c -)
+        chmod +x "$d/$b"; echo "SQAN=$d/$b" >> "$GITHUB_ENV"
+    - name: scan
+      shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+        FAIL: ${{ inputs.fail }}
+        BASELINE: ${{ inputs.baseline }}
+        IAC_BASELINE: ${{ inputs.iac-baseline }}
+        SARIF: ${{ inputs.sarif }}
+        MODE: ${{ inputs.mode }}
+      run: |
+        set -uo pipefail
+        rc=0
+        if [ "$MODE" = "code" ] || [ "$MODE" = "both" ]; then
+          args=(); [ -n "$BASELINE" ] && args+=(-baseline "$BASELINE")
+          "$SQAN" ${args[@]+"${args[@]}"} -format sarif "$SCAN_PATH" > "$SARIF"
+          { echo "### sqan: code"; echo '```'; "$SQAN" ${args[@]+"${args[@]}"} -format text "$SCAN_PATH"; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$FAIL" = "true" ]; then "$SQAN" ${args[@]+"${args[@]}"} -fail -format jsonl "$SCAN_PATH" > /dev/null || rc=$?; fi
+        fi
+        if [ "$MODE" = "iac" ] || [ "$MODE" = "both" ]; then
+          iargs=(); [ -n "$IAC_BASELINE" ] && iargs+=(-baseline "$IAC_BASELINE")
+          "$SQAN" iac ${iargs[@]+"${iargs[@]}"} -format sarif "$SCAN_PATH" > "${SARIF%.sarif}-iac.sarif"
+          { echo "### sqan: infrastructure-as-code"; echo '```'; "$SQAN" iac ${iargs[@]+"${iargs[@]}"} -format text "$SCAN_PATH"; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$FAIL" = "true" ]; then "$SQAN" iac ${iargs[@]+"${iargs[@]}"} -fail -format jsonl "$SCAN_PATH" > /dev/null || rc=$?; fi
+        fi
+        exit $rc

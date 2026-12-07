@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: legacy-ingress-nginx
+data:
+  ssl-protocols: "TLSv1.2"
+  ssl-ciphers: "ECDHE-RSA-AES128-GCM-SHA256"

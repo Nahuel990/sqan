@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+project(telemetry_client C)
+find_package(OpenSSL 3.5 REQUIRED)
+add_executable(tclient tls.c main.c)
+target_link_libraries(tclient OpenSSL::SSL OpenSSL::Crypto)

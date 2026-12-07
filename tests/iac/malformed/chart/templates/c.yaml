@@ -1,0 +1,6 @@
+{{ if .Values.a }}{{ else }}{{ end }}{{ end }}
+apiVersion: cert-manager.io/v1
+kind: Certificate
+spec:
+  privateKey:
+    algorithm: {{ .Values.a.b.c | default }}

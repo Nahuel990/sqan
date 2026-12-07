@@ -1,0 +1,10 @@
+{
+  "server": { "port": 8080 },
+  "jwt": {
+    "issuer": "shipping-portal",
+    "algorithm": "RS512",
+    "privateKeyFile": "/etc/portal/jwt.key",
+    "publicKeyFile": "/etc/portal/jwt.pub",
+    "expiresIn": "15m"
+  }
+}

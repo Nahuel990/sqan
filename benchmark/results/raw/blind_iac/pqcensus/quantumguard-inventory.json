@@ -1,0 +1,127 @@
+{
+  "assets": [
+    {
+      "algorithm": "RSA",
+      "asset_id": "QGA-67fb0107e77b73b16552",
+      "asset_type": "protocol-configuration",
+      "confidence": "MEDIUM",
+      "dependency": null,
+      "name": "RSA unknown",
+      "provenance": [
+        "QG-64e2fc5cc6afd7c031dd",
+        "structured-config"
+      ],
+      "purpose": "UNKNOWN",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "24_k8s_cert_manager/certificates.yaml",
+        "span": {
+          "end_column": 18,
+          "end_line": 45,
+          "start_column": 0,
+          "start_line": 45
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-71042df7d8e6eda387c5",
+      "asset_type": "signing-workflow",
+      "confidence": "MEDIUM",
+      "dependency": null,
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-594f7c13ea6aed598311",
+        "structured-config"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "26_helm_status_page/values.yaml",
+        "span": {
+          "end_column": 18,
+          "end_line": 3,
+          "start_column": 0,
+          "start_line": 3
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-c100d9df6df46a2b7d25",
+      "asset_type": "signing-workflow",
+      "confidence": "MEDIUM",
+      "dependency": null,
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-a865c7a0bd45d01c8c4f",
+        "structured-config"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "24_k8s_cert_manager/certificates.yaml",
+        "span": {
+          "end_column": 20,
+          "end_line": 14,
+          "start_column": 0,
+          "start_line": 14
+        }
+      }
+    },
+    {
+      "algorithm": "ECDSA",
+      "asset_id": "QGA-e29f0d69d34f6fb8e7ed",
+      "asset_type": "signing-workflow",
+      "confidence": "LOW",
+      "dependency": null,
+      "name": "ECDSA signature",
+      "provenance": [
+        "QG-9b041bd9df289505a6b8",
+        "experimental-text"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "40_pulumi_ts_aws/index.ts",
+        "span": {
+          "end_column": 21,
+          "end_line": 20,
+          "start_column": 16,
+          "start_line": 20
+        }
+      }
+    },
+    {
+      "algorithm": "EdDSA",
+      "asset_id": "QGA-c5a713b97f46df385985",
+      "asset_type": "signing-workflow",
+      "confidence": "MEDIUM",
+      "dependency": null,
+      "name": "EdDSA signature",
+      "provenance": [
+        "QG-9bcb7c951ed99dbcadc5",
+        "structured-config"
+      ],
+      "purpose": "SIGNATURE",
+      "quantum_status": "shor-vulnerable",
+      "source": {
+        "path": "24_k8s_cert_manager/certificates.yaml",
+        "span": {
+          "end_column": 22,
+          "end_line": 30,
+          "start_column": 0,
+          "start_line": 30
+        }
+      }
+    }
+  ],
+  "content_sha256": "87a3aafa0528e600bf665d2c906726de46dd5c6f5030d959b81919590185d9cd",
+  "dependencies": [],
+  "repository": "blind_iac",
+  "schema_version": 1,
+  "tool": {
+    "name": "PQCensus",
+    "version": "0.1.0"
+  }
+}

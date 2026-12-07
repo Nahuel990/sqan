@@ -1,0 +1,12 @@
+server:
+  port: 8443
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://login.example.internal/realms/ops
+          jws-algorithms: RS256
+inventory:
+  jwt:
+    public-key-location: classpath:keys/issuer.pub

@@ -1,0 +1,6 @@
+{
+  "name": "webhook-receiver",
+  "version": "1.2.0",
+  "private": true,
+  "main": "verify.js"
+}

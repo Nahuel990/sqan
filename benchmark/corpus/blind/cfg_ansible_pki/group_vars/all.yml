@@ -1,0 +1,3 @@
+pki_dir: /etc/pki/app
+pki_curve: secp384r1
+deploy_user: deploy

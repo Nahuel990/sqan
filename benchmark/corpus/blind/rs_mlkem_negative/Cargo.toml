@@ -1,0 +1,10 @@
+[package]
+name = "pqbox"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+aes-gcm = "=0.10.3"
+sha2 = "=0.10.8"
+ml-kem = "=0.2.1"
+rand = "=0.8.5"

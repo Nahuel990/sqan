@@ -1,0 +1,2 @@
+config:
+  sftp-ingest:securityPolicy: TransferSecurityPolicy-2024-01

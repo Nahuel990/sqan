@@ -1,0 +1,7 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+spec:
+  privateKey: {algorithm: [
+---
+- - - :
+		bad: tabs

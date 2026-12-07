@@ -1,0 +1,9 @@
+{
+    "name": "example/receipts",
+    "type": "project",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "11.29.0",
+        "tymon/jwt-auth": "2.1.1"
+    }
+}
