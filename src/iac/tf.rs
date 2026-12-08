@@ -166,6 +166,58 @@ fn ref_text(root: &str, steps: &[Step]) -> String {
     s
 }
 
+/// Short source-like text of an expression, for reasons ("when <condition> is true").
+pub fn expr_text(e: &E) -> String {
+    let t = match &e.e {
+        Expr::Null => "null".into(),
+        Expr::Bool(b) => b.to_string(),
+        Expr::Num(n) => n.clone(),
+        Expr::Tmpl(p) => match lit_str(e) {
+            Some(l) => format!("{l:?}"),
+            None if p.len() == 1 => match &p[0] {
+                TPart::E(x) => expr_text(x),
+                TPart::Lit(l) => format!("{l:?}"),
+            },
+            None => "\"...\"".into(),
+        },
+        Expr::Ref(r, st) => ref_text(r, st),
+        Expr::Call(n, a) => format!(
+            "{n}({})",
+            a.iter().map(expr_text).collect::<Vec<_>>().join(", ")
+        ),
+        Expr::List(i) => format!(
+            "[{}]",
+            i.iter().map(expr_text).collect::<Vec<_>>().join(", ")
+        ),
+        Expr::Obj(_) => "{...}".into(),
+        Expr::Cond(c, a, b) => format!("{} ? {} : {}", expr_text(c), expr_text(a), expr_text(b)),
+        Expr::Bin(op, a, b) => format!("{} {op} {}", expr_text(a), expr_text(b)),
+        Expr::Not(x) => format!("!{}", expr_text(x)),
+        Expr::Neg(x) => format!("-{}", expr_text(x)),
+        Expr::Index(b, i) => format!("{}[{}]", expr_text(b), expr_text(i)),
+        Expr::Other(o) => o.clone(),
+    };
+    if t.len() > 160 {
+        let mut c: String = t.chars().take(157).collect();
+        c.push_str("...");
+        c
+    } else {
+        t
+    }
+}
+
+/// Wraps `v` as "used only when `cond`". A value that is already conditional gets both conditions.
+fn maybe(cond: String, v: Node, at: &Node) -> Node {
+    let alts = match v.v {
+        Val::Maybe(inner) => inner
+            .into_iter()
+            .map(|(c, n)| (format!("{cond} and {c}"), n))
+            .collect(),
+        _ => vec![(cond, v)],
+    };
+    Node::new(Val::Maybe(alts), at.o.clone())
+}
+
 fn scalar_text(n: &Node) -> Option<String> {
     n.text()
 }
@@ -234,10 +286,34 @@ impl<'a> Env<'a> {
                     Val::Bool(false) => self.eval(b, f, kind, d + 1),
                     Val::Str(ref s) if s == "true" => self.eval(a, f, kind, d + 1),
                     Val::Str(ref s) if s == "false" => self.eval(b, f, kind, d + 1),
-                    _ => n(Val::Unres(format!(
-                        "condition not resolvable ({})",
-                        unres_text(&cv)
-                    ))),
+                    _ => {
+                        // condition unknown: keep each branch that resolves, with its condition
+                        let ct = expr_text(c);
+                        let here = n(Val::Null);
+                        let mut alts = Vec::new();
+                        for (br, when) in
+                            [(a, format!("{ct} is true")), (b, format!("{ct} is false"))]
+                        {
+                            let v = self.eval(br, f, kind, d + 1);
+                            match v.v {
+                                Val::Unres(_) => {}
+                                Val::Maybe(_) => {
+                                    if let Val::Maybe(x) = maybe(when, v, &here).v {
+                                        alts.extend(x)
+                                    }
+                                }
+                                _ => alts.push((when, v)),
+                            }
+                        }
+                        if alts.is_empty() {
+                            n(Val::Unres(format!(
+                                "condition not resolvable ({})",
+                                unres_text(&cv)
+                            )))
+                        } else {
+                            n(Val::Maybe(alts))
+                        }
+                    }
                 }
             }
             Expr::Bin(op, a, b) => {
@@ -245,7 +321,7 @@ impl<'a> Env<'a> {
                 let y = self.eval(b, f, kind, d + 1);
                 match *op {
                     "==" | "!=" => match (&x.v, &y.v) {
-                        (Val::Unres(_), _) | (_, Val::Unres(_)) => {
+                        _ if x.is_unres() || y.is_unres() => {
                             n(Val::Unres("comparison with unresolved value".into()))
                         }
                         _ => {
@@ -363,8 +439,11 @@ impl<'a> Env<'a> {
             match next {
                 Some(nx) => cur = nx,
                 None => {
-                    if cur.is_unres() {
+                    if matches!(cur.v, Val::Unres(_)) {
                         return cur;
+                    }
+                    if cur.is_unres() {
+                        return unres(format!("{text}: parent value is conditional"));
                     }
                     return unres(format!("{text}: not found in the value"));
                 }
@@ -447,22 +526,78 @@ impl<'a> Env<'a> {
                 let (Some(m), Some(k)) = (ev(0), ev(1)) else {
                     return n(Val::Unres("lookup() arguments".into()));
                 };
+                if m.is_unres() || k.is_unres() {
+                    // the key may or may not be in the map: the default is used only when it is not
+                    return match ev(2) {
+                        Some(dv) if !dv.is_unres() => maybe(
+                            format!("{} has no key {}", expr_text(&args[0]), expr_text(&args[1])),
+                            dv,
+                            &m,
+                        ),
+                        _ => n(Val::Unres(format!(
+                            "lookup() map not resolvable ({})",
+                            unres_text(&m)
+                        ))),
+                    };
+                }
                 match index(&m, &k) {
                     Some(v) => v,
                     None => ev(2).unwrap_or_else(|| n(Val::Unres("lookup() key not found".into()))),
                 }
             }
             "try" | "coalesce" => {
+                // an unresolvable argument may hold a value at plan time: later arguments are used
+                // only when it does not, so they become conditional
+                let mut unknown: Vec<String> = Vec::new();
                 for a in args.iter() {
                     let v = self.eval(a, f, kind, d + 1);
-                    let empty = matches!(&v.v, Val::Null | Val::Unres(_))
-                        || (name == "coalesce" && v.str() == Some(""));
+                    if v.is_unres() {
+                        unknown.push(expr_text(a));
+                        continue;
+                    }
+                    let empty =
+                        matches!(&v.v, Val::Null) || (name == "coalesce" && v.str() == Some(""));
                     if !empty {
-                        return v;
+                        if unknown.is_empty() {
+                            return v;
+                        }
+                        let what = if name == "try" {
+                            "fails"
+                        } else {
+                            "is null or empty"
+                        };
+                        let cond = unknown
+                            .iter()
+                            .map(|u| format!("{u} {what}"))
+                            .collect::<Vec<_>>()
+                            .join(" and ");
+                        let at = n(Val::Null);
+                        return maybe(cond, v, &at);
                     }
                 }
                 n(Val::Unres(format!("{name}() has no resolvable argument")))
             }
+            "contains" => {
+                let (Some(l), Some(x)) = (ev(0), ev(1)) else {
+                    return n(Val::Unres("contains() arguments".into()));
+                };
+                match (&l.v, scalar_text(&x)) {
+                    (Val::List(items), Some(t))
+                        if items.iter().all(|i| scalar_text(i).is_some()) =>
+                    {
+                        n(Val::Bool(
+                            items.iter().any(|i| scalar_text(i).as_deref() == Some(&t)),
+                        ))
+                    }
+                    _ => n(Val::Unres("contains() of unresolved value".into())),
+                }
+            }
+            "length" => match ev(0).map(|x| x.v) {
+                Some(Val::List(l)) => n(Val::Num(l.len().to_string())),
+                Some(Val::Map(m)) => n(Val::Num(m.len().to_string())),
+                Some(Val::Str(s)) => n(Val::Num(s.chars().count().to_string())),
+                _ => n(Val::Unres("length() of unresolved value".into())),
+            },
             "upper" | "lower" | "trimspace" | "tostring" => {
                 match ev(0).as_ref().and_then(scalar_text) {
                     Some(s) => n(Val::Str(match name {
@@ -533,6 +668,9 @@ impl<'a> Env<'a> {
                 let Some(content) = b.body.blocks.iter().find(|x| x.typ == "content") else {
                     continue;
                 };
+                if self.disabled(&b.body, f, d) {
+                    continue; // for_each resolves to an empty collection: no block
+                }
                 (
                     b.labels.first().cloned().unwrap_or_default(),
                     &content.body,
@@ -555,6 +693,43 @@ impl<'a> Env<'a> {
         node(Val::Map(m), f, line, kind)
     }
 
+    /// Kubernetes objects built in Terraform: kubernetes_manifest.manifest, and kubectl_manifest
+    /// yaml_body given as yamlencode(object) or as YAML text written in the .tf file.
+    fn manifests(&self, typ: &str, body: &Body, val: &Node, f: &Rc<str>) -> Vec<Node> {
+        match typ {
+            "kubernetes_manifest" => val
+                .get("manifest")
+                .filter(|m| matches!(m.v, Val::Map(_)))
+                .cloned()
+                .into_iter()
+                .collect(),
+            "kubectl_manifest" => {
+                let Some(a) = body.attr("yaml_body") else {
+                    return Vec::new();
+                };
+                if let Expr::Call(n, args) = &a.expr.e {
+                    if n == "yamlencode" || n == "jsonencode" {
+                        return args
+                            .first()
+                            .map(|x| self.eval(x, f, "direct", 0))
+                            .filter(|m| matches!(m.v, Val::Map(_)))
+                            .into_iter()
+                            .collect();
+                    }
+                }
+                // YAML text written in this file (heredoc or string): lines are shifted to the .tf file
+                let Some(text) = lit_str(&a.expr) else {
+                    return Vec::new();
+                };
+                super::yaml::parse(text.as_bytes(), f)
+                    .into_iter()
+                    .map(|d| shift_lines(d, a.expr.line))
+                    .collect()
+            }
+            _ => Vec::new(),
+        }
+    }
+
     /// count = 0 / for_each = {} / [] -> disabled.
     fn disabled(&self, body: &Body, f: &Rc<str>, d: usize) -> bool {
         if let Some(a) = body.attr("count") {
@@ -572,6 +747,25 @@ impl<'a> Env<'a> {
         }
         false
     }
+}
+
+fn shift_lines(n: Node, by: u32) -> Node {
+    let v = match n.v {
+        Val::List(l) => Val::List(l.into_iter().map(|x| shift_lines(x, by)).collect()),
+        Val::Map(m) => Val::Map(
+            m.into_iter()
+                .map(|(k, x)| (k, shift_lines(x, by)))
+                .collect(),
+        ),
+        x => x,
+    };
+    Node::new(
+        v,
+        Origin {
+            line: n.o.line + by,
+            ..n.o
+        },
+    )
 }
 
 fn unres_text(n: &Node) -> String {
@@ -595,6 +789,7 @@ struct Run<'a> {
     read: Reader<'a>,
     out: Vec<Res>,
     instances: usize,
+    visited: HashSet<String>,
 }
 
 impl<'a> Run<'a> {
@@ -613,6 +808,7 @@ impl<'a> Run<'a> {
             return;
         }
         self.instances += 1;
+        self.visited.insert(dir.to_string());
         stack.push(dir.to_string());
         let mut locals = HashMap::new();
         for (f, b) in blocks(m, "locals") {
@@ -640,6 +836,13 @@ impl<'a> Run<'a> {
                 continue;
             }
             let body = env.body_node(&b.body, f, "direct", b.line, 0);
+            let rname = format!("{prefix}{}.{}", b.labels[0], b.labels[1]);
+            for doc in env.manifests(&b.labels[0], &b.body, &body, f) {
+                if let Some(mut r) = super::k8s::res_of(&doc, Fe::K8s, f) {
+                    r.name = format!("{rname} ({})", r.name);
+                    self.out.push(r);
+                }
+            }
             self.out.push(Res {
                 fe: Fe::Terraform,
                 typ: b.labels[0].clone(),
@@ -650,7 +853,32 @@ impl<'a> Run<'a> {
             });
         }
         for (f, b) in blocks(m, "module") {
-            let Some(src) = local_source(b) else { continue };
+            let Some(src) = local_source(b) else {
+                // not read by sqan (registry, git, ...): its inputs are reported by value only
+                if env.disabled(&b.body, f, 0) {
+                    continue;
+                }
+                let mut inputs = Vec::new();
+                for a in &b.body.attrs {
+                    if matches!(
+                        a.name.as_str(),
+                        "source" | "version" | "count" | "for_each" | "providers" | "depends_on"
+                    ) {
+                        continue;
+                    }
+                    inputs.push((a.name.clone(), env.eval(&a.expr, f, "module", 0)));
+                }
+                let name = b.labels.first().cloned().unwrap_or_default();
+                self.out.push(Res {
+                    fe: Fe::Terraform,
+                    typ: "@module_input".into(),
+                    name: format!("{prefix}module.{name}"),
+                    file: f.clone(),
+                    line: b.line,
+                    body: node(Val::Map(inputs), f, b.line, "module"),
+                });
+                continue;
+            };
             let Some(child) = join_rel(dir, &src) else {
                 continue;
             };
@@ -717,9 +945,78 @@ fn declared_vars(
                 ),
             },
         };
+        let v = match b.body.attr("type") {
+            Some(t) => type_defaults(&t.expr, v, &empty, f, 0),
+            None => v,
+        };
         out.insert(name.clone(), v);
     }
     out
+}
+
+/// Applies `optional(type, default)` defaults of a type constraint to a value, as Terraform does
+/// when it converts the value: a missing or null object attribute takes the declared default.
+fn type_defaults(t: &E, v: Node, env: &Env, f: &Rc<str>, d: usize) -> Node {
+    if d > MAX_DEPTH {
+        return v;
+    }
+    let Expr::Call(kind, args) = &t.e else {
+        return v;
+    };
+    let Some(inner) = args.first() else { return v };
+    match (kind.as_str(), v.v) {
+        ("object", Val::Map(mut m)) => {
+            let Expr::Obj(attrs) = &inner.e else {
+                return Node::new(Val::Map(m), v.o);
+            };
+            for (k, at) in attrs {
+                let Expr::Ref(key, st) = &k.e else { continue };
+                if !st.is_empty() {
+                    continue;
+                }
+                let (atype, def) = match &at.e {
+                    Expr::Call(o, oa) if o == "optional" => (oa.first(), oa.get(1)),
+                    _ => (Some(at), None),
+                };
+                let pos = m.iter().position(|(n, _)| n == key);
+                let cur = pos
+                    .map(|i| m[i].1.clone())
+                    .filter(|x| !matches!(x.v, Val::Null));
+                let filled = match (cur, def) {
+                    (Some(x), _) => Some(x),
+                    (None, Some(de)) => Some(env.eval(de, f, "variable", d + 1)),
+                    (None, None) => None,
+                };
+                let Some(x) = filled else { continue };
+                let x = match atype {
+                    Some(ty) => type_defaults(ty, x, env, f, d + 1),
+                    None => x,
+                };
+                match pos {
+                    Some(i) => m[i].1 = x,
+                    None => m.push((key.clone(), x)),
+                }
+            }
+            Node::new(Val::Map(m), v.o)
+        }
+        ("map", Val::Map(m)) => Node::new(
+            Val::Map(
+                m.into_iter()
+                    .map(|(k, x)| (k, type_defaults(inner, x, env, f, d + 1)))
+                    .collect(),
+            ),
+            v.o,
+        ),
+        ("list" | "set", Val::List(l)) => Node::new(
+            Val::List(
+                l.into_iter()
+                    .map(|x| type_defaults(inner, x, env, f, d + 1))
+                    .collect(),
+            ),
+            v.o,
+        ),
+        (_, x) => Node::new(x, v.o),
+    }
 }
 
 fn tfvars_of(m: &Module) -> HashMap<String, Node> {
@@ -775,6 +1072,7 @@ pub fn resources(mods: &BTreeMap<String, Module>, read: Reader) -> Vec<Res> {
         read,
         out: Vec::new(),
         instances: 0,
+        visited: HashSet::new(),
     };
     for (dir, m) in mods {
         if called.contains(dir) {
@@ -782,6 +1080,15 @@ pub fn resources(mods: &BTreeMap<String, Module>, read: Reader) -> Vec<Res> {
         }
         let tv = tfvars_of(m);
         let vars = declared_vars(m, None, Some(&tv));
+        run.module(dir, vars, "", &mut Vec::new());
+    }
+    // modules that are called but never instantiated (count = 0, for_each over an empty default):
+    // a library's submodules. Each is read on its own, with its own variable defaults.
+    for (dir, m) in mods {
+        if run.visited.contains(dir) {
+            continue;
+        }
+        let vars = declared_vars(m, None, None);
         run.module(dir, vars, "", &mut Vec::new());
     }
     run.out

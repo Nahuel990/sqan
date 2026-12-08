@@ -113,7 +113,14 @@ The third column says how the finding was made:
 
 ### IaC mode
 
-Settings it reads: KMS, Key Vault and Cloud KMS key types; certificate key algorithms (ACM, Private CA, Key Vault, cert-manager); TLS policies of AWS load balancers, CloudFront, API Gateway and Transfer Family, Azure Application Gateway and Front Door, and Google Cloud load balancers; SSH keys; Terraform `tls_private_key`. Values are resolved through variables, `.tfvars`, local modules, parameters and overrides.
+Settings it reads: KMS, Key Vault and Cloud KMS key types; certificate key algorithms (ACM, Private CA, Key Vault, cert-manager, including cert-manager objects written in Terraform with `kubernetes_manifest` or `kubectl_manifest`); TLS policies of AWS load balancers, CloudFront, API Gateway and Transfer Family, Azure Application Gateway and Front Door, and Google Cloud load balancers; Cloud DNS DNSSEC algorithms; SSH keys; Terraform `tls_private_key`. Values are resolved through variables (including `optional()` defaults in a variable's type), `.tfvars`, local modules, parameters and overrides.
+
+Terraform details:
+
+- When a value depends on a condition sqan cannot resolve, for example `each.value.protocol`, the value is still reported, and the reason says which condition it depends on.
+- Modules from the registry or git are not downloaded or read. A value passed to one is reported only when the value names one crypto setting by itself, such as `ECC_NIST_P256` or `ELBSecurityPolicy-TLS13-1-2-2021-06`.
+- A local module that is never created with its inputs (for example `for_each` over an empty default) is read on its own, with its own defaults.
+- Each Terraform finding names the provider version it was made for: the version in `.terraform.lock.hcl`, else the `required_providers` constraint, else "not pinned". When a default comes from the provider itself, not from the cloud service, sqan checked it in the provider source for a range of major versions. If the lock file pins a version outside that range, the finding is `unknown`.
 
 Every setting gets one verdict:
 
@@ -268,7 +275,7 @@ sqan is meant to run on code you don't trust, such as pull requests from strange
 - No network access, ever.
 - Never follows symlinks; skips devices and pipes; caps file size, line length and file count.
 - Redacts passwords, tokens and key material from its output.
-- Pinned toolchain and dependencies; every release ships SHA-256 checksums.
+- Pinned toolchain and dependencies; every release ships SHA-256 checksums and GitHub build provenance attestations (`gh attestation verify <file> --repo Nahuel990/sqan`).
 
 Details: [SECURITY.md](SECURITY.md).
 

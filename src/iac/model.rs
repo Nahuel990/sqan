@@ -35,6 +35,9 @@ pub enum Val {
     Map(Vec<(String, Node)>),
     /// could not be resolved from the files; text says what it was
     Unres(String),
+    /// resolved only under conditions that are not resolvable from the files:
+    /// (condition text, value used when it holds); otherwise the value is unknown
+    Maybe(Vec<(String, Node)>),
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -95,7 +98,7 @@ impl Node {
         }
     }
     pub fn is_unres(&self) -> bool {
-        matches!(self.v, Val::Unres(_))
+        matches!(self.v, Val::Unres(_) | Val::Maybe(_))
     }
     /// Truthiness for Helm-style conditions; None = not known.
     pub fn truthy(&self) -> Option<bool> {
@@ -106,7 +109,7 @@ impl Node {
             Val::Str(s) => Some(!s.is_empty()),
             Val::List(l) => Some(!l.is_empty()),
             Val::Map(m) => Some(!m.is_empty()),
-            Val::Unres(_) => None,
+            Val::Unres(_) | Val::Maybe(_) => None,
         }
     }
     /// Copy with every origin's kind replaced (used when a value is fed through a reference).
@@ -166,4 +169,6 @@ pub struct Finding {
     pub kind: &'static str,
     pub reason: String,
     pub source_url: String,
+    /// Terraform provider and version the finding was made for (empty for other front ends)
+    pub provider: String,
 }

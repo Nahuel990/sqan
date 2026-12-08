@@ -9,6 +9,7 @@ pub mod hcl;
 pub mod jsonl;
 pub mod k8s;
 pub mod model;
+pub mod providers;
 pub mod pulumi;
 pub mod rules;
 pub mod tf;
@@ -168,6 +169,7 @@ fn ext_ok(rel: &str) -> bool {
     .iter()
     .any(|e| b.ends_with(e))
         || b == "Chart.yaml"
+        || b == ".terraform.lock.hcl"
 }
 
 /// Scans `files` (rel path, contents). `read` returns other files inside the root (Terraform file()).
@@ -286,6 +288,18 @@ pub fn scan_files_opt(files: &[(String, Vec<u8>)], read: tf::Reader, guard: bool
             res.extend(guarded(r, &mut || pulumi::resources(d, &file, py)));
         }
     }
+    let provs = if tf_files.is_empty() {
+        providers::Providers::default()
+    } else {
+        let pf: Vec<(String, Vec<u8>)> = files
+            .iter()
+            .filter(|(r, _)| {
+                r.ends_with(".tf") || r.rsplit('/').next() == Some(".terraform.lock.hcl")
+            })
+            .cloned()
+            .collect();
+        providers::Providers::load(&pf)
+    };
     let mut out = Vec::new();
     for r in &res {
         let mut f = Vec::new();
@@ -294,6 +308,11 @@ pub fn scan_files_opt(files: &[(String, Vec<u8>)], read: tf::Reader, guard: bool
         } else if catch_unwind(AssertUnwindSafe(|| rules::classify(r, &mut f))).is_err() {
             eprintln!("sqan: skipped {} in {} (internal error)", r.name, r.file);
             continue;
+        }
+        if r.fe == model::Fe::Terraform {
+            for x in f.iter_mut() {
+                provs.annotate(x, &r.typ, &r.file);
+            }
         }
         out.extend(f);
     }
@@ -380,6 +399,7 @@ fn write_jsonl(out: &mut Vec<u8>, all: &[Finding], no_ev: bool) {
             ("kind", x.kind),
             ("reason", &x.reason),
             ("source_url", &x.source_url),
+            ("provider", &x.provider),
             ("fingerprint", &fp),
         ] {
             out.extend_from_slice(format!(",\"{k}\":").as_bytes());
@@ -459,6 +479,7 @@ fn write_sarif(out: &mut Vec<u8>, all: &[Finding], no_ev: bool) {
                         ("attribute", s(&x.attribute)),
                         ("class", s(x.class)),
                         ("kind", s(x.kind)),
+                        ("provider", s(&x.provider)),
                         ("resource", s(&x.resource)),
                         ("source_url", s(&x.source_url)),
                         ("value", s(if no_ev { "" } else { &x.value })),
@@ -536,6 +557,7 @@ fn write_cbom(out: &mut Vec<u8>, all: &[Finding], no_ev: bool) {
                         prop("sqan:algorithm", x.algorithm.unwrap_or("")),
                         prop("sqan:class", x.class),
                         prop("sqan:kind", x.kind),
+                        prop("sqan:provider", &x.provider),
                         prop("sqan:reason", &x.reason),
                         prop("sqan:source_url", &x.source_url),
                         prop("sqan:value", if no_ev { "" } else { &x.value }),

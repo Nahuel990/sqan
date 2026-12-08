@@ -57,3 +57,15 @@
 {"file":"pulumi/py/__main__.py","line":12,"class":"qv"}
 {"file":"pulumi/py/__main__.py","line":14,"class":"unknown"}
 {"file":"terraform/vars/main.tf","line":45,"class":"qv"}
+{"file":"terraform/study_fixes/main.tf","line":12,"class":"qv"}
+{"file":"terraform/study_fixes/main.tf","line":24,"class":"qv"}
+{"file":"terraform/study_fixes/main.tf","line":32,"class":"qv"}
+{"file":"terraform/study_fixes/main.tf","line":58,"class":"qv"}
+{"file":"terraform/study_fixes/main.tf","line":72,"class":"qv"}
+{"file":"terraform/study_fixes/modules/vm/main.tf","line":2,"class":"qv"}
+{"file":"terraform/study_fixes/modules/zone/main.tf","line":26,"class":"qv"}
+{"file":"terraform/study_fixes/modules/zone/main.tf","line":31,"class":"qv"}
+{"file":"terraform/modules/main.tf","line":19,"class":"qv"}
+{"file":"terraform/lockfile/constraint/main.tf","line":1,"class":"pq-hybrid-with-classic"}
+{"file":"terraform/lockfile/current/main.tf","line":1,"class":"pq-hybrid-with-classic"}
+{"file":"terraform/lockfile/old/main.tf","line":1,"class":"unknown"}

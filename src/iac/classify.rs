@@ -351,6 +351,31 @@ pub fn transfer_class(policy: &str, protocols: Option<&[String]>) -> Verdict {
 }
 
 /// tls_private_key.algorithm
+pub const GCP_DNS_URL: &str =
+    "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/dns_managed_zone";
+
+/// Cloud DNS DNSSEC key algorithm (google_dns_managed_zone default_key_specs.algorithm).
+pub fn dnssec_alg_class(alg: &str) -> Verdict {
+    match alg.to_ascii_lowercase().as_str() {
+        "rsasha1" | "rsasha256" | "rsasha512" => qv(
+            "RSA",
+            format!("DNSSEC algorithm {alg}: RSA signatures"),
+            GCP_DNS_URL,
+        ),
+        "ecdsap256sha256" | "ecdsap384sha384" => qv(
+            "EC",
+            format!("DNSSEC algorithm {alg}: ECDSA signatures"),
+            GCP_DNS_URL,
+        ),
+        _ => v(
+            UNKNOWN,
+            None,
+            format!("DNSSEC algorithm {alg}: not known to sqan"),
+            GCP_DNS_URL,
+        ),
+    }
+}
+
 pub fn tls_key_class(alg: &str) -> Verdict {
     match alg.to_ascii_uppercase().as_str() {
         "RSA" => qv("RSA", "tls_private_key algorithm RSA", TLS_KEY_URL),

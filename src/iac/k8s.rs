@@ -8,7 +8,7 @@ use super::yaml;
 use std::collections::HashMap;
 use std::rc::Rc;
 
-fn res_of(doc: &Node, fe: Fe, file: &Rc<str>) -> Option<Res> {
+pub fn res_of(doc: &Node, fe: Fe, file: &Rc<str>) -> Option<Res> {
     let kind = doc.get("kind")?.str()?.to_string();
     let api = doc.get("apiVersion").and_then(|a| a.str()).unwrap_or("");
     let keep = match kind.as_str() {

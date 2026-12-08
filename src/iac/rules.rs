@@ -54,6 +54,7 @@ impl Em<'_> {
             kind: o.kind,
             reason: vd.reason,
             source_url: vd.url,
+            provider: String::new(),
         });
     }
 
@@ -88,12 +89,33 @@ impl Em<'_> {
         url: &str,
     ) {
         match present(n) {
-            Some(n) => match n.text() {
-                Some(t) => {
+            Some(n) => match (&n.v, n.text()) {
+                (_, Some(t)) => {
                     let vd = f(&t);
                     self.put(&n.o, attr, &t, vd);
                 }
-                None => self.unres(attr, n, url),
+                (Val::Maybe(alts), None) => {
+                    let mut any = false;
+                    for (cond, a) in alts {
+                        if let Some(t) = a.text() {
+                            let mut vd = f(&t);
+                            vd.reason = format!(
+                                "used when {cond}; that is not resolvable from the files. {}",
+                                vd.reason
+                            );
+                            self.put(&a.o, attr, &t, vd);
+                            any = true;
+                        }
+                    }
+                    if !any {
+                        self.unres(
+                            attr,
+                            &Node::new(Val::Unres("conditional value".into()), n.o.clone()),
+                            url,
+                        );
+                    }
+                }
+                (_, None) => self.unres(attr, n, url),
             },
             None => self.default(attr, f, def, url),
         }
@@ -244,8 +266,9 @@ fn tf_rules(e: &mut Em, b: &Node, fe: Fe) {
             let agw = |what: &str| v(QV, Some("EC"), format!("Application Gateway {what}: the documented SSL policies (AppGwSslPolicy*, Custom, CustomV2) offer no post-quantum key exchange"), AZ_AGW_URL);
             if let Some(sp) = present(b.get("ssl_policy")) {
                 let first = sp.items().first().unwrap_or(sp);
-                let name = first.get("policy_name").and_then(|x| x.text()).or_else(|| first.get("policy_type").and_then(|x| x.text())).unwrap_or_else(|| "ssl_policy".into());
-                e.put(&first.o, "ssl_policy", &name, agw(&format!("ssl_policy {name}")));
+                let name = first.get("policy_name").and_then(|x| x.text()).or_else(|| first.get("policy_type").and_then(|x| x.text())).unwrap_or_default();
+                let what = if name.is_empty() { "ssl_policy (policy name not resolvable from the files)".to_string() } else { format!("ssl_policy {name}") };
+                e.put(&first.o, "ssl_policy", &name, agw(&what));
             } else if present(b.get("http_listener")).map(|l| l.items().iter().any(|x| x.get("protocol").and_then(|p| p.text()).is_some_and(|p| p.eq_ignore_ascii_case("https")))).unwrap_or(false) {
                 let o = res_origin(e.res);
                 e.put(&o, "ssl_policy", "", agw("HTTPS listener without ssl_policy"));
@@ -279,10 +302,106 @@ fn tf_rules(e: &mut Em, b: &Node, fe: Fe) {
             Def::Doc("DEFAULT", "Google Cloud post-quantum TLS doc: X25519MLKEM768 enabled by default since October 2026"),
             GCP_PQ_URL,
         ),
+        "google_dns_managed_zone" => {
+            let Some(dc) = present(b.get("dnssec_config")) else { return };
+            let state = present(dc.get("state"));
+            let st = state.and_then(|x| x.text()).map(|x| x.to_ascii_lowercase());
+            if st.as_deref() == Some("off") {
+                return;
+            }
+            let note = match (&st, state) {
+                (Some(_), _) => String::new(),
+                (None, Some(_)) => " Applies when dnssec_config.state is on or transfer; the state is not resolvable from the files.".into(),
+                (None, None) => " dnssec_config.state is not set.".into(),
+            };
+            let cls = |a: &str| {
+                let mut vd = dnssec_alg_class(a);
+                vd.reason.push_str(&note);
+                vd
+            };
+            let specs = present(dc.get("default_key_specs")).map(|n| n.items().to_vec()).unwrap_or_default();
+            if specs.is_empty() {
+                if matches!(st.as_deref(), Some("on") | Some("transfer")) {
+                    e.default("dnssec_config.default_key_specs.algorithm", &cls, Def::Unknown("DNSSEC on without default_key_specs: Cloud DNS picks the algorithm; the provider schema documents no default".into()), GCP_DNS_URL);
+                }
+                return;
+            }
+            for k in &specs {
+                e.val("dnssec_config.default_key_specs.algorithm", k.get("algorithm"), &cls, Def::Unknown("default_key_specs without algorithm: the provider schema documents no default".into()), GCP_DNS_URL);
+            }
+        }
+        "@module_input" => module_input_rules(e, b, ""),
         "google_certificate_manager_certificate" => e.pem("self_managed.pem_certificate", b.path(&["self_managed", "pem_certificate"]), "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/certificate_manager_certificate"),
         "google_compute_ssl_certificate" | "google_compute_region_ssl_certificate" => e.pem("certificate", b.get("certificate"), "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_ssl_certificate"),
         _ => {}
     }
+}
+
+/// Inputs passed to a module that sqan does not read (registry, git, ...). A value is reported only
+/// when it is, by itself, a crypto identifier whose meaning does not depend on where it is used.
+fn module_input_rules(e: &mut Em, n: &Node, path: &str) {
+    match &n.v {
+        Val::Map(m) => {
+            for (k, v) in m {
+                let p = if path.is_empty() {
+                    k.clone()
+                } else {
+                    format!("{path}.{k}")
+                };
+                module_input_rules(e, v, &p);
+            }
+        }
+        Val::List(l) => {
+            for v in l {
+                module_input_rules(e, v, path);
+            }
+        }
+        Val::Str(t) => {
+            let Some(vd) = crypto_identifier(t) else {
+                return;
+            };
+            let mut vd = vd;
+            vd.reason = format!(
+                "value passed to a module sqan does not read; classified by the value itself. {}",
+                vd.reason
+            );
+            e.put(&n.o, path, t, vd);
+        }
+        _ => {}
+    }
+}
+
+/// Values that name one crypto setting on their own (KMS key specs, ELB policy names, Cloud KMS
+/// algorithms, DNSSEC algorithms). Anything else returns None.
+fn crypto_identifier(t: &str) -> Option<Verdict> {
+    if t.is_empty()
+        || !t
+            .bytes()
+            .all(|c| c.is_ascii_alphanumeric() || c == b'_' || c == b'-')
+    {
+        return None;
+    }
+    let kms = t.starts_with("RSA_") && t[4..].bytes().all(|c| c.is_ascii_digit())
+        || t.starts_with("ECC_NIST_P")
+        || t == "ECC_SECG_P256K1"
+        || t.starts_with("ML_DSA_");
+    if kms {
+        return Some(kms_class(t));
+    }
+    if t.starts_with("ELBSecurityPolicy-") {
+        return Some(elb_class(None, t));
+    }
+    let gcp = ["RSA_SIGN_", "RSA_DECRYPT_", "EC_SIGN_", "PQ_SIGN_"];
+    if gcp.iter().any(|p| t.starts_with(p)) {
+        return Some(gcp_kms_class(t));
+    }
+    if matches!(
+        t,
+        "rsasha1" | "rsasha256" | "rsasha512" | "ecdsap256sha256" | "ecdsap384sha384"
+    ) {
+        return Some(dnssec_alg_class(t));
+    }
+    None
 }
 
 fn ec2_type_class(t: &str) -> Verdict {

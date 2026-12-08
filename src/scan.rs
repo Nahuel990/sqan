@@ -825,7 +825,36 @@ pub fn load(f: &mut FileData, text: &[u8]) {
         }
         l => strip_comments(&lines, l),
     };
+    if ext == b".tf" {
+        blank_tf_prose(&mut f.code);
+    }
     f.lines = Some(lines);
+}
+
+static TF_PROSE: LazyLock<Regex> = LazyLock::new(|| {
+    re(r#"^\s*(description|error_message|condition)\s*=\s*(<<-?\s*([A-Za-z_][A-Za-z0-9_]*))?"#)
+});
+
+/// Terraform: blanks variable/output descriptions, validation conditions and error messages
+/// (prose that names algorithms without setting them), including heredoc descriptions.
+fn blank_tf_prose(code: &mut [Vec<u8>]) {
+    let mut end: Option<Vec<u8>> = None;
+    for l in code.iter_mut() {
+        if let Some(t) = &end {
+            let done = trim_space(l) == t.as_slice();
+            l.clear();
+            if done {
+                end = None;
+            }
+            continue;
+        }
+        if let Some(m) = submatch(&TF_PROSE, l) {
+            if !m[3].is_empty() {
+                end = Some(m[3].to_vec());
+            }
+            l.clear();
+        }
+    }
 }
 
 /// projects: project root of each file (top-most ancestor directory holding a manifest).
