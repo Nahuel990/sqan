@@ -39,15 +39,22 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write       # signs the attestation (Sigstore)
+      attestations: write   # stores it on GitHub
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: dist
           merge-multiple: true
+      - name: checksums
+        run: cd dist && sha256sum sqan_* > SHA256SUMS
+      - name: build provenance attestation
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: 'dist/sqan_*'
       - name: publish
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          cd dist && sha256sum sqan_* > SHA256SUMS && cd ..
-          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "sqan $TAG" --notes "Rust build. Binaries for Linux, macOS and Windows (amd64, arm64). Verify with SHA256SUMS. Licensed under PolyForm Shield 1.0.0."
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --title "sqan $TAG" --notes "Rust build. Binaries for Linux, macOS and Windows (amd64, arm64). Verify with SHA256SUMS, or with gh attestation verify <file> --repo Nahuel990/sqan. Licensed under PolyForm Shield 1.0.0."
